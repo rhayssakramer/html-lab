@@ -33,7 +33,7 @@ Cada aula é uma página independente sobre um tema específico do HTML. Você p
 |---|------|-----------|------------------|
 | **[01](aula1/)** | Introdução ao HTML | Fundamentos | História · Estrutura do documento · Anatomia de uma tag · Elementos e atributos · Tags principais · Head · Entidades · Semântica · Laboratório ao vivo · Client x Server · Como o navegador interpreta o HTML · Hacks |
 | **[02](aula2/)** | Formatando Textos | Textos | Parágrafos · Títulos h1–h6 · Hierarquia de conteúdo · strong/em/b/i · mark, small, del, ins, sub, sup, abbr, time · span e div · Citações · pre e code · Acessibilidade · Tipografia com CSS · Hacks |
-| **[03](aula3/)** | Navegação com Links | Links | Tag `<a>` · Navegação interna e externa · Âncoras |
+| **[03](aula3/)** | Navegação com Links | Links | Tag `<a>` · Anatomia de URL · Caminhos relativos · Âncoras e `:target` · target e rel · mailto/tel/WhatsApp · Download · Skip links e breadcrumbs · Segurança · SEO · Hacks |
 | **[04](aula4/)** | Inserindo Imagens | Imagens | Tag `<img>` · Alt · Figure · Picture · Formatos · Lazy loading · Acessibilidade |
 | **[05](aula5/)** | Criando Formulários | Formulários | Form · Todos os tipos de input · Textarea · Select · Datalist · Label e Fieldset · Validação nativa · Constraint Validation API · Autocomplete · FormData · Segurança · Acessibilidade · Hacks avançados |
 | **[06](aula6/)** | Trabalhando com Listas | Listas | UL · OL · LI · DL · Aninhamento · Semântica |
