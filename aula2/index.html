@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aula 2 - Estrutura Básica do HTML | HTML Lab</title>
+    <title>Aula 2 - Formatando Textos | HTML Lab</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,23 +21,24 @@
                 <div class="nav-dropdown">
                     <a href="../#aulas" aria-controls="topicos-aula">Aulas</a>
                     <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 2">
-                        <li><a href="#o-que-html">1. O que é HTML?</a></li>
-                        <li><a href="#por-que-estrutura">2. Por que a Estrutura Importa?</a></li>
-                        <li><a href="#estrutura-minima">3. Estrutura Mínima</a></li>
-                        <li><a href="#doctype">4. DOCTYPE</a></li>
-                        <li><a href="#html-tag">5. Tag HTML</a></li>
-                        <li><a href="#head">6. Seção HEAD</a></li>
-                        <li><a href="#body">7. Seção BODY</a></li>
-                        <li><a href="#indentacao">8. Indentação e Organização</a></li>
-                        <li><a href="#tags-basicas">9. Tags de Abertura e Fechamento</a></li>
-                        <li><a href="#comentarios">10. Comentários</a></li>
-                        <li><a href="#elementos-atributos">11. Elementos e Atributos</a></li>
-                        <li><a href="#tags-comuns">12. Tags Comuns</a></li>
-                        <li><a href="#tags-semanticas">13. Tags Semânticas</a></li>
-                        <li><a href="#meta-tags">14. Meta Tags</a></li>
-                        <li><a href="#exemplo-pratico">15. Exemplo Prático</a></li>
-                        <li><a href="#checklist">16. Checklist Final</a></li>
-                        <li><a href="#desafio">17. Desafio da Aula</a></li>
+                        <li><a href="#tags-comuns">1. Visão Geral das Tags</a></li>
+                        <li><a href="#paragrafos">2. Parágrafos</a></li>
+                        <li><a href="#titulos">3. Títulos: h1 a h6</a></li>
+                        <li><a href="#hierarquia">4. Como Hierarquizar Conteúdo</a></li>
+                        <li><a href="#enfase">5. Ênfase: strong, em, b, i</a></li>
+                        <li><a href="#outras-tags-texto">6. Outras Tags de Texto</a></li>
+                        <li><a href="#span-div">7. span e div</a></li>
+                        <li><a href="#citacoes">8. Citações</a></li>
+                        <li><a href="#pre-code">9. Pré-formatado e Código</a></li>
+                        <li><a href="#espacos-quebras">10. Espaços e Quebras</a></li>
+                        <li><a href="#tags-semanticas">11. Tags Semânticas</a></li>
+                        <li><a href="#acessibilidade">12. Acessibilidade e SEO</a></li>
+                        <li><a href="#css-texto">13. Formatação Visual com CSS</a></li>
+                        <li><a href="#tags-obsoletas">14. Tags Obsoletas</a></li>
+                        <li><a href="#hacks">15. Hacks e Truques</a></li>
+                        <li><a href="#exemplo-pratico">16. Exemplo Prático</a></li>
+                        <li><a href="#boas-praticas">17. Boas Práticas</a></li>
+                        <li><a href="#desafio">18. Desafio da Aula</a></li>
                     </ul>
                 </div>
                 <a href="../#recursos">Recursos</a>
@@ -51,8 +52,8 @@
         <!-- AULA HEADER -->
         <section class="aula-header-hero">
             <div class="hero-content">
-                <h1>Estrutura <span class="highlight">Básica</span> do HTML</h1>
-                <p class="hero-text">Aprenda os fundamentos essenciais do HTML: a estrutura mínima que todo documento precisa, elementos básicos, tags semânticas e como organizar seu código.</p>
+                <h1>Formatando <span class="highlight">Textos</span></h1>
+                <p class="hero-text">Tags de texto: p, h1-h6, strong, em, span, div. Como hierarquizar conteúdo e criar estrutura semântica.</p>
                 <button id="btn-hero" class="btn btn-primary" onclick="document.querySelector('#toc-section').scrollIntoView({behavior: 'smooth'})">Bora começar 🚀</button>
             </div>
             <div class="hero-illustration">
@@ -64,385 +65,30 @@
         <section class="toc-section" id="toc-section">
             <h2>📚 Índice de Conteúdos</h2>
             <nav class="toc-list">
-                <a href="#o-que-html">1. O que é HTML?</a>
-                <a href="#por-que-estrutura">2. Por que a Estrutura Importa?</a>
-                <a href="#estrutura-minima">3. Estrutura Mínima</a>
-                <a href="#doctype">4. DOCTYPE</a>
-                <a href="#html-tag">5. Tag HTML</a>
-                <a href="#head">6. Seção HEAD</a>
-                <a href="#body">7. Seção BODY</a>
-                <a href="#indentacao">8. Indentação e Organização</a>
-                <a href="#tags-basicas">9. Tags de Abertura e Fechamento</a>
-                <a href="#comentarios">10. Comentários</a>
-                <a href="#elementos-atributos">11. Elementos e Atributos</a>
-                <a href="#tags-comuns">12. Tags Comuns</a>
-                <a href="#tags-semanticas">13. Tags Semânticas</a>
-                <a href="#meta-tags">14. Meta Tags</a>
-                <a href="#exemplo-pratico">15. Exemplo Prático</a>
-                <a href="#checklist">16. Checklist Final</a>
+                <a href="#tags-comuns">1. Visão Geral das Tags</a>
+                <a href="#paragrafos">2. Parágrafos</a>
+                <a href="#titulos">3. Títulos: h1 a h6</a>
+                <a href="#hierarquia">4. Como Hierarquizar Conteúdo</a>
+                <a href="#enfase">5. Ênfase: strong, em, b, i</a>
+                <a href="#outras-tags-texto">6. Outras Tags de Texto</a>
+                <a href="#span-div">7. span e div</a>
+                <a href="#citacoes">8. Citações</a>
+                <a href="#pre-code">9. Pré-formatado e Código</a>
+                <a href="#espacos-quebras">10. Espaços e Quebras</a>
+                <a href="#tags-semanticas">11. Tags Semânticas</a>
+                <a href="#acessibilidade">12. Acessibilidade e SEO</a>
+                <a href="#css-texto">13. Formatação Visual com CSS</a>
+                <a href="#tags-obsoletas">14. Tags Obsoletas</a>
+                <a href="#hacks">15. Hacks e Truques</a>
+                <a href="#exemplo-pratico">16. Exemplo Prático</a>
+                <a href="#boas-praticas">17. Boas Práticas</a>
+                <a href="#desafio">18. Desafio da Aula</a>
             </nav>
         </section>
 
-        <!-- SEÇÃO 1: O QUE É HTML? -->
-        <section class="content-section" id="o-que-html">
-            <span class="section-label">01 · O QUE É HTML?</span>
-            <h1>HTML é o <span class="highlight">esqueleto</span> de um website.</h1>
-            
-            <div class="content-block">
-                <p><strong>HTML (HyperText Markup Language)</strong> é a linguagem de marcação usada para criar a <strong>estrutura</strong> de páginas web. Pense no HTML como o <strong>esqueleto</strong> de um site.</p>
-
-                <div class="info-box warning">
-                    <strong>⚠️ Importante:</strong>
-                    <ul>
-                        <li>HTML <strong>não é linguagem de programação</strong></li>
-                        <li>Ele organiza o conteúdo da página</li>
-                        <li>Define textos, imagens, links, formulários, etc.</li>
-                    </ul>
-                </div>
-
-                <p>Escrevemos código HTML utilizando <strong>tags</strong>, como <code>&lt;h1&gt;&lt;/h1&gt;</code> ou <code>&lt;p&gt;&lt;/p&gt;</code>, e dentro delas adicionamos o conteúdo que desejamos que o navegador exiba. O navegador não mostra as tags, mas sim a informação contida entre elas.</p>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 2: POR QUE A ESTRUTURA IMPORTA? -->
-        <section class="content-section" id="por-que-estrutura">
-            <span class="section-label">02 · POR QUE A ESTRUTURA IMPORTA?</span>
-            <h1>A estrutura básica é <span class="highlight">fundamental</span> para o funcionamento correto.</h1>
-            
-            <div class="content-block">
-                <p>A estrutura básica do HTML serve para:</p>
-
-                <ul>
-                    <li>✅ Informar ao navegador que o documento é HTML</li>
-                    <li>✅ Definir o idioma da página</li>
-                    <li>✅ Separar conteúdo, metadados e configurações</li>
-                    <li>✅ Garantir que a página funcione corretamente</li>
-                </ul>
-
-                <div class="info-box info">
-                    <strong>📌 Sem essa estrutura:</strong> O navegador pode interpretar a página de forma errada, causando problemas de compatibilidade e exibição.
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 3: ESTRUTURA MÍNIMA -->
-        <section class="content-section" id="estrutura-minima">
-            <span class="section-label">03 · ESTRUTURA MÍNIMA</span>
-            <h1>Todo documento HTML deve <span class="highlight">seguir esse padrão</span>.</h1>
-            
-            <div class="content-block">
-                <p>Esta é a base de qualquer website profissional:</p>
-
-                <pre><code class="code-block">&lt;!DOCTYPE html&gt;
-&lt;html lang="pt-BR"&gt;
-    &lt;head&gt;
-        &lt;meta charset="UTF-8"&gt;
-        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-        &lt;title&gt;Título da Página&lt;/title&gt;
-    &lt;/head&gt;
-    &lt;body&gt;
-        &lt;h1&gt;Olá, mundo!&lt;/h1&gt;
-        &lt;p&gt;Este é meu primeiro site.&lt;/p&gt;
-    &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-                <div class="info-box tip">
-                    <strong>💡 Atalho VS Code:</strong> Digite <strong>!</strong> seguido de <strong>Enter</strong> para inserir a estrutura básica do HTML automaticamente!
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 4: DOCTYPE -->
-        <section class="content-section" id="doctype">
-            <span class="section-label">04 · DOCTYPE</span>
-            <h1>A declaração que <span class="highlight">tudo começa</span>.</h1>
-            
-            <div class="content-block">
-                <h3>📌 O que é DOCTYPE?</h3>
-                <p>O <code>&lt;!DOCTYPE html&gt;</code> define para o navegador: <em>"Este documento é HTML5"</em></p>
-
-                <pre><code class="code-block">&lt;!DOCTYPE html&gt;</code></pre>
-
-                <h3>⚠️ Por que é importante?</h3>
-                <ul>
-                    <li>Sem o DOCTYPE, pode ocorrer comportamento inesperado</li>
-                    <li>Problemas de compatibilidade entre navegadores</li>
-                    <li>Sempre deve ser a <strong>primeira linha</strong> do arquivo</li>
-                </ul>
-
-                <div class="info-box example">
-                    <strong>📌 Versões históricas:</strong>
-                    <ul>
-                        <li>HTML 4.01: <code>&lt;!DOCTYPE HTML PUBLIC "..."&gt;</code></li>
-                        <li>XHTML: <code>&lt;!DOCTYPE html PUBLIC "..."&gt;</code></li>
-                        <li>HTML5: <code>&lt;!DOCTYPE html&gt;</code> ✅ (Mais simples!)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 5: TAG HTML -->
-        <section class="content-section" id="html-tag">
-            <span class="section-label">05 · TAG HTML</span>
-            <h1>O container que <span class="highlight">envolve tudo</span>.</h1>
-            
-            <div class="content-block">
-                <h3>📌 O que é?</h3>
-                <p>A tag <code>&lt;html&gt;</code> é o <strong>elemento raiz</strong> do documento. <strong>Tudo deve estar dentro dela.</strong></p>
-
-                <pre><code class="code-block">&lt;html lang="pt-BR"&gt;
-    &lt;!-- Conteúdo aqui --&gt;
-&lt;/html&gt;</code></pre>
-
-                <h3>🌐 Atributo lang</h3>
-                <p>Define o idioma da página e oferece várias vantagens:</p>
-
-                <ul>
-                    <li>Define o idioma do documento</li>
-                    <li>Ajuda na <strong>acessibilidade</strong> (leitores de tela)</li>
-                    <li>Melhora <strong>SEO</strong> (Search Engine Optimization)</li>
-                    <li>Permite que o navegador traduza a página automaticamente</li>
-                </ul>
-
-                <div class="info-box info">
-                    <strong>📌 Exemplos de idiomas:</strong>
-                    <ul>
-                        <li><code>lang="pt-BR"</code> → Português (Brasil)</li>
-                        <li><code>lang="pt-PT"</code> → Português (Portugal)</li>
-                        <li><code>lang="en"</code> → Inglês</li>
-                        <li><code>lang="es"</code> → Espanhol</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 6: HEAD -->
-        <section class="content-section" id="head">
-            <span class="section-label">06 · SEÇÃO HEAD</span>
-            <h1>O cabeçalho que <span class="highlight">não aparece</span> visualmente.</h1>
-            
-            <div class="content-block">
-                <p>O <code>&lt;head&gt;</code> <strong>não aparece visualmente</strong> na página. Ele contém informações importantes sobre o documento.</p>
-
-                <h3>🔍 Elementos comuns dentro do HEAD</h3>
-
-                <div class="tag-card">
-                    <h4>&lt;meta charset="UTF-8"&gt;</h4>
-                    <p>Define o conjunto de caracteres do documento.</p>
-                    <div class="info-box info">
-                        <strong>📌 Por que é importante?</strong> Evita erros com acentos e caracteres especiais: ç, ã, é, à, etc.
-                    </div>
-                </div>
-
-                <div class="tag-card">
-                    <h4>&lt;meta name="viewport"&gt;</h4>
-                    <pre><code class="code-block">&lt;meta name="viewport" 
-      content="width=device-width, initial-scale=1.0"&gt;</code></pre>
-                    <p><strong>Essencial para sites responsivos.</strong> Faz o conteúdo se adaptar ao tamanho da tela.</p>
-                </div>
-
-                <div class="tag-card">
-                    <h4>&lt;title&gt;</h4>
-                    <p>Define o título da aba do navegador.</p>
-                    <div class="info-box info">
-                        <strong>📌 Importante para:</strong>
-                        <ul>
-                            <li>Experiência do usuário</li>
-                            <li>SEO (otimização para buscadores)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="tag-card">
-                    <h4>&lt;link rel="stylesheet"&gt;</h4>
-                    <p>Importa arquivos CSS (estilos) externos.</p>
-                    <pre><code class="code-block">&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
-                </div>
-
-                <div class="tag-card">
-                    <h4>&lt;script&gt;</h4>
-                    <p>Importa arquivos JavaScript ou código JavaScript inline.</p>
-                    <pre><code class="code-block">&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 7: BODY -->
-        <section class="content-section" id="body">
-            <span class="section-label">07 · SEÇÃO BODY</span>
-            <h1>O corpo da página onde <span class="highlight">tudo acontece</span>.</h1>
-            
-            <div class="content-block">
-                <p>Tudo que <strong>aparece visualmente</strong> para o usuário fica dentro do <code>&lt;body&gt;</code>.</p>
-
-                <h3>📝 Exemplos de conteúdo:</h3>
-                <ul>
-                    <li>Textos e parágrafos</li>
-                    <li>Imagens</li>
-                    <li>Botões</li>
-                    <li>Formulários</li>
-                    <li>Vídeos e áudio</li>
-                    <li>Listas</li>
-                    <li>Tabelas</li>
-                </ul>
-
-                <div class="info-box tip">
-                    <strong>💡 Resumo:</strong> Se você quer que algo apareça na página, coloca dentro do <code>&lt;body&gt;</code>. É aqui que o site "ganha vida"!
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SEÇÃO 8: INDENTAÇÃO -->
-        <section class="content-section" id="indentacao">
-            <span class="section-label">08 · INDENTAÇÃO E ORGANIZAÇÃO</span>
-            <h1>O código bem <span class="highlight">organizado é mais fácil</span> de manter.</h1>
-            
-            <div class="content-block">
-                <h3>🎯 O que é indentação?</h3>
-                <p>Organização visual do código usando espaços ou tabs para criar uma hierarquia visual.</p>
-
-                <h3>Por que usar?</h3>
-                <ul>
-                    <li>📖 Facilita a leitura do código</li>
-                    <li>🔧 Facilita a manutenção</li>
-                    <li>👥 Facilita o trabalho em equipe</li>
-                </ul>
-
-                <h3>Comparação</h3>
-
-                <div class="two-columns">
-                    <div class="column">
-                        <h4>❌ Código bagunçado:</h4>
-                        <pre><code class="code-block">&lt;body&gt;&lt;h1&gt;Título&lt;/h1&gt;&lt;p&gt;Texto&lt;/p&gt;&lt;/body&gt;</code></pre>
-                    </div>
-
-                    <div class="column">
-                        <h4>✅ Código organizado:</h4>
-                        <pre><code class="code-block">&lt;body&gt;
-    &lt;h1&gt;Título&lt;/h1&gt;
-    &lt;p&gt;Texto&lt;/p&gt;
-&lt;/body&gt;</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 9: TAGS -->
-        <section class="content-section" id="tags-basicas">
-            <span class="section-label">09 · TAGS DE ABERTURA E FECHAMENTO</span>
-            <h1>Existem dois tipos de tags no HTML.</h1>
-            
-            <div class="content-block">
-                <h3>🔴 Tags com abertura E fechamento</h3>
-                <p>A maioria das tags possui par de abertura e fechamento:</p>
-                <pre><code class="code-block">&lt;p&gt;Este é um parágrafo&lt;/p&gt;
-&lt;h1&gt;Este é um título&lt;/h1&gt;
-&lt;div&gt;Este é um container&lt;/div&gt;</code></pre>
-
-                <h3>🟦 Tags sem fechamento (self-closing)</h3>
-                <p>Algumas tags não precisam de fechamento:</p>
-                <pre><code class="code-block">&lt;img src="imagem.jpg" alt="Descrição"&gt;
-&lt;br&gt;
-&lt;hr&gt;
-&lt;meta charset="UTF-8"&gt;
-&lt;input type="text"&gt;</code></pre>
-
-                <div class="info-box info">
-                    <strong>📌 Nota:</strong> Tags self-closing não permitem aninhamento de outras tags dentro delas.
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 10: COMENTÁRIOS -->
-        <section class="content-section" id="comentarios">
-            <span class="section-label">10 · COMENTÁRIOS</span>
-            <h1>Como documentar seu <span class="highlight">código HTML</span>.</h1>
-            
-            <div class="content-block">
-                <p>Comentários são trechos de código que <strong>não aparecem visualmente</strong> na página. Eles servem para documentar e organizar seu código, tornando-o mais fácil de entender e manter.</p>
-
-                <h3>🔍 Tipos de Comentários</h3>
-
-                <h4>1️⃣ Comentário de Uma Linha</h4>
-                <p>Use para notas rápidas e breves:</p>
-                <pre><code class="code-block">&lt;!-- Este é um comentário de uma linha --&gt;</code></pre>
-
-                <h4>2️⃣ Comentário de Múltiplas Linhas</h4>
-                <p>Use para explicações mais longas ou documentação:</p>
-                <pre><code class="code-block">&lt;!-- 
-    Este é um comentário que ocupa
-    múltiplas linhas. Útil para explicar
-    seções inteiras do código
---&gt;</code></pre>
-
-                <h4>3️⃣ Comentários para Organizar Seções</h4>
-                <p>Use para separar diferentes partes do seu código:</p>
-                <pre><code class="code-block">&lt;!-- ========== HEADER ========== --&gt;
-
-&lt;!-- ========== FOOTER ========== --&gt;</code></pre>
-
-                <h4>4️⃣ Comentários para Desativar Código</h4>
-                <p>Use para "desligar" temporariamente parte do código sem deletar:</p>
-                <pre><code class="code-block">&lt;!-- &lt;p&gt;Este parágrafo está desativado&lt;/p&gt; --&gt;</code></pre>
-
-                <h3>📌 Para que servem?</h3>
-                <ul>
-                    <li>✅ Explicar o propósito de uma seção</li>
-                    <li>✅ Deixar notas para você ou para outros desenvolvedores</li>
-                    <li>✅ Organizar o código em seções lógicas</li>
-                    <li>✅ Desativar trechos de código temporariamente</li>
-                    <li>✅ Melhorar a manutenibilidade do projeto</li>
-                </ul>
-
-                <div class="info-box tip">
-                    <strong>💡 Boa Prática:</strong> Use comentários com moderação. Um código bem escrito é mais fácil de entender do que muitos comentários explicando código confuso!
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 11: ELEMENTOS E ATRIBUTOS -->
-        <section class="content-section" id="elementos-atributos">
-            <span class="section-label">11 · ELEMENTOS E ATRIBUTOS</span>
-            <h1>Componentes que <span class="highlight">definem o conteúdo</span>.</h1>
-            
-            <div class="content-block">
-                <h3>🏷️ O que é um Elemento?</h3>
-                <p>Um <strong>elemento</strong> é composto de:</p>
-                <ul>
-                    <li>Tag de abertura</li>
-                    <li>Conteúdo</li>
-                    <li>Tag de fechamento</li>
-                </ul>
-
-                <pre><code class="code-block">&lt;h3&gt;Este é um elemento&lt;/h3&gt;</code></pre>
-
-                <h3>📋 O que é um Atributo?</h3>
-                <p>Um <strong>atributo</strong> adiciona informação extra ao elemento. Possui <strong>nome</strong> e <strong>valor</strong>.</p>
-
-                <pre><code class="code-block">&lt;img src="foto.jpg" alt="Descrição"&gt;</code></pre>
-
-                <div class="info-box info">
-                    <strong>📌 Exemplo acima:</strong>
-                    <ul>
-                        <li><strong>src</strong> é um atributo que define a fonte (caminho) da imagem</li>
-                        <li><strong>alt</strong> é um atributo que define texto alternativo</li>
-                    </ul>
-                </div>
-
-                <h3>🔄 Aninhamento (Nesting)</h3>
-                <p>Elementos podem conter outros elementos dentro deles:</p>
-
-                <pre><code class="code-block">&lt;div&gt;
-    &lt;h1&gt;Título&lt;/h1&gt;
-    &lt;p&gt;Parágrafo dentro da div&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 12: TAGS COMUNS -->
+        <!-- SEÇÃO 1: VISÃO GERAL DAS TAGS -->
         <section class="content-section" id="tags-comuns">
-            <span class="section-label">12 · TAGS COMUNS DO HTML</span>
+            <span class="section-label">01 · TAGS COMUNS DO HTML</span>
             <h1>As tags básicas que você <span class="highlight">usará todos os dias</span>.</h1>
             
             <div class="content-block">
@@ -523,9 +169,465 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 13: TAGS SEMÂNTICAS -->
+        <!-- SEÇÃO 2: PARÁGRAFOS -->
+        <section class="content-section" id="paragrafos">
+            <span class="section-label">02 · PARÁGRAFOS: &lt;p&gt;</span>
+            <h1>O bloco básico de <span class="highlight">todo texto</span>.</h1>
+
+            <div class="content-block">
+                <p>O <code>&lt;p&gt;</code> representa um <strong>parágrafo</strong>: um bloco de texto sobre uma mesma ideia. É o elemento mais usado em qualquer página com conteúdo.</p>
+                <pre><code class="code-block">&lt;p&gt;O HTML organiza o conteúdo da página.&lt;/p&gt;
+&lt;p&gt;O CSS cuida da aparência desse conteúdo.&lt;/p&gt;</code></pre>
+
+                <h3>📏 Comportamento padrão</h3>
+                <ul>
+                    <li>É um elemento de <strong>bloco</strong>: começa em uma nova linha e ocupa toda a largura</li>
+                    <li>O navegador aplica uma <strong>margem</strong> acima e abaixo (cerca de 1em)</li>
+                    <li>Espaços e quebras de linha no código são <strong>colapsados</strong> em um único espaço</li>
+                    <li>A quebra de linha visual acontece sozinha quando o texto chega ao fim da largura</li>
+                </ul>
+
+                <h3>🚫 O que NÃO pode ficar dentro de um &lt;p&gt;</h3>
+                <p>O parágrafo só aceita <strong>conteúdo de frase</strong> (texto e elementos inline). Se você colocar um elemento de bloco, o navegador <strong>fecha o &lt;p&gt; automaticamente</strong> antes dele:</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>O que você escreveu</h4>
+                        <pre><code class="code-block">&lt;p&gt;
+  Texto
+  &lt;div&gt;Bloco&lt;/div&gt;
+&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>O que o navegador entende</h4>
+                        <pre><code class="code-block">&lt;p&gt;Texto&lt;/p&gt;
+&lt;div&gt;Bloco&lt;/div&gt;
+&lt;p&gt;&lt;/p&gt;  &lt;!-- p vazio! --&gt;</code></pre>
+                    </div>
+                </div>
+                <p>Elementos proibidos dentro de <code>&lt;p&gt;</code>: <code>div</code>, <code>h1</code>–<code>h6</code>, <code>ul</code>, <code>ol</code>, <code>table</code>, <code>blockquote</code>, <code>pre</code>, <code>section</code>, <code>form</code> e até outro <code>p</code>.</p>
+
+                <h3>↩️ &lt;br&gt; não é parágrafo</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>❌ Errado</h4>
+                        <pre><code class="code-block">Primeira ideia.&lt;br&gt;&lt;br&gt;
+Segunda ideia.&lt;br&gt;&lt;br&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>✅ Certo</h4>
+                        <pre><code class="code-block">&lt;p&gt;Primeira ideia.&lt;/p&gt;
+&lt;p&gt;Segunda ideia.&lt;/p&gt;</code></pre>
+                    </div>
+                </div>
+                <p>Use <code>&lt;br&gt;</code> só quando a quebra de linha <strong>faz parte do conteúdo</strong>: endereços, poemas, letras de música.</p>
+                <pre><code class="code-block">&lt;p&gt;
+  Batatinha quando nasce&lt;br&gt;
+  Espalha a rama pelo chão
+&lt;/p&gt;</code></pre>
+
+                <h3>➖ &lt;hr&gt;: mudança de assunto</h3>
+                <p>O <code>&lt;hr&gt;</code> não é "uma linha decorativa": ele representa uma <strong>quebra temática</strong> entre parágrafos (mudança de cena em uma história, troca de assunto). A linha é só a aparência padrão. Para linhas decorativas, use <code>border</code> no CSS.</p>
+
+                <div class="info-box tip">
+                    <strong>✨ Dica de leitura:</strong> parágrafos curtos (3 a 5 linhas) e linhas com <strong>50 a 75 caracteres</strong> são mais fáceis de ler. No CSS: <code>p { max-width: 65ch; }</code>, onde <code>ch</code> é a largura do caractere "0".
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: TÍTULOS: H1 A H6 -->
+        <section class="content-section" id="titulos">
+            <span class="section-label">03 · TÍTULOS: &lt;h1&gt; A &lt;h6&gt;</span>
+            <h1>Seis níveis para organizar <span class="highlight">qualquer conteúdo</span>.</h1>
+
+            <div class="content-block">
+                <p>Os títulos (<em>headings</em>) criam a <strong>estrutura</strong> do texto, como o sumário de um livro. O número indica o <strong>nível na hierarquia</strong>, não o tamanho da letra.</p>
+
+                <h3>👀 Resultado Visual (tamanhos padrão do navegador):</h3>
+                <div class="preview-box headings-demo" aria-label="Exemplo visual dos tamanhos de título">
+                    <p class="hd hd1">&lt;h1&gt; Título principal (2em)</p>
+                    <p class="hd hd2">&lt;h2&gt; Seção (1.5em)</p>
+                    <p class="hd hd3">&lt;h3&gt; Subseção (1.17em)</p>
+                    <p class="hd hd4">&lt;h4&gt; Tópico (1em)</p>
+                    <p class="hd hd5">&lt;h5&gt; Subtópico (0.83em)</p>
+                    <p class="hd hd6">&lt;h6&gt; Menor nível (0.67em)</p>
+                </div>
+                <p><small>Nesta demonstração usamos parágrafos estilizados para não criar títulos falsos na estrutura desta página. 😉</small></p>
+
+                <h3>📐 As regras de ouro</h3>
+                <table class="content-table">
+                    <thead><tr><th>Regra</th><th>Por quê</th></tr></thead>
+                    <tbody>
+                        <tr><td>Um <code>&lt;h1&gt;</code> por página, descrevendo o assunto principal</td><td>É o "título do livro": buscadores e leitores de tela o usam para entender a página</td></tr>
+                        <tr><td>Não pule níveis (<code>h2</code> → <code>h4</code>)</td><td>Quem navega por títulos acha que faltou uma seção</td></tr>
+                        <tr><td>Escolha o nível pela <strong>hierarquia</strong>, não pelo tamanho</td><td>O tamanho se ajusta no CSS; o significado não</td></tr>
+                        <tr><td>Não use títulos para deixar texto grande ou em negrito</td><td>Cria uma estrutura falsa que confunde tecnologias assistivas</td></tr>
+                        <tr><td>Toda <code>&lt;section&gt;</code> deveria ter um título</td><td>O título dá nome à seção</td></tr>
+                        <tr><td>Títulos curtos e descritivos</td><td>Muitas pessoas só leem os títulos ao "escanear" a página</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🧭 Gerador de sumário: veja a hierarquia do seu HTML</h3>
+                <p>Escreva títulos abaixo. O sumário mostra a estrutura e aponta problemas.</p>
+                <div class="preview-box">
+                    <label for="outline-input" class="demo-label">Seu HTML:</label>
+                    <textarea id="outline-input" class="demo-input" rows="8" spellcheck="false">&lt;h1&gt;Receitas da Vó&lt;/h1&gt;
+&lt;h2&gt;Doces&lt;/h2&gt;
+&lt;h3&gt;Bolo de cenoura&lt;/h3&gt;
+&lt;h3&gt;Pudim&lt;/h3&gt;
+&lt;h2&gt;Salgados&lt;/h2&gt;
+&lt;h4&gt;Coxinha&lt;/h4&gt;
+&lt;h1&gt;Contato&lt;/h1&gt;</textarea>
+                    <p class="demo-label">Sumário gerado:</p>
+                    <div id="outline-output" class="outline-output" aria-live="polite"></div>
+                </div>
+
+                <h3>📦 &lt;hgroup&gt;: título + subtítulo</h3>
+                <p>Para um subtítulo ou slogan junto do título, use <code>&lt;hgroup&gt;</code> com um <code>&lt;p&gt;</code>, e não um <code>&lt;h2&gt;</code>, que criaria uma seção falsa:</p>
+                <pre><code class="code-block">&lt;hgroup&gt;
+  &lt;h1&gt;HTML Lab&lt;/h1&gt;
+  &lt;p&gt;Aprende mexendo, não decorando.&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+
+                <div class="info-box info">
+                    <strong>📌 Leitores de tela:</strong> no NVDA e no VoiceOver, a tecla <kbd>H</kbd> pula de título em título, e as teclas <kbd>1</kbd> a <kbd>6</kbd> pulam para um nível específico. Segundo a pesquisa anual da WebAIM com usuários de leitores de tela, navegar pelos títulos é a forma mais comum de encontrar informação em uma página longa. Títulos bem feitos são o "mapa" da página.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: COMO HIERARQUIZAR CONTEÚDO -->
+        <section class="content-section" id="hierarquia">
+            <span class="section-label">04 · COMO HIERARQUIZAR CONTEÚDO</span>
+            <h1>Do mais importante para o <span class="highlight">detalhe</span>.</h1>
+
+            <div class="content-block">
+                <p>Hierarquizar é decidir <strong>o que é mais importante</strong> e organizar o texto para que o leitor encontre rápido o que procura. Antes de escrever HTML, pense na estrutura como um sumário.</p>
+
+                <h3>🗂️ Passo a passo</h3>
+                <ol>
+                    <li><strong>Defina o assunto principal</strong>: ele vira o <code>&lt;h1&gt;</code></li>
+                    <li><strong>Liste os grandes tópicos</strong>: cada um vira um <code>&lt;h2&gt;</code></li>
+                    <li><strong>Divida tópicos grandes</strong> em subtópicos: <code>&lt;h3&gt;</code>, <code>&lt;h4&gt;</code>...</li>
+                    <li><strong>Escreva parágrafos curtos</strong>, um por ideia</li>
+                    <li><strong>Destaque o essencial</strong> com <code>&lt;strong&gt;</code>, com moderação</li>
+                    <li><strong>Transforme sequências em listas</strong> (<code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code>)</li>
+                </ol>
+
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>📋 O sumário (planejamento)</h4>
+                        <pre><code class="code-block">Guia de Viagem: Recife
+├── Quando ir
+├── Onde ficar
+│   ├── Boa Viagem
+│   └── Recife Antigo
+└── O que comer
+    ├── Bolo de rolo
+    └── Tapioca</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>🏷️ O HTML (execução)</h4>
+                        <pre><code class="code-block">&lt;h1&gt;Guia de Viagem: Recife&lt;/h1&gt;
+&lt;h2&gt;Quando ir&lt;/h2&gt;
+&lt;h2&gt;Onde ficar&lt;/h2&gt;
+&lt;h3&gt;Boa Viagem&lt;/h3&gt;
+&lt;h3&gt;Recife Antigo&lt;/h3&gt;
+&lt;h2&gt;O que comer&lt;/h2&gt;
+&lt;h3&gt;Bolo de rolo&lt;/h3&gt;
+&lt;h3&gt;Tapioca&lt;/h3&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>🔺 Pirâmide invertida</h3>
+                <p>Técnica do jornalismo, perfeita para a web: comece pela <strong>conclusão</strong> e pelo que importa mais, depois os detalhes e por fim o contexto. Muita gente lê só o começo de cada seção.</p>
+
+                <h3>👁️ Hierarquia visual × hierarquia semântica</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Semântica (HTML)</h4>
+                        <p>Qual é o <strong>nível de importância</strong> do conteúdo: <code>h1</code>, <code>h2</code>, <code>strong</code>, ordem no código.</p>
+                    </div>
+                    <div class="column">
+                        <h4>Visual (CSS)</h4>
+                        <p>Como ele <strong>parece</strong>: tamanho, peso, cor, espaçamento e contraste.</p>
+                    </div>
+                </div>
+                <p>As duas devem concordar, mas são independentes: um <code>&lt;h2&gt;</code> pode ser visualmente menor que um parágrafo de destaque, e tudo bem, desde que a <strong>estrutura</strong> esteja correta.</p>
+
+                <div class="info-box tip">
+                    <strong>✨ Teste do "escaneamento":</strong> leia só os títulos da sua página. Se der para entender o assunto e achar qualquer informação, a hierarquia está boa.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: ÊNFASE: STRONG, EM, B, I -->
+        <section class="content-section" id="enfase">
+            <span class="section-label">05 · ÊNFASE E IMPORTÂNCIA: STRONG, EM, B, I</span>
+            <h1>Negrito e itálico com <span class="highlight">significado</span>.</h1>
+
+            <div class="content-block">
+                <p>Visualmente, <code>&lt;strong&gt;</code> e <code>&lt;b&gt;</code> ficam em negrito, e <code>&lt;em&gt;</code> e <code>&lt;i&gt;</code> ficam em itálico. Mas o <strong>significado</strong> de cada um é diferente, e é isso que importa para buscadores e leitores de tela.</p>
+
+                <table class="content-table">
+                    <thead><tr><th>Tag</th><th>Significado</th><th>Quando usar</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;strong&gt;</code></td><td><strong>Importância</strong>, seriedade ou urgência</td><td>Avisos, alertas, a parte que não pode ser ignorada</td><td><strong>Não</strong> desligue o computador.</td></tr>
+                        <tr><td><code>&lt;em&gt;</code></td><td><em>Ênfase</em> na fala: muda o sentido da frase</td><td>A palavra que você diria com outra entonação</td><td>Eu <em>adoro</em> segunda-feira.</td></tr>
+                        <tr><td><code>&lt;b&gt;</code></td><td>Chamar atenção, <b>sem</b> importância extra</td><td>Palavras-chave, nomes de produtos, a primeira frase de um texto</td><td>Adicione <b>farinha</b> e <b>ovos</b>.</td></tr>
+                        <tr><td><code>&lt;i&gt;</code></td><td>Voz ou tom <i>diferente</i> do texto</td><td>Termos estrangeiros, nomes científicos, pensamentos, nomes de navios</td><td>O <i lang="en">feedback</i> foi positivo.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎭 O em muda o sentido da frase</h3>
+                <div class="preview-box">
+                    <p><em>Eu</em> não comi o bolo. <small>(foi outra pessoa)</small></p>
+                    <p>Eu <em>não</em> comi o bolo. <small>(nego com força)</small></p>
+                    <p>Eu não <em>comi</em> o bolo. <small>(talvez eu tenha só provado)</small></p>
+                    <p>Eu não comi o <em>bolo</em>. <small>(comi outra coisa)</small></p>
+                </div>
+
+                <h3>🪆 Níveis de importância (aninhamento)</h3>
+                <p>Aninhar aumenta a intensidade: cada <code>&lt;strong&gt;</code> dentro de outro indica ainda mais importância.</p>
+                <pre><code class="code-block">&lt;p&gt;&lt;strong&gt;Atenção: &lt;strong&gt;não toque nos fios&lt;/strong&gt; desencapados.&lt;/strong&gt;&lt;/p&gt;</code></pre>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Não exagere:</strong> se tudo está em negrito, nada se destaca. Use ênfase em poucas palavras por parágrafo. E para algo só <em>visual</em> (como deixar um título de card em negrito), use CSS: <code>font-weight: bold</code> e <code>font-style: italic</code>.
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Mito:</strong> "<code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> estão proibidos no HTML5". Não estão! Eles foram <strong>redefinidos</strong> com significados próprios. O erro é usá-los quando o certo seria <code>strong</code>/<code>em</code>, e vice-versa.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: OUTRAS TAGS DE TEXTO -->
+        <section class="content-section" id="outras-tags-texto">
+            <span class="section-label">06 · OUTRAS TAGS DE FORMATAÇÃO DE TEXTO</span>
+            <h1>O kit completo para <span class="highlight">marcar texto</span>.</h1>
+
+            <div class="content-block">
+                <p>Além de <code>strong</code> e <code>em</code>, o HTML tem dezenas de elementos de texto, cada um com um significado preciso. Veja cada um funcionando na coluna "Resultado" (passe o mouse sobre a sigla CSS para ver o <code>title</code> do <code>&lt;abbr&gt;</code>).</p>
+
+                <table class="content-table">
+                    <thead><tr><th>Tag</th><th>Significado</th><th>Resultado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;mark&gt;</code></td><td>Destaque por relevância (marca-texto, resultado de busca)</td><td>Resultado para <mark>HTML</mark></td></tr>
+                        <tr><td><code>&lt;small&gt;</code></td><td>Letras miúdas: avisos legais, direitos, observações</td><td><small>*Sujeito a disponibilidade.</small></td></tr>
+                        <tr><td><code>&lt;del&gt;</code></td><td>Texto <strong>removido</strong> de um documento</td><td>Preço: <del>R$ 99</del> R$ 59</td></tr>
+                        <tr><td><code>&lt;ins&gt;</code></td><td>Texto <strong>inserido</strong> depois</td><td>Prazo: <del>sexta</del> <ins>segunda</ins></td></tr>
+                        <tr><td><code>&lt;s&gt;</code></td><td>Informação que não é mais precisa ou relevante</td><td><s>Ingressos à venda</s> Esgotado!</td></tr>
+                        <tr><td><code>&lt;u&gt;</code></td><td>Anotação não textual (ex.: erro de ortografia)</td><td>Eu <u class="spell">exeção</u> a regra</td></tr>
+                        <tr><td><code>&lt;sub&gt;</code></td><td>Subscrito (índice)</td><td>H<sub>2</sub>O, CO<sub>2</sub></td></tr>
+                        <tr><td><code>&lt;sup&gt;</code></td><td>Sobrescrito (expoente, nota)</td><td>E = mc<sup>2</sup>, 1<sup>º</sup></td></tr>
+                        <tr><td><code>&lt;abbr&gt;</code></td><td>Abreviação ou sigla, com <code>title</code> por extenso</td><td><abbr title="Cascading Style Sheets" tabindex="0">CSS</abbr></td></tr>
+                        <tr><td><code>&lt;dfn&gt;</code></td><td>Termo sendo <strong>definido</strong> naquele trecho</td><td><dfn>HTML</dfn> é uma linguagem de marcação.</td></tr>
+                        <tr><td><code>&lt;q&gt;</code></td><td>Citação curta (aspas automáticas)</td><td>Ela disse <q>bora codar</q>.</td></tr>
+                        <tr><td><code>&lt;cite&gt;</code></td><td>Título de uma obra (livro, filme, música)</td><td>Li <cite>Dom Casmurro</cite>.</td></tr>
+                        <tr><td><code>&lt;code&gt;</code></td><td>Trecho de código</td><td>Use <code>console.log()</code></td></tr>
+                        <tr><td><code>&lt;kbd&gt;</code></td><td>Tecla ou entrada do usuário</td><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td></tr>
+                        <tr><td><code>&lt;samp&gt;</code></td><td>Saída de um programa</td><td><samp>Arquivo salvo.</samp></td></tr>
+                        <tr><td><code>&lt;var&gt;</code></td><td>Variável (matemática ou programação)</td><td><var>x</var> + <var>y</var> = 10</td></tr>
+                        <tr><td><code>&lt;time&gt;</code></td><td>Data/hora legível por máquinas (<code>datetime</code>)</td><td><time datetime="2026-12-25">Natal</time></td></tr>
+                        <tr><td><code>&lt;data&gt;</code></td><td>Valor com versão para máquinas (<code>value</code>)</td><td><data value="7891234567890">Café 500g</data></td></tr>
+                        <tr><td><code>&lt;bdi&gt;</code></td><td>Isola texto de direção desconhecida (nomes de usuários)</td><td>Usuário <bdi>إيان</bdi>: 3 posts</td></tr>
+                        <tr><td><code>&lt;bdo&gt;</code></td><td>Força uma direção (<code>dir</code>)</td><td><bdo dir="rtl">HTML Lab</bdo></td></tr>
+                        <tr><td><code>&lt;ruby&gt;</code></td><td>Anotação de pronúncia (idiomas asiáticos)</td><td><ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp>字<rp>(</rp><rt>ji</rt><rp>)</rp></ruby></td></tr>
+                        <tr><td><code>&lt;address&gt;</code></td><td>Informações de contato do autor/dono</td><td><address>contato@htmlab.dev</address></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>✍️ Histórico de edições com del e ins</h3>
+                <pre><code class="code-block">&lt;p&gt;A reunião será na
+  &lt;del datetime="2026-11-20" cite="ata-12.html"&gt;terça&lt;/del&gt;
+  &lt;ins datetime="2026-11-21"&gt;quarta&lt;/ins&gt;.
+&lt;/p&gt;</code></pre>
+                <p>Os atributos <code>datetime</code> (quando mudou) e <code>cite</code> (por que mudou) registram o histórico para máquinas e ferramentas de revisão.</p>
+
+                <h3>📅 Datas que máquinas entendem</h3>
+                <pre><code class="code-block">&lt;time datetime="2026-11-28"&gt;28 de novembro&lt;/time&gt;
+&lt;time datetime="14:30"&gt;duas e meia da tarde&lt;/time&gt;
+&lt;time datetime="2026-11-28T19:00-03:00"&gt;hoje à noite&lt;/time&gt;
+&lt;time datetime="PT2H30M"&gt;2h30&lt;/time&gt;  &lt;!-- duração --&gt;</code></pre>
+
+                <div class="info-box info">
+                    <strong>📌 Atenção ao &lt;u&gt;:</strong> sublinhado na web parece <strong>link</strong>. Evite sublinhar texto comum. O <code>&lt;u&gt;</code> serve para anotações, como marcar erros de ortografia.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Acessibilidade:</strong> <code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code> e <code>&lt;mark&gt;</code> não são anunciados pela maioria dos leitores de tela. Se a informação for essencial, deixe-a clara no texto também: <code>&lt;del&gt;&lt;span class="sr-only"&gt;de &lt;/span&gt;R$ 99&lt;/del&gt;</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: SPAN E DIV -->
+        <section class="content-section" id="span-div">
+            <span class="section-label">07 · SPAN E DIV: OS CONTAINERS GENÉRICOS</span>
+            <h1>Caixas <span class="highlight">sem significado</span> (e tudo bem!).</h1>
+
+            <div class="content-block">
+                <p><code>&lt;div&gt;</code> e <code>&lt;span&gt;</code> não dizem nada sobre o conteúdo. Eles existem para <strong>agrupar</strong> elementos e servir de "gancho" para CSS e JavaScript quando nenhuma outra tag faz sentido.</p>
+
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>&lt;div&gt; (bloco)</h4>
+                        <ul>
+                            <li>Agrupa <strong>blocos</strong> de conteúdo</li>
+                            <li>Começa em nova linha e ocupa a largura toda</li>
+                            <li>Ideal para layout: cards, colunas, grids, wrappers</li>
+                        </ul>
+                        <pre><code class="code-block">&lt;div class="card"&gt;
+  &lt;h3&gt;Plano Pro&lt;/h3&gt;
+  &lt;p&gt;R$ 29/mês&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>&lt;span&gt; (inline)</h4>
+                        <ul>
+                            <li>Marca <strong>trechos dentro de uma linha</strong></li>
+                            <li>Não quebra a linha, ocupa só o tamanho do texto</li>
+                            <li>Ideal para estilizar uma palavra ou mudar o idioma</li>
+                        </ul>
+                        <pre><code class="code-block">&lt;p&gt;Status:
+  &lt;span class="verde"&gt;online&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>🤔 Qual usar? Fluxograma rápido</h3>
+                <ol>
+                    <li>Existe uma tag com o significado certo (<code>p</code>, <code>h2</code>, <code>strong</code>, <code>article</code>, <code>nav</code>...)? <strong>Use-a.</strong></li>
+                    <li>É um agrupamento só para layout/estilo de <strong>blocos</strong>? Use <code>&lt;div&gt;</code>.</li>
+                    <li>É um trecho <strong>dentro de um texto</strong> só para estilo ou idioma? Use <code>&lt;span&gt;</code>.</li>
+                </ol>
+
+                <h3>🌍 span com lang: pronúncia correta</h3>
+                <p>Leitores de tela usam o <code>lang</code> para escolher a voz e a pronúncia. Marque trechos em outro idioma:</p>
+                <pre><code class="code-block">&lt;p&gt;Ela disse &lt;span lang="en"&gt;"see you later"&lt;/span&gt; e saiu.&lt;/p&gt;</code></pre>
+
+                <div class="info-box warning">
+                    <strong>⚠️ "Divite":</strong> páginas feitas só de <code>div</code>s e <code>span</code>s funcionam visualmente, mas são invisíveis para leitores de tela e buscadores. Um <code>&lt;div class="titulo"&gt;</code> deveria ser um <code>&lt;h2&gt;</code>; um <code>&lt;span class="negrito"&gt;</code> provavelmente é um <code>&lt;strong&gt;</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: CITAÇÕES -->
+        <section class="content-section" id="citacoes">
+            <span class="section-label">08 · CITAÇÕES: BLOCKQUOTE, Q E CITE</span>
+            <h1>Dando crédito às <span class="highlight">palavras dos outros</span>.</h1>
+
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Tag</th><th>Tipo</th><th>Uso</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;blockquote&gt;</code></td><td>Bloco</td><td>Citação longa, em parágrafo separado</td></tr>
+                        <tr><td><code>&lt;q&gt;</code></td><td>Inline</td><td>Citação curta dentro de uma frase (o navegador adiciona as aspas)</td></tr>
+                        <tr><td><code>&lt;cite&gt;</code></td><td>Inline</td><td>O <strong>título da obra</strong> citada (não o nome do autor!)</td></tr>
+                        <tr><td>atributo <code>cite</code></td><td>—</td><td>URL da fonte, em <code>blockquote</code>, <code>q</code>, <code>del</code> e <code>ins</code> (invisível, para máquinas)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>📖 Citação completa com autoria</h3>
+                <pre><code class="code-block">&lt;figure&gt;
+  &lt;blockquote cite="https://www.w3.org/People/Berners-Lee/"&gt;
+    &lt;p&gt;O poder da Web está em sua universalidade.&lt;/p&gt;
+  &lt;/blockquote&gt;
+  &lt;figcaption&gt;
+    — Tim Berners-Lee, &lt;cite&gt;Weaving the Web&lt;/cite&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+                    <figure class="demo-figure">
+                        <blockquote class="preview-blockquote" cite="https://www.w3.org/People/Berners-Lee/">
+                            <p>O poder da Web está em sua universalidade.</p>
+                        </blockquote>
+                        <figcaption>— Tim Berners-Lee, <cite>Weaving the Web</cite></figcaption>
+                    </figure>
+                    <p>E citação curta: Como diz o ditado, <q>quem não arrisca não petisca</q>.</p>
+                    <p lang="en">In English: She said <q>let's code</q> and <q>it <q>works</q> now</q>.</p>
+                </div>
+
+                <div class="info-box tip">
+                    <strong>✨ Hack:</strong> as aspas do <code>&lt;q&gt;</code> mudam conforme o <code>lang</code>! Em francês viram « », em alemão „ ", e aspas aninhadas alternam entre duplas e simples automaticamente.
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Erro comum:</strong> usar <code>&lt;blockquote&gt;</code> só para recuar (indentar) um texto. Se não é uma citação, use CSS (<code>margin-left</code>).
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: PRÉ-FORMATADO E CÓDIGO -->
+        <section class="content-section" id="pre-code">
+            <span class="section-label">09 · TEXTO PRÉ-FORMATADO E CÓDIGO</span>
+            <h1>Quando cada <span class="highlight">espaço</span> importa.</h1>
+
+            <div class="content-block">
+                <p>O <code>&lt;pre&gt;</code> exibe o texto <strong>exatamente como foi digitado</strong>: espaços, tabs e quebras de linha são preservados, com fonte monoespaçada.</p>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+<pre class="demo-pre">  /\_/\
+ ( o.o )   &lt;pre&gt; mantém
+  &gt; ^ &lt;    cada espaço!</pre>
+                </div>
+
+                <h3>💻 Mostrando código</h3>
+                <p>Para blocos de código, combine <code>&lt;pre&gt;</code> (preserva a formatação) com <code>&lt;code&gt;</code> (diz que é código):</p>
+                <pre><code class="code-block">&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;p&amp;gt;Olá!&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+                <ul>
+                    <li>Escape <code>&lt;</code> como <code>&amp;lt;</code> e <code>&amp;</code> como <code>&amp;amp;</code>, senão o navegador interpreta como HTML</li>
+                    <li>A classe <code>language-*</code> é a convenção usada por bibliotecas de destaque de sintaxe (Prism, highlight.js)</li>
+                    <li>A primeira quebra de linha logo após <code>&lt;pre&gt;</code> é ignorada</li>
+                </ul>
+
+                <h3>⌨️ A família de código</h3>
+                <pre><code class="code-block">&lt;p&gt;Digite &lt;kbd&gt;npm start&lt;/kbd&gt; e pressione &lt;kbd&gt;Enter&lt;/kbd&gt;.&lt;/p&gt;
+&lt;p&gt;O terminal mostra: &lt;samp&gt;Servidor rodando na porta 3000&lt;/samp&gt;&lt;/p&gt;
+&lt;p&gt;A função &lt;code&gt;soma(&lt;var&gt;a&lt;/var&gt;, &lt;var&gt;b&lt;/var&gt;)&lt;/code&gt; retorna um número.&lt;/p&gt;</code></pre>
+
+                <div class="info-box info">
+                    <strong>📌 Dica:</strong> textos longos dentro de <code>&lt;pre&gt;</code> não quebram linha e podem estourar o layout. No CSS: <code>pre { overflow-x: auto; }</code> ou <code>white-space: pre-wrap;</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 10: ESPAÇOS E QUEBRAS -->
+        <section class="content-section" id="espacos-quebras">
+            <span class="section-label">10 · ESPAÇOS, QUEBRAS E CARACTERES ESPECIAIS</span>
+            <h1>Controlando onde o texto <span class="highlight">quebra</span>.</h1>
+
+            <div class="content-block">
+                <p>O HTML transforma qualquer sequência de espaços, tabs e quebras em <strong>um único espaço</strong>. Para controlar o fluxo do texto, use estas ferramentas:</p>
+
+                <table class="content-table">
+                    <thead><tr><th>Ferramenta</th><th>Efeito</th><th>Exemplo de uso</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;br&gt;</code></td><td>Quebra de linha forçada</td><td>Endereços, poemas</td></tr>
+                        <tr><td><code>&lt;wbr&gt;</code></td><td>Ponto <em>opcional</em> de quebra (só quebra se precisar)</td><td>URLs e palavras enormes</td></tr>
+                        <tr><td><code>&amp;nbsp;</code></td><td>Espaço que <strong>não quebra</strong> a linha</td><td><code>R$&amp;nbsp;10</code>, <code>10&amp;nbsp;kg</code>, <code>Sr.&amp;nbsp;Silva</code></td></tr>
+                        <tr><td><code>&amp;shy;</code></td><td>Hífen invisível, aparece só se quebrar ali</td><td>Palavras longas em colunas estreitas</td></tr>
+                        <tr><td><code>&amp;#8209;</code></td><td>Hífen que não quebra</td><td>Telefones: <code>9999&amp;#8209;9999</code></td></tr>
+                        <tr><td><code>&lt;pre&gt;</code></td><td>Preserva tudo</td><td>Código, arte ASCII</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎚️ Teste: arraste para estreitar a caixa</h3>
+                <div class="preview-box">
+                    <label for="wrap-range" class="demo-label">Largura: <output id="wrap-out" for="wrap-range">100</output>%</label>
+                    <input type="range" id="wrap-range" min="15" max="100" value="100" class="demo-range">
+                    <div class="wrap-demo" id="wrap-demo">
+                        <p><strong>Sem nada:</strong> https://www.exemplo.com.br/uma/url/gigantesca/sem/pontos/de/quebra</p>
+                        <p><strong>Com &lt;wbr&gt;:</strong> https://www.exemplo.com.br/<wbr>uma/<wbr>url/<wbr>gigantesca/<wbr>com/<wbr>pontos/<wbr>de/<wbr>quebra</p>
+                        <p><strong>Com &amp;shy;:</strong> anti&shy;consti&shy;tucional&shy;issima&shy;mente</p>
+                        <p><strong>Com &amp;nbsp;:</strong> O total ficou em R$&nbsp;1.250,00 e o peso em 15&nbsp;kg.</p>
+                    </div>
+                </div>
+
+                <div class="info-box tip">
+                    <strong>✨ CSS moderno para quebras:</strong> <code>overflow-wrap: anywhere</code> quebra palavras gigantes, <code>hyphens: auto</code> hifeniza automaticamente (precisa do <code>lang</code> correto) e <code>white-space: nowrap</code> impede quebras.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 11: TAGS SEMÂNTICAS -->
         <section class="content-section" id="tags-semanticas">
-            <span class="section-label">13 · TAGS SEMÂNTICAS</span>
+            <span class="section-label">11 · TAGS SEMÂNTICAS</span>
             <h1>Estruture sua página de forma <span class="highlight">significativa</span>.</h1>
             
             <div class="content-block">
@@ -587,46 +689,293 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 14: META TAGS -->
-        <section class="content-section" id="meta-tags">
-            <span class="section-label">14 · META TAGS IMPORTANTES</span>
-            <h1>Informações que <span class="highlight">o navegador precisa saber</span>.</h1>
-            
+        <!-- SEÇÃO 12: ACESSIBILIDADE E SEO -->
+        <section class="content-section" id="acessibilidade">
+            <span class="section-label">12 · ACESSIBILIDADE E SEO EM TEXTOS</span>
+            <h1>Textos que <span class="highlight">todo mundo</span> consegue ler.</h1>
+
             <div class="content-block">
                 <div class="tags-grid">
                     <div class="tag-card">
-                        <h4>meta charset</h4>
-                        <p>Define o conjunto de caracteres (use UTF-8).</p>
-                        <pre><code class="code-block">&lt;meta charset="UTF-8"&gt;</code></pre>
+                        <h4>🧭 Títulos são navegação</h4>
+                        <p>Leitores de tela listam os títulos como um sumário. Hierarquia correta = navegação rápida.</p>
                     </div>
-
                     <div class="tag-card">
-                        <h4>meta viewport</h4>
-                        <p>Configuração para responsividade em mobile.</p>
-                        <pre><code class="code-block">&lt;meta name="viewport" 
-content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+                        <h4>🌍 lang em tudo</h4>
+                        <p><code>lang="pt-BR"</code> no <code>&lt;html&gt;</code> e <code>lang="en"</code> em trechos em inglês. Sem isso, o leitor de tela lê "feedback" com pronúncia de português.</p>
                     </div>
-
                     <div class="tag-card">
-                        <h4>meta description</h4>
-                        <p>Descrição da página (usada em buscadores).</p>
-                        <pre><code class="code-block">&lt;meta name="description" 
-content="Descrição concisa da página"&gt;</code></pre>
+                        <h4>🔤 Siglas explicadas</h4>
+                        <p>Na primeira ocorrência, escreva por extenso ou use <code>&lt;abbr title&gt;</code>.</p>
                     </div>
-
                     <div class="tag-card">
-                        <h4>meta robots</h4>
-                        <p>Controla indexação em buscadores.</p>
-                        <pre><code class="code-block">&lt;meta name="robots" 
-content="index, follow"&gt;</code></pre>
+                        <h4>🎨 Cor não é significado</h4>
+                        <p>Um texto vermelho não diz "erro" para quem não enxerga cores. Use palavras e tags com significado.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🌗 Contraste</h4>
+                        <p>Mínimo de <strong>4.5:1</strong> entre texto e fundo (WCAG AA), ou 3:1 para textos grandes.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🔠 Nada de CAIXA ALTA no HTML</h4>
+                        <p>Escreva normal e use <code>text-transform: uppercase</code>. Alguns leitores de tela soletram palavras em maiúsculas.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>📏 Tamanho relativo</h4>
+                        <p>Use <code>rem</code>/<code>em</code> em vez de <code>px</code> no tamanho da fonte, para respeitar o zoom e a configuração de fonte do usuário.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🔍 SEO</h4>
+                        <p>O Google usa títulos para entender o assunto. Coloque as palavras importantes no <code>&lt;h1&gt;</code> e nos <code>&lt;h2&gt;</code>, de forma natural.</p>
+                    </div>
+                </div>
+
+                <h3>🙈 Texto só para leitores de tela</h3>
+                <p>Às vezes um título ou explicação é necessário para quem usa leitor de tela, mas não cabe visualmente. A classe <code>.sr-only</code> esconde só da tela:</p>
+                <pre><code class="code-block">.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+&lt;h2 class="sr-only"&gt;Produtos em destaque&lt;/h2&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ Não use</strong> <code>display: none</code> ou <code>visibility: hidden</code> para isso: eles escondem o conteúdo <strong>também</strong> dos leitores de tela.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 13: FORMATAÇÃO VISUAL COM CSS -->
+        <section class="content-section" id="css-texto">
+            <span class="section-label">13 · FORMATAÇÃO VISUAL COM CSS</span>
+            <h1>HTML dá o significado, CSS dá o <span class="highlight">visual</span>.</h1>
+
+            <div class="content-block">
+                <p>Tamanho, cor, fonte e espaçamento <strong>não são trabalho do HTML</strong>. Mas para formatar textos de verdade, você vai precisar destas propriedades CSS. Mexa nos controles:</p>
+
+                <div class="type-lab">
+                    <div class="type-controls">
+                        <label>Tamanho <output data-for="size">18</output>px
+                            <input type="range" data-prop="size" min="12" max="48" value="18"></label>
+                        <label>Altura da linha <output data-for="line">1.6</output>
+                            <input type="range" data-prop="line" min="1" max="2.5" step="0.1" value="1.6"></label>
+                        <label>Espaço entre letras <output data-for="spacing">0</output>px
+                            <input type="range" data-prop="spacing" min="-2" max="10" step="0.5" value="0"></label>
+                        <label>Peso <output data-for="weight">400</output>
+                            <input type="range" data-prop="weight" min="100" max="900" step="100" value="400"></label>
+                        <label>Alinhamento
+                            <select data-prop="align">
+                                <option value="left">left</option>
+                                <option value="center">center</option>
+                                <option value="right">right</option>
+                                <option value="justify">justify</option>
+                            </select></label>
+                        <label>Transformação
+                            <select data-prop="transform">
+                                <option value="none">none</option>
+                                <option value="uppercase">uppercase</option>
+                                <option value="lowercase">lowercase</option>
+                                <option value="capitalize">capitalize</option>
+                            </select></label>
+                        <label>Fonte
+                            <select data-prop="family">
+                                <option value="'Sora', sans-serif">Sora (sans-serif)</option>
+                                <option value="Georgia, serif">Georgia (serif)</option>
+                                <option value="'JetBrains Mono', monospace">JetBrains Mono (monospace)</option>
+                                <option value="'Caprasimo', serif">Caprasimo (display)</option>
+                            </select></label>
+                        <label>Cor
+                            <input type="color" data-prop="color" value="#1a1a1a"></label>
+                    </div>
+                    <div class="type-preview">
+                        <p id="type-sample">O HTML organiza o texto em parágrafos, títulos e ênfases. O CSS decide como ele vai parecer na tela: tamanho, cor, fonte e espaçamento.</p>
+                        <pre class="type-css" id="type-css" aria-live="polite"></pre>
+                    </div>
+                </div>
+
+                <h3>📋 Propriedades de texto mais usadas</h3>
+                <table class="content-table">
+                    <thead><tr><th>Propriedade</th><th>Controla</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>font-family</code></td><td>Fonte (com alternativas)</td><td><code>'Sora', Arial, sans-serif</code></td></tr>
+                        <tr><td><code>font-size</code></td><td>Tamanho</td><td><code>1.125rem</code></td></tr>
+                        <tr><td><code>font-weight</code></td><td>Peso (100 a 900)</td><td><code>700</code> ou <code>bold</code></td></tr>
+                        <tr><td><code>font-style</code></td><td>Itálico</td><td><code>italic</code></td></tr>
+                        <tr><td><code>line-height</code></td><td>Altura da linha</td><td><code>1.6</code> (sem unidade!)</td></tr>
+                        <tr><td><code>letter-spacing</code></td><td>Espaço entre letras</td><td><code>0.05em</code></td></tr>
+                        <tr><td><code>text-align</code></td><td>Alinhamento</td><td><code>center</code></td></tr>
+                        <tr><td><code>text-transform</code></td><td>Maiúsculas/minúsculas</td><td><code>uppercase</code></td></tr>
+                        <tr><td><code>text-decoration</code></td><td>Sublinhado/riscado</td><td><code>underline wavy red</code></td></tr>
+                        <tr><td><code>text-indent</code></td><td>Recuo da primeira linha</td><td><code>2em</code></td></tr>
+                        <tr><td><code>color</code></td><td>Cor do texto</td><td><code>#ff6b35</code></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <strong>✨ Tipografia fluida:</strong> <code>font-size: clamp(1rem, 2.5vw, 2rem);</code> faz o texto crescer com a tela, mas nunca menor que 1rem nem maior que 2rem.
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Evite <code>text-align: justify</code></strong> em textos longos na web: sem hifenização, ele cria "rios" de espaço em branco que dificultam a leitura, principalmente para pessoas com dislexia.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 14: TAGS OBSOLETAS -->
+        <section class="content-section" id="tags-obsoletas">
+            <span class="section-label">14 · TAGS OBSOLETAS: NÃO USE!</span>
+            <h1>O cemitério das tags de <span class="highlight">formatação</span>.</h1>
+
+            <div class="content-block">
+                <p>Nos anos 90, o HTML fazia o papel do CSS. Essas tags foram <strong>removidas</strong> do padrão. Os navegadores ainda exibem várias delas por compatibilidade, mas <strong>não use em projetos novos</strong>:</p>
+                <table class="content-table">
+                    <thead><tr><th>❌ Obsoleta</th><th>Fazia</th><th>✅ Use no lugar</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;font color size face&gt;</code></td><td>Cor, tamanho e fonte</td><td>CSS: <code>color</code>, <code>font-size</code>, <code>font-family</code></td></tr>
+                        <tr><td><code>&lt;center&gt;</code></td><td>Centralizar</td><td><code>text-align: center</code></td></tr>
+                        <tr><td><code>&lt;big&gt;</code></td><td>Texto maior</td><td><code>font-size</code></td></tr>
+                        <tr><td><code>&lt;strike&gt;</code></td><td>Riscado</td><td><code>&lt;s&gt;</code> ou <code>&lt;del&gt;</code></td></tr>
+                        <tr><td><code>&lt;tt&gt;</code></td><td>Fonte de máquina de escrever</td><td><code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code></td></tr>
+                        <tr><td><code>&lt;acronym&gt;</code></td><td>Sigla</td><td><code>&lt;abbr&gt;</code></td></tr>
+                        <tr><td><code>&lt;marquee&gt;</code></td><td>Texto deslizando 🙃</td><td>Animação CSS (com moderação!)</td></tr>
+                        <tr><td><code>&lt;blink&gt;</code></td><td>Texto piscando 😵</td><td>Nada. Por favor, nada.</td></tr>
+                        <tr><td><code>&lt;basefont&gt;</code></td><td>Fonte padrão da página</td><td>CSS no <code>body</code></td></tr>
+                        <tr><td><code>align="center"</code> em <code>&lt;p&gt;</code>/<code>&lt;h1&gt;</code></td><td>Alinhamento</td><td><code>text-align</code></td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box info">
+                    <strong>📌 Por que foram removidas?</strong> Elas misturavam <strong>aparência</strong> com <strong>estrutura</strong>. Para mudar a cor de todos os títulos de um site, era preciso editar cada <code>&lt;font&gt;</code> em cada página. Com CSS, é uma linha.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 15: HACKS E TRUQUES -->
+        <section class="content-section" id="hacks">
+            <span class="section-label">15 · HACKS E TRUQUES AVANÇADOS</span>
+            <h1>Tipografia de <span class="highlight">nível profissional</span>.</h1>
+
+            <div class="content-block">
+                <h3>👀 Resultado Visual (os hacks funcionando):</h3>
+                <div class="preview-box hacks-text">
+                    <p class="drop-cap">Era uma vez um parágrafo comum que ganhou uma letra capitular com <code>::first-letter</code>, sem nenhuma imagem e sem nenhum span extra no HTML.</p>
+                    <p class="balance-demo"><strong>text-wrap: balance</strong> deixa títulos de várias linhas com larguras equilibradas</p>
+                    <p class="clamp-demo">Este texto usa <code>line-clamp</code> para mostrar só duas linhas e cortar o resto com reticências, como nas prévias de posts de redes sociais e cards de notícias. Todo este final não aparece na tela.</p>
+                    <p class="ellipsis-demo">Uma linha só com reticências no final quando o texto é maior que a caixa disponível</p>
+                    <p class="gradient-text">Texto com gradiente</p>
+                    <p class="selection-demo">Selecione este texto com o mouse 🖱️ e veja a cor personalizada com <code>::selection</code>.</p>
+                    <p class="vertical-demo">縦書き vertical</p>
+                    <p class="nums-demo">Números tabulares:<br><span>1.111,11</span><br><span>8.888,88</span></p>
+                </div>
+
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Letra capitular (drop cap)</h4>
+                        <pre><code class="code-block">p::first-letter {
+  float: left;
+  font-size: 3.5em;
+  line-height: 1;
+  margin-right: 0.1em;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Títulos equilibrados e sem "viúvas"</h4>
+                        <pre><code class="code-block">h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; } /* evita palavra sozinha na última linha */</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Limitar a N linhas</h4>
+                        <pre><code class="code-block">.resumo {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Reticências em uma linha</h4>
+                        <pre><code class="code-block">.titulo {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Texto com gradiente</h4>
+                        <pre><code class="code-block">.gradiente {
+  background: linear-gradient(90deg, #ff6b35, #4a90a4);
+  background-clip: text;
+  color: transparent;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Cor da seleção</h4>
+                        <pre><code class="code-block">::selection {
+  background: #ff6b35;
+  color: white;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Hifenização automática</h4>
+                        <p>Funciona se o <code>lang</code> estiver correto.</p>
+                        <pre><code class="code-block">&lt;html lang="pt-BR"&gt;
+p { hyphens: auto; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Números alinhados em tabelas</h4>
+                        <pre><code class="code-block">td { font-variant-numeric: tabular-nums; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Texto vertical</h4>
+                        <pre><code class="code-block">.vertical { writing-mode: vertical-rl; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. mark para destacar a busca</h4>
+                        <p>Destaque os termos pesquisados nos resultados, como o Google faz:</p>
+                        <pre><code class="code-block">&lt;p&gt;Aprenda &lt;mark&gt;HTML&lt;/mark&gt; do zero&lt;/p&gt;
+
+mark { background: #ffe066; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>11. Conteúdo gerado por CSS</h4>
+                        <p>Adicione ícones e textos decorativos sem sujar o HTML:</p>
+                        <pre><code class="code-block">.novo::after { content: " 🆕"; }
+a[href^="http"]::after { content: " ↗"; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>12. Texto editável na página</h4>
+                        <pre><code class="code-block">&lt;p contenteditable="true"&gt;
+  Clique e edite este parágrafo!
+&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>13. Impedir seleção ou copiar tudo com 1 clique</h4>
+                        <pre><code class="code-block">.botao { user-select: none; }
+.codigo-pix { user-select: all; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>14. Primeira linha diferente</h4>
+                        <pre><code class="code-block">p::first-line {
+  font-variant: small-caps;
+  font-weight: 600;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>15. Unidade ch para leitura confortável</h4>
+                        <pre><code class="code-block">article { max-width: 65ch; margin-inline: auto; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>16. Emojis e símbolos sem imagem</h4>
+                        <p>Com UTF-8, digite direto ou use o código: <code>&amp;#x1F680;</code> vira 🚀. No Windows, <kbd>Win</kbd> + <kbd>.</kbd> abre o seletor de emojis.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO 15: EXEMPLO PRÁTICO -->
+        <!-- SEÇÃO 16: EXEMPLO PRÁTICO -->
         <section class="content-section" id="exemplo-pratico">
-            <span class="section-label">15 · EXEMPLO PRÁTICO</span>
+            <span class="section-label">16 · EXEMPLO PRÁTICO</span>
             <h1>Uma página HTML <span class="highlight">completamente estruturada</span>.</h1>
             
             <div class="content-block">
@@ -668,43 +1017,47 @@ content="index, follow"&gt;</code></pre>
             </div>
         </section>
 
-        <!-- SEÇÃO 16: CHECKLIST FINAL -->
-        <section class="content-section" id="checklist">
-            <span class="section-label">16 · CHECKLIST FINAL</span>
-            <h1>Garantindo que sua página <span class="highlight">está correta</span>.</h1>
-            
+        <!-- SEÇÃO 17: BOAS PRÁTICAS -->
+        <section class="content-section" id="boas-praticas">
+            <span class="section-label">17 · BOAS PRÁTICAS E ERROS COMUNS</span>
+            <h1>Checklist de um texto <span class="highlight">bem formatado</span>.</h1>
+
             <div class="content-block">
-                <h3>✅ Sua página HTML deve ter:</h3>
+                <table class="content-table">
+                    <thead><tr><th>❌ Evite</th><th>✅ Prefira</th></tr></thead>
+                    <tbody>
+                        <tr><td>Vários <code>&lt;h1&gt;</code> ou títulos pulando níveis</td><td>Um <code>h1</code> e hierarquia contínua</td></tr>
+                        <tr><td><code>&lt;h3&gt;</code> só porque o tamanho "ficou bonito"</td><td>Nível certo + ajuste de tamanho no CSS</td></tr>
+                        <tr><td><code>&lt;br&gt;&lt;br&gt;</code> para separar parágrafos</td><td><code>&lt;p&gt;</code> para cada parágrafo</td></tr>
+                        <tr><td><code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code> para dar espaço</td><td><code>margin</code> no CSS</td></tr>
+                        <tr><td><code>&lt;b&gt;</code> para avisos importantes</td><td><code>&lt;strong&gt;</code></td></tr>
+                        <tr><td><code>&lt;div class="titulo"&gt;</code></td><td><code>&lt;h2&gt;</code> (ou o nível certo)</td></tr>
+                        <tr><td><code>&lt;blockquote&gt;</code> só para recuar texto</td><td><code>margin-left</code> no CSS</td></tr>
+                        <tr><td>Texto em CAIXA ALTA digitado no HTML</td><td><code>text-transform: uppercase</code></td></tr>
+                        <tr><td>Sublinhar texto que não é link</td><td><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code> ou <code>&lt;mark&gt;</code></td></tr>
+                        <tr><td>Blocos (<code>div</code>, <code>ul</code>, <code>h2</code>) dentro de <code>&lt;p&gt;</code></td><td>Feche o parágrafo antes do bloco</td></tr>
+                        <tr><td><code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>align</code></td><td>CSS</td></tr>
+                    </tbody>
+                </table>
 
                 <div class="info-box tip">
+                    <strong>✅ Checklist final:</strong>
                     <ul>
-                        <li>✓ <code>&lt;!DOCTYPE html&gt;</code> como primeira linha</li>
-                        <li>✓ Tag <code>&lt;html&gt;</code> com atributo <code>lang</code></li>
-                        <li>✓ Seção <code>&lt;head&gt;</code> com meta tags essenciais</li>
-                        <li>✓ Meta <code>charset="UTF-8"</code></li>
-                        <li>✓ Meta <code>viewport</code> para responsividade</li>
-                        <li>✓ Tag <code>&lt;title&gt;</code> descritiva</li>
-                        <li>✓ Seção <code>&lt;body&gt;</code> com o conteúdo</li>
-                        <li>✓ Indentação e organização adequadas</li>
-                        <li>✓ Todas as tags abertas devidamente fechadas</li>
-                        <li>✓ Atributo <code>alt</code> em todas as imagens</li>
-                        <li>✓ Um único <code>&lt;h1&gt;</code> por página</li>
-                        <li>✓ Hierarquia de títulos respeitada (h1 → h2 → h3...)</li>
+                        <li>Os títulos sozinhos formam um sumário que faz sentido?</li>
+                        <li>Cada ideia está em seu próprio parágrafo?</li>
+                        <li>As ênfases (<code>strong</code>/<code>em</code>) são poucas e significativas?</li>
+                        <li>Trechos em outro idioma têm <code>lang</code>?</li>
+                        <li>Siglas foram explicadas?</li>
+                        <li>Toda a aparência ficou no CSS?</li>
+                        <li>O <a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Validator</a> não aponta erros?</li>
                     </ul>
                 </div>
-
-                <h3>📁 Nomear o arquivo:</h3>
-                <ul>
-                    <li>Por convenção, a página principal é <strong>index.html</strong></li>
-                    <li>Use nomes descritivos em <strong>minúsculas</strong></li>
-                    <li>Separe palavras com <strong>hífen</strong> (exemplo: minha-pagina.html)</li>
-                </ul>
             </div>
         </section>
 
-        <!-- SEÇÃO 17: DESAFIO DA AULA -->
+        <!-- SEÇÃO 18: DESAFIO DA AULA -->
         <section class="content-section" id="desafio">
-            <span class="section-label">17 · DESAFIO DA AULA</span>
+            <span class="section-label">18 · DESAFIO DA AULA</span>
             <h1>Coloque seu conhecimento em <span class="highlight">prática!</span></h1>
             
             <div class="content-block">
@@ -749,13 +1102,37 @@ content="index, follow"&gt;</code></pre>
                         <li>Confirme que segue os padrões web</li>
                     </ul>
                 </div>
+
+                <div class="challenge-box">
+                    <h4>🎯 Desafio 5: Artigo de blog completo</h4>
+                    <p>Escreva um artigo sobre seu filme ou livro favorito:</p>
+                    <ul>
+                        <li>Planeje o sumário antes e teste-o no gerador de sumário desta aula</li>
+                        <li>Use <code>&lt;hgroup&gt;</code> para título + subtítulo</li>
+                        <li>Cite o título da obra com <code>&lt;cite&gt;</code> e uma frase marcante com <code>&lt;blockquote&gt;</code> + <code>&lt;figcaption&gt;</code></li>
+                        <li>Inclua a data de publicação com <code>&lt;time datetime&gt;</code></li>
+                        <li>Marque um termo estrangeiro com <code>&lt;i lang="en"&gt;</code> e uma sigla com <code>&lt;abbr&gt;</code></li>
+                    </ul>
+                </div>
+
+                <div class="challenge-box">
+                    <h4>🎯 Desafio 6: Modo hacker</h4>
+                    <p>Deixe o artigo com tipografia profissional:</p>
+                    <ul>
+                        <li>Letra capitular no primeiro parágrafo com <code>::first-letter</code></li>
+                        <li>Largura máxima de <code>65ch</code> e <code>line-height</code> de 1.6</li>
+                        <li>Títulos com <code>text-wrap: balance</code></li>
+                        <li>Uma "errata" usando <code>&lt;del&gt;</code> e <code>&lt;ins&gt;</code> com <code>datetime</code></li>
+                        <li>Um título visível só para leitores de tela com <code>.sr-only</code></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <!-- CALL TO ACTION -->
         <section class="cta-section">
             <h2>Pronto para começar?</h2>
-            <p>Agora que você entende a estrutura básica do HTML, está pronto para criar suas primeiras páginas web!</p>
+            <p>Agora que você sabe formatar e hierarquizar textos com semântica, está pronto para conectar suas páginas com links!</p>
             <div class="cta-buttons">
                 <a href="../aula1/index.html" class="btn btn-secondary"><img src="../img/right-arrow.png" alt="←" class="btn-icon-left"> Voltar para Aula 1</a>
                 <a href="../aula3/index.html" class="btn btn-primary">Ir para Aula 3 <img src="../img/right-arrow.png" alt="→" class="btn-icon"></a>
