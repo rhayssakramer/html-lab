@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
     <header class="header">
         <div class="header-container">
             <div class="logo">
@@ -22,18 +23,30 @@
                     <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 3">
                         <li><a href="#o-que-sao-links">1. O que são Links?</a></li>
                         <li><a href="#tag-a">2. A Tag &lt;a&gt;</a></li>
-                        <li><a href="#atributo-href">3. Atributo href</a></li>
-                        <li><a href="#navegacao-interna">4. Navegação Interna</a></li>
-                        <li><a href="#navegacao-externa">5. Navegação Externa</a></li>
-                        <li><a href="#ancora">6. Âncoras (#)</a></li>
-                        <li><a href="#atributo-target">7. Atributo target</a></li>
-                        <li><a href="#atributo-rel">8. Atributo rel</a></li>
-                        <li><a href="#boas-praticas">9. Boas Práticas</a></li>
-                        <li><a href="#tipos-link">10. Tipos de Links</a></li>
-                        <li><a href="#estilos">11. Estilos de Links</a></li>
-                        <li><a href="#acessibilidade">12. Acessibilidade</a></li>
-                        <li><a href="#exemplos-praticos">13. Exemplos Práticos</a></li>
-                        <li><a href="#desafio">14. Desafio da Aula</a></li>
+                        <li><a href="#anatomia-url">3. Anatomia de uma URL</a></li>
+                        <li><a href="#atributo-href">4. Atributo href</a></li>
+                        <li><a href="#caminhos">5. Caminhos Absolutos e Relativos</a></li>
+                        <li><a href="#navegacao-interna">6. Navegação Interna</a></li>
+                        <li><a href="#navegacao-externa">7. Navegação Externa</a></li>
+                        <li><a href="#ancora">8. Âncoras (#)</a></li>
+                        <li><a href="#ancoras-avancadas">9. Âncoras Avançadas</a></li>
+                        <li><a href="#atributo-target">10. Atributo target</a></li>
+                        <li><a href="#atributo-rel">11. Atributo rel</a></li>
+                        <li><a href="#outros-atributos">12. Outros Atributos do &lt;a&gt;</a></li>
+                        <li><a href="#tipos-link">13. Tipos de Links</a></li>
+                        <li><a href="#esquemas-url">14. E-mail, Telefone, WhatsApp e Mais</a></li>
+                        <li><a href="#links-blocos">15. Links em Imagens, Cards e Botões</a></li>
+                        <li><a href="#navegacao-estruturada">16. Menus, Breadcrumbs e Skip Links</a></li>
+                        <li><a href="#estilos">17. Estilos de Links</a></li>
+                        <li><a href="#estilos-avancados">18. Estilos na Prática</a></li>
+                        <li><a href="#acessibilidade">19. Acessibilidade</a></li>
+                        <li><a href="#seguranca">20. Segurança</a></li>
+                        <li><a href="#seo-performance">21. SEO e Performance</a></li>
+                        <li><a href="#hacks">22. Hacks e Truques</a></li>
+                        <li><a href="#erros-comuns">23. Erros Comuns</a></li>
+                        <li><a href="#boas-praticas">24. Boas Práticas</a></li>
+                        <li><a href="#exemplos-praticos">25. Exemplos Práticos</a></li>
+                        <li><a href="#desafio">26. Desafio da Aula</a></li>
                     </ul>
                 </div>
                 <a href="../#recursos">Recursos</a>
@@ -41,7 +54,7 @@
             </nav>
         </div>
     </header>
-    <main class="aula-container">
+    <main class="aula-container" id="conteudo" tabindex="-1">
         <section class="aula-header-hero">
             <div class="hero-content">
                 <h1>Navegação com <span class="highlight">Links</span></h1>
@@ -57,20 +70,33 @@
             <nav class="toc-list">
                 <a href="#o-que-sao-links">1. O que são Links?</a>
                 <a href="#tag-a">2. A Tag &lt;a&gt;</a>
-                <a href="#atributo-href">3. Atributo href</a>
-                <a href="#navegacao-interna">4. Navegação Interna</a>
-                <a href="#navegacao-externa">5. Navegação Externa</a>
-                <a href="#ancora">6. Âncoras (#)</a>
-                <a href="#atributo-target">7. Atributo target</a>
-                <a href="#atributo-rel">8. Atributo rel</a>
-                <a href="#boas-praticas">9. Boas Práticas</a>
-                <a href="#tipos-link">10. Tipos de Links</a>
-                <a href="#estilos">11. Estilos de Links</a>
-                <a href="#acessibilidade">12. Acessibilidade</a>
-                <a href="#exemplos-praticos">13. Exemplos Práticos</a>
-                <a href="#desafio">14. Desafio da Aula</a>
+                <a href="#anatomia-url">3. Anatomia de uma URL</a>
+                <a href="#atributo-href">4. Atributo href</a>
+                <a href="#caminhos">5. Caminhos Absolutos e Relativos</a>
+                <a href="#navegacao-interna">6. Navegação Interna</a>
+                <a href="#navegacao-externa">7. Navegação Externa</a>
+                <a href="#ancora">8. Âncoras (#)</a>
+                <a href="#ancoras-avancadas">9. Âncoras Avançadas</a>
+                <a href="#atributo-target">10. Atributo target</a>
+                <a href="#atributo-rel">11. Atributo rel</a>
+                <a href="#outros-atributos">12. Outros Atributos do &lt;a&gt;</a>
+                <a href="#tipos-link">13. Tipos de Links</a>
+                <a href="#esquemas-url">14. E-mail, Telefone, WhatsApp e Mais</a>
+                <a href="#links-blocos">15. Links em Imagens, Cards e Botões</a>
+                <a href="#navegacao-estruturada">16. Menus, Breadcrumbs e Skip Links</a>
+                <a href="#estilos">17. Estilos de Links</a>
+                <a href="#estilos-avancados">18. Estilos na Prática</a>
+                <a href="#acessibilidade">19. Acessibilidade</a>
+                <a href="#seguranca">20. Segurança</a>
+                <a href="#seo-performance">21. SEO e Performance</a>
+                <a href="#hacks">22. Hacks e Truques</a>
+                <a href="#erros-comuns">23. Erros Comuns</a>
+                <a href="#boas-praticas">24. Boas Práticas</a>
+                <a href="#exemplos-praticos">25. Exemplos Práticos</a>
+                <a href="#desafio">26. Desafio da Aula</a>
             </nav>
         </section>
+        <!-- SEÇÃO 1: O QUE SÃO LINKS? -->
         <section class="content-section" id="o-que-sao-links">
             <span class="section-label">01 · O QUE SÃO LINKS?</span>
             <h1>Links são <span class="highlight">conexões</span> entre páginas.</h1>
@@ -89,6 +115,8 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO 2: A TAG <A> -->
         <section class="content-section" id="tag-a">
             <span class="section-label">02 · A TAG &lt;a&gt;</span>
             <h1>A tag <span class="highlight">&lt;a&gt;</span> cria links.</h1>
@@ -114,8 +142,58 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO 3: ANATOMIA DE UMA URL -->
+        <section class="content-section" id="anatomia-url">
+            <span class="section-label">03 · ANATOMIA DE UMA URL</span>
+            <h1>Entendendo cada pedaço de um <span class="highlight">endereço</span>.</h1>
+            <div class="content-block">
+                <p>Todo <code>href</code> é uma <strong>URL</strong> (<em>Uniform Resource Locator</em>), o "endereço" de um recurso na web. Entender suas partes evita a maioria dos links quebrados.</p>
+                <pre><code class="code-block">  https://www.loja.com.br:443/produtos/camisa.html?cor=azul&amp;tam=M#avaliacoes
+  └─┬─┘   └──────┬──────┘└┬─┘└─────────┬─────────┘└──────┬──────┘└────┬────┘
+protocolo     domínio   porta       caminho            query      fragmento</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>Parte</th><th>Exemplo</th><th>Para que serve</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Protocolo</strong> (esquema)</td><td><code>https:</code></td><td>Como acessar o recurso. <code>https</code> é criptografado; <code>http</code> não</td></tr>
+                        <tr><td><strong>Domínio</strong> (host)</td><td><code>www.loja.com.br</code></td><td>Qual servidor. <code>www</code> é um subdomínio</td></tr>
+                        <tr><td><strong>Porta</strong></td><td><code>:443</code></td><td>"Porta de entrada" do servidor. Omitida quando é a padrão (443 no https, 80 no http)</td></tr>
+                        <tr><td><strong>Caminho</strong> (path)</td><td><code>/produtos/camisa.html</code></td><td>Qual arquivo ou página dentro do servidor</td></tr>
+                        <tr><td><strong>Query string</strong></td><td><code>?cor=azul&amp;tam=M</code></td><td>Parâmetros extras (busca, filtros), em pares <code>chave=valor</code> separados por <code>&amp;</code></td></tr>
+                        <tr><td><strong>Fragmento</strong> (hash)</td><td><code>#avaliacoes</code></td><td>Uma parte da página (âncora). <strong>Nunca é enviado ao servidor</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🔬 Dissecador de URL: cole qualquer endereço</h3>
+                <div class="preview-box">
+                    <label for="url-input" class="demo-label">URL:</label>
+                    <input id="url-input" class="demo-input" value="https://www.loja.com.br/produtos/camisa.html?cor=azul&amp;tam=M#avaliacoes" spellcheck="false">
+                    <div id="url-output" class="demo-table-wrap" aria-live="polite"></div>
+                </div>
+
+                <h3>🔤 Caracteres especiais na URL</h3>
+                <p>URLs não aceitam espaços nem acentos "crus". Eles são <strong>codificados</strong> com <code>%</code> + código hexadecimal (<em>percent-encoding</em>):</p>
+                <table class="content-table">
+                    <thead><tr><th>Caractere</th><th>Codificado</th></tr></thead>
+                    <tbody>
+                        <tr><td>espaço</td><td><code>%20</code> (ou <code>+</code> na query string)</td></tr>
+                        <tr><td><code>ç</code></td><td><code>%C3%A7</code></td></tr>
+                        <tr><td><code>&amp;</code> (dentro de um valor)</td><td><code>%26</code></td></tr>
+                        <tr><td><code>#</code> (dentro de um valor)</td><td><code>%23</code></td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box tip">
+                    <strong>✨ Dica:</strong> por isso os nomes de arquivos devem ser <strong>sem espaços e sem acentos</strong>: <code>minha-foto.jpg</code> em vez de <code>Minha Foto.jpg</code> (que vira <code>Minha%20Foto.jpg</code>). No JavaScript, <code>encodeURIComponent("pão &amp; café")</code> faz a codificação para você.
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Dentro do HTML:</strong> o <code>&amp;</code> da query string deveria ser escrito como <code>&amp;amp;</code> no atributo: <code>href="busca?q=html&amp;amp;pagina=2"</code>. Os navegadores perdoam a forma curta na maioria dos casos, mas o validador vai reclamar.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: ATRIBUTO HREF -->
         <section class="content-section" id="atributo-href">
-            <span class="section-label">03 · ATRIBUTO HREF</span>
+            <span class="section-label">04 · ATRIBUTO HREF</span>
             <h1>href define o <span class="highlight">destino</span> do link.</h1>
             <div class="content-block">
                 <p>O atributo <strong>href</strong> pode apontar para:</p>
@@ -144,8 +222,88 @@
 &lt;a href="documentos/manual.pdf" download&gt;Baixar Manual&lt;/a&gt;</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 5: CAMINHOS ABSOLUTOS E RELATIVOS -->
+        <section class="content-section" id="caminhos">
+            <span class="section-label">05 · CAMINHOS ABSOLUTOS E RELATIVOS EM DETALHE</span>
+            <h1>O GPS dos seus <span class="highlight">arquivos</span>.</h1>
+            <div class="content-block">
+                <p>Existem <strong>três formas</strong> de escrever o destino de um link. A diferença está em <strong>a partir de onde</strong> o navegador começa a procurar.</p>
+                <table class="content-table">
+                    <thead><tr><th>Tipo</th><th>Exemplo</th><th>Parte de...</th><th>Quando usar</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Absoluto</strong></td><td><code>https://site.com/blog/</code></td><td>Endereço completo</td><td>Links para outros sites</td></tr>
+                        <tr><td><strong>Relativo à raiz</strong></td><td><code>/blog/post.html</code></td><td>Raiz do domínio</td><td>Sites com servidor (não funciona abrindo o arquivo direto no PC)</td></tr>
+                        <tr><td><strong>Relativo ao documento</strong></td><td><code>../blog/post.html</code></td><td>Pasta da página atual</td><td>Projetos simples, GitHub Pages em subpasta, arquivos locais</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🧭 Os símbolos dos caminhos relativos</h3>
+                <table class="content-table">
+                    <thead><tr><th>Símbolo</th><th>Significa</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>arquivo.html</code></td><td>Na <strong>mesma pasta</strong></td><td><code>contato.html</code></td></tr>
+                        <tr><td><code>./</code></td><td>Pasta atual (explícito, igual ao anterior)</td><td><code>./contato.html</code></td></tr>
+                        <tr><td><code>pasta/</code></td><td>Entra em uma subpasta</td><td><code>blog/post-1.html</code></td></tr>
+                        <tr><td><code>../</code></td><td><strong>Sobe</strong> uma pasta</td><td><code>../index.html</code></td></tr>
+                        <tr><td><code>../../</code></td><td>Sobe duas pastas</td><td><code>../../img/logo.png</code></td></tr>
+                        <tr><td><code>/</code> no início</td><td>Começa da raiz do site</td><td><code>/css/style.css</code></td></tr>
+                        <tr><td><code>pasta/</code> (com barra no fim)</td><td>Abre o <code>index.html</code> da pasta</td><td><code>aula3/</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎮 Simulador de caminhos</h3>
+                <p>Escolha em qual página você está e escreva um <code>href</code>. Veja para onde o navegador vai.</p>
+                <div class="preview-box">
+                    <pre class="demo-tree">meu-site/
+├── index.html
+├── contato.html
+├── blog/
+│   ├── index.html
+│   ├── post-1.html
+│   └── 2026/
+│       └── natal.html
+└── img/
+    └── logo.png</pre>
+                    <label for="path-base" class="demo-label">Estou na página:</label>
+                    <select id="path-base" class="demo-input">
+                        <option value="/index.html">/index.html</option>
+                        <option value="/blog/post-1.html" selected>/blog/post-1.html</option>
+                        <option value="/blog/2026/natal.html">/blog/2026/natal.html</option>
+                    </select>
+                    <label for="path-href" class="demo-label">href:</label>
+                    <input id="path-href" class="demo-input" value="../img/logo.png" spellcheck="false">
+                    <div class="demo-row" role="group" aria-label="Exemplos de href">
+                        <button type="button" class="pill-btn" data-href="../img/logo.png">../img/logo.png</button>
+                        <button type="button" class="pill-btn" data-href="post-1.html">post-1.html</button>
+                        <button type="button" class="pill-btn" data-href="2026/natal.html">2026/natal.html</button>
+                        <button type="button" class="pill-btn" data-href="../../contato.html">../../contato.html</button>
+                        <button type="button" class="pill-btn" data-href="/contato.html">/contato.html</button>
+                        <button type="button" class="pill-btn" data-href="./">./</button>
+                        <button type="button" class="pill-btn" data-href="#comentarios">#comentarios</button>
+                    </div>
+                    <p class="demo-result" id="path-output" aria-live="polite"></p>
+                </div>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Armadilhas clássicas:</strong>
+                    <ul>
+                        <li><code>href="www.google.com"</code> sem <code>https://</code> é tratado como <strong>arquivo relativo</strong> e vira <code>meusite.com/www.google.com</code> → erro 404!</li>
+                        <li>Barra invertida (<code>img\foto.jpg</code>) é coisa do Windows: na web use sempre <code>/</code></li>
+                        <li>Caminhos do seu computador (<code>C:\Users\...</code> ou <code>file:///</code>) não funcionam para mais ninguém</li>
+                        <li>Servidores Linux diferenciam maiúsculas: <code>Foto.JPG</code> ≠ <code>foto.jpg</code></li>
+                        <li>Mais de <code>../</code> do que pastas existentes simplesmente para na raiz</li>
+                    </ul>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Dica:</strong> o <code>&lt;base href="..."&gt;</code> no <code>&lt;head&gt;</code> muda o ponto de partida de <strong>todos</strong> os caminhos relativos da página. Poderoso, mas confuso: use só se souber o que está fazendo.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: NAVEGAÇÃO INTERNA -->
         <section class="content-section" id="navegacao-interna">
-            <span class="section-label">04 · NAVEGAÇÃO INTERNA</span>
+            <span class="section-label">06 · NAVEGAÇÃO INTERNA</span>
             <h1>Links para <span class="highlight">outras páginas</span> do mesmo site.</h1>
             <div class="content-block">
                 <p>Navegação interna refere-se aos links que levam para outras páginas dentro do seu próprio site. Usamos <strong>URLs relativas</strong> para isso, o que torna seu código mais portável e eficiente.</p>
@@ -183,8 +341,10 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO 7: NAVEGAÇÃO EXTERNA -->
         <section class="content-section" id="navegacao-externa">
-            <span class="section-label">05 · NAVEGAÇÃO EXTERNA</span>
+            <span class="section-label">07 · NAVEGAÇÃO EXTERNA</span>
             <h1>Links para <span class="highlight">outros sites</span>.</h1>
             <div class="content-block">
                 <p>Navegação externa refere-se aos links que levam para sites fora do seu domínio. Esses links usam <strong>URLs absolutas</strong> com o protocolo completo (http:// ou https://).</p>
@@ -210,8 +370,10 @@
 &lt;/a&gt;</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 8: ÂNCORAS (#) -->
         <section class="content-section" id="ancora">
-            <span class="section-label">06 · ÂNCORAS (#)</span>
+            <span class="section-label">08 · ÂNCORAS (#)</span>
             <h1>Navegação dentro da <span class="highlight">mesma página</span>.</h1>
             <div class="content-block">
                 <p>Âncoras permitem que você crie links que levam para seções específicas da mesma página. Use o símbolo <strong>#</strong> seguido do id da seção.</p>
@@ -241,9 +403,81 @@
                 </ul>
             </div>
         </section>
+
+        <!-- SEÇÃO 9: ÂNCORAS AVANÇADAS -->
+        <section class="content-section" id="ancoras-avancadas">
+            <span class="section-label">09 · ÂNCORAS AVANÇADAS</span>
+            <h1>Tudo o que dá para fazer com o <span class="highlight">#</span>.</h1>
+            <div class="content-block">
+                <h3>📏 Regras do id de destino</h3>
+                <ul>
+                    <li>Deve ser <strong>único</strong> na página (se repetir, o navegador vai para o primeiro)</li>
+                    <li><strong>Sem espaços</strong>: use hífen (<code>id="perguntas-frequentes"</code>)</li>
+                    <li>Diferencia maiúsculas: <code>#Contato</code> ≠ <code>#contato</code></li>
+                    <li>Evite começar com número (<code>id="2026"</code>): funciona no link, mas complica o CSS e o <code>querySelector</code></li>
+                    <li>O antigo <code>&lt;a name="secao"&gt;</code> está <strong>obsoleto</strong>: use <code>id</code> em qualquer elemento</li>
+                </ul>
+
+                <h3>🌍 Âncora em outra página</h3>
+                <pre><code class="code-block">&lt;a href="faq.html#pagamento"&gt;Dúvidas sobre pagamento&lt;/a&gt;
+&lt;a href="https://pt.wikipedia.org/wiki/HTML#História"&gt;História do HTML&lt;/a&gt;</code></pre>
+
+                <h3>⬆️ Voltar ao topo sem precisar de id</h3>
+                <p><code>href="#top"</code> e <code>href="#"</code> levam ao topo da página nativamente, mesmo sem nenhum elemento com esse id.</p>
+
+                <h3>📌 Cabeçalho fixo cobrindo o título? scroll-margin-top</h3>
+                <p>Com um <code>header</code> fixo (sticky), o título de destino fica escondido atrás dele. Resolva com CSS:</p>
+                <pre><code class="code-block">html { scroll-behavior: smooth; }        /* rolagem suave, sem JavaScript */
+
+section[id] { scroll-margin-top: 100px; } /* espaço para o header fixo */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }         /* respeita quem prefere menos animação */
+}</code></pre>
+
+                <h3>🎯 :target: destaque o destino com CSS</h3>
+                <p>A pseudo-classe <code>:target</code> seleciona o elemento cujo id está na URL. Clique nos links abaixo:</p>
+                <div class="preview-box target-demo" data-native-anchor>
+                    <div class="demo-row">
+                        <a href="#alvo-html" class="pill-btn">#alvo-html</a>
+                        <a href="#alvo-css" class="pill-btn">#alvo-css</a>
+                        <a href="#alvo-js" class="pill-btn">#alvo-js</a>
+                    </div>
+                    <div class="target-grid">
+                        <div id="alvo-html" class="target-card">🧱 HTML: estrutura</div>
+                        <div id="alvo-css" class="target-card">🎨 CSS: estilo</div>
+                        <div id="alvo-js" class="target-card">⚙️ JS: comportamento</div>
+                    </div>
+                </div>
+                <pre><code class="code-block">.card:target {
+  border-color: #ff6b35;
+  background: #fff3e0;
+  animation: piscar 1s;
+}</code></pre>
+
+                <h3>✨ Fragmentos de texto: link para uma frase específica</h3>
+                <p>Navegadores modernos permitem linkar para <strong>qualquer trecho de texto</strong>, mesmo sem id! O texto é destacado ao abrir:</p>
+                <pre><code class="code-block">&lt;a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/a#:~:text=hiperlink"&gt;
+  Ver a definição no MDN
+&lt;/a&gt;
+
+&lt;!-- Sintaxe: #:~:text=inicio,fim --&gt;
+#:~:text=O%20elemento,links</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Hack:</strong> no Chrome/Edge, selecione um texto em qualquer site, clique com o botão direito e escolha <strong>"Copiar link para destaque"</strong>. Ele gera esse link para você.
+                </div>
+
+                <h3>🎬 Fragmentos especiais de mídia</h3>
+                <pre><code class="code-block">&lt;a href="manual.pdf#page=5"&gt;Manual, página 5&lt;/a&gt;
+&lt;a href="aula.mp4#t=90"&gt;Vídeo a partir de 1:30&lt;/a&gt;
+&lt;a href="aula.mp4#t=60,120"&gt;Trecho de 1:00 a 2:00&lt;/a&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 10: ATRIBUTO TARGET -->
         <section class="content-section" id="atributo-target">
-            <span class="section-label">07 · ATRIBUTO TARGET</span>
-            <h1>Control como o link se <span class="highlight">abre</span>.</h1>
+            <span class="section-label">10 · ATRIBUTO TARGET</span>
+            <h1>Controle como o link se <span class="highlight">abre</span>.</h1>
             <div class="content-block">
                 <p>O atributo <strong>target</strong> define onde o link deve abrir. É especialmente útil para links externos, garantindo que o usuário não saia do seu site.</p>
                 <h3>🎯 Valores de target</h3>
@@ -292,8 +526,10 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO 11: ATRIBUTO REL -->
         <section class="content-section" id="atributo-rel">
-            <span class="section-label">08 · ATRIBUTO REL</span>
+            <span class="section-label">11 · ATRIBUTO REL</span>
             <h1>Define a <span class="highlight">relação</span> entre páginas.</h1>
             <div class="content-block">
                 <p>O atributo <strong>rel</strong> (relationship) descreve a relação entre a página atual e o recurso vinculado. É importante para SEO e segurança.</p>
@@ -320,7 +556,7 @@
                 <h3>📚 Valores Principais</h3>
                 <ul>
                     <li><strong>nofollow:</strong> Buscadores não seguem este link</li>
-                    <li><strong>noopener:</strong> Novo abas não podem acessar window.opener</li>
+                    <li><strong>noopener:</strong> Novas abas não podem acessar window.opener</li>
                     <li><strong>noreferrer:</strong> Não envia informação de referência</li>
                     <li><strong>license:</strong> Indica um documento de licença</li>
                     <li><strong>author:</strong> Aponta para o autor do conteúdo</li>
@@ -328,46 +564,44 @@
                 </ul>
             </div>
         </section>
-        <section class="content-section" id="boas-praticas">
-            <span class="section-label">09 · BOAS PRÁTICAS</span>
-            <h1>Crie links de forma <span class="highlight">profissional</span>.</h1>
-            <div class="content-block">
-                <h3>✅ O que Fazer</h3>
-                <ul>
-                    <li><strong>Texto descritivo:</strong> "Clique aqui" ❌ vs "Leia nosso artigo" ✅</li>
-                    <li><strong>Links únicos:</strong> Cada link deve levar a um destino claro</li>
-                    <li><strong>Verificar destinos:</strong> Teste todos os links antes de publicar</li>
-                    <li><strong>Usar target="_blank" com rel="noopener noreferrer"</strong> para externos</li>
-                    <li><strong>Hierarquia clara:</strong> Organize links de forma lógica</li>
-                    <li><strong>Acessibilidade:</strong> Links devem ser navegáveis via teclado</li>
-                </ul>
-                <h3>❌ O que Evitar</h3>
-                <ul>
-                    <li>Textos genéricos como "clique aqui" ou "saiba mais"</li>
-                    <li>Links quebrados ou desatualizados</li>
-                    <li>Abrir links externos na mesma aba sem avisar</li>
-                    <li>Links decorativos sem função acessível</li>
-                    <li>URLs complexas ou técnicas como texto do link</li>
-                    <li>Múltiplos espaços ou quebras em links</li>
-                </ul>
-                <h3>🎯 Bom vs Ruim</h3>
-                <pre><code class="code-block">&lt;!-- ❌ RUIM --&gt;
-&lt;a href="https://blog.com"&gt;clique aqui&lt;/a&gt;
-&lt;a href="https://shop.com"&gt;https://shop.com&lt;/a&gt;
-&lt;a href="google.com"&gt;site&lt;/a&gt;
 
-&lt;!-- ✅ BOM --&gt;
-&lt;a href="https://blog.com" rel="nofollow"&gt;Leia nosso Blog&lt;/a&gt;
-&lt;a href="https://shop.com" target="_blank" rel="noopener noreferrer"&gt;
-    Visite nossa Loja
-&lt;/a&gt;
-&lt;a href="https://www.google.com" target="_blank" rel="noopener noreferrer"&gt;
-    Pesquisar no Google
-&lt;/a&gt;</code></pre>
+        <!-- SEÇÃO 12: OUTROS ATRIBUTOS DO <A> -->
+        <section class="content-section" id="outros-atributos">
+            <span class="section-label">12 · OUTROS ATRIBUTOS DO &lt;a&gt;</span>
+            <h1>Atributos que <span class="highlight">quase ninguém</span> conhece.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>href</code></td><td>Destino do link</td><td><code>href="sobre.html"</code></td></tr>
+                        <tr><td><code>target</code></td><td>Onde abrir</td><td><code>target="_blank"</code></td></tr>
+                        <tr><td><code>rel</code></td><td>Relação com o destino</td><td><code>rel="noopener"</code></td></tr>
+                        <tr><td><code>download</code></td><td>Baixa em vez de abrir (só mesma origem); o valor sugere o nome do arquivo</td><td><code>download="cv.pdf"</code></td></tr>
+                        <tr><td><code>hreflang</code></td><td>Idioma da página de destino</td><td><code>hreflang="en"</code></td></tr>
+                        <tr><td><code>type</code></td><td>Tipo do arquivo de destino (dica)</td><td><code>type="application/pdf"</code></td></tr>
+                        <tr><td><code>referrerpolicy</code></td><td>Quanta informação de origem enviar</td><td><code>referrerpolicy="no-referrer"</code></td></tr>
+                        <tr><td><code>ping</code></td><td>URLs notificadas quando o link é clicado (analytics)</td><td><code>ping="/registrar-clique"</code></td></tr>
+                        <tr><td><code>title</code></td><td>Dica ao passar o mouse (não substitui um bom texto)</td><td><code>title="Abre em nova aba"</code></td></tr>
+                        <tr><td><code>aria-current</code></td><td>Marca o link da página atual</td><td><code>aria-current="page"</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🌐 Versões em outros idiomas</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Idiomas"&gt;
+  &lt;a href="/en/" hreflang="en" lang="en"&gt;English&lt;/a&gt;
+  &lt;a href="/es/" hreflang="es" lang="es"&gt;Español&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+                <p>Repare: o nome de cada idioma fica escrito <strong>no próprio idioma</strong>, com <code>lang</code>, para o leitor de tela pronunciar certo.</p>
+
+                <div class="info-box info">
+                    <strong>📌 &lt;a&gt; sem href:</strong> é permitido e vira um <strong>placeholder</strong>: não é clicável nem focável pelo teclado. Útil para o item da página atual em um menu, ou um link que só será ativado depois.
+                </div>
             </div>
         </section>
+
+        <!-- SEÇÃO 13: TIPOS DE LINKS -->
         <section class="content-section" id="tipos-link">
-            <span class="section-label">10 · TIPOS DE LINKS</span>
+            <span class="section-label">13 · TIPOS DE LINKS</span>
             <h1>Diferentes tipos de <span class="highlight">links</span> para diferentes propósitos.</h1>
             <div class="content-block">
                 <h3>🔗 Links de Navegação</h3>
@@ -383,7 +617,7 @@
                 <h3>📱 Link de Telefone</h3>
                 <pre><code class="code-block">&lt;a href="tel:+5511999999999"&gt;Ligar para +55 11 99999-9999&lt;/a&gt;
 &lt;a href="sms:+5511999999999?body=Olá"&gt;Enviar SMS&lt;/a&gt;
-&lt;a href="whatsapp://send?phone=5511999999999"&gt;Enviar WhatsApp&lt;/a&gt;</code></pre>
+&lt;a href="https://wa.me/5511999999999"&gt;Enviar WhatsApp&lt;/a&gt;</code></pre>
                 <h3>📥 Link de Download</h3>
                 <pre><code class="code-block">&lt;a href="documentos/manual.pdf" download&gt;Baixar Manual PDF&lt;/a&gt;
 &lt;a href="arquivos/imagem.jpg" download="minha-imagem"&gt;
@@ -398,8 +632,211 @@
 &lt;/a&gt;</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 14: E-MAIL, TELEFONE, WHATSAPP E MAIS -->
+        <section class="content-section" id="esquemas-url">
+            <span class="section-label">14 · LINKS ESPECIAIS: E-MAIL, TELEFONE, WHATSAPP E MAIS</span>
+            <h1>Links que abrem <span class="highlight">aplicativos</span>.</h1>
+            <div class="content-block">
+                <p>O começo do <code>href</code> (o <em>esquema</em>) decide o que acontece ao clicar. Além de <code>https:</code>, existem vários outros:</p>
+                <table class="content-table">
+                    <thead><tr><th>Esquema</th><th>Abre</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>mailto:</code></td><td>App de e-mail</td><td><code>mailto:oi@site.com</code></td></tr>
+                        <tr><td><code>tel:</code></td><td>Discador do celular</td><td><code>tel:+5581999999999</code></td></tr>
+                        <tr><td><code>sms:</code></td><td>App de mensagens</td><td><code>sms:+5581999999999?body=Oi</code></td></tr>
+                        <tr><td><code>https://wa.me/</code></td><td>WhatsApp (celular e computador)</td><td><code>https://wa.me/5581999999999?text=Oi</code></td></tr>
+                        <tr><td><code>geo:</code></td><td>App de mapas (principalmente Android)</td><td><code>geo:-8.0631,-34.8711</code></td></tr>
+                        <tr><td><code>https://maps.google.com/?q=</code></td><td>Google Maps em qualquer aparelho</td><td><code>?q=Marco+Zero+Recife</code></td></tr>
+                        <tr><td><code>data:</code></td><td>Conteúdo embutido na própria URL</td><td><code>data:text/plain,Olá</code></td></tr>
+                        <tr><td><code>blob:</code></td><td>Arquivo gerado pelo JavaScript</td><td>(veja o gerador abaixo)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>📧 mailto completo</h3>
+                <pre><code class="code-block">&lt;a href="mailto:vendas@loja.com,suporte@loja.com
+  ?cc=gerente@loja.com
+  &amp;bcc=arquivo@loja.com
+  &amp;subject=Pedido%20123
+  &amp;body=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida."&gt;Fale conosco&lt;/a&gt;</code></pre>
+                <p>Escreva tudo em uma linha só (quebramos aqui para facilitar a leitura). Espaços e acentos precisam ser codificados. Use o gerador:</p>
+                <div class="preview-box">
+                    <div class="mail-grid">
+                        <label class="demo-label">Para <input id="mail-to" class="demo-input" value="contato@htmlab.dev"></label>
+                        <label class="demo-label">Assunto <input id="mail-subject" class="demo-input" value="Dúvida sobre a aula 3"></label>
+                        <label class="demo-label mail-full">Mensagem <textarea id="mail-body" class="demo-input" rows="3">Olá! Adorei a aula de links & âncoras.</textarea></label>
+                    </div>
+                    <p class="demo-label">Código gerado:</p>
+                    <pre class="demo-result" id="mail-output" aria-live="polite"></pre>
+                    <a id="mail-link" class="demo-btn" href="mailto:">📧 Testar link</a>
+                </div>
+
+                <h3>📞 Telefone no formato internacional</h3>
+                <pre><code class="code-block">&lt;a href="tel:+5581999999999"&gt;(81) 99999-9999&lt;/a&gt;
+&lt;!-- + código do país + DDD + número, sem espaços --&gt;
+
+&lt;a href="tel:+558133334444,123"&gt;Central (ramal 123)&lt;/a&gt;
+&lt;!-- a vírgula faz uma pausa antes de discar o ramal --&gt;</code></pre>
+
+                <h3>📥 Gerador de download com Blob</h3>
+                <p>O atributo <code>download</code> também funciona com arquivos criados pelo JavaScript. Escreva e baixe:</p>
+                <div class="preview-box">
+                    <label for="blob-text" class="demo-label">Conteúdo do arquivo:</label>
+                    <textarea id="blob-text" class="demo-input" rows="3">Minhas anotações da aula 3:
+- href define o destino
+- rel="noopener" protege links em nova aba</textarea>
+                    <label for="blob-name" class="demo-label">Nome do arquivo:</label>
+                    <input id="blob-name" class="demo-input" value="anotacoes.txt">
+                    <a id="blob-link" class="demo-btn" href="data:text/plain;charset=utf-8,anotacoes" download="anotacoes.txt">📥 Baixar arquivo</a>
+                </div>
+                <pre><code class="code-block">const blob = new Blob([texto], { type: 'text/plain' });
+link.href = URL.createObjectURL(blob);
+link.download = 'anotacoes.txt';</code></pre>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Perigo: javascript:</strong> <code>&lt;a href="javascript:..."&gt;</code> executa código ao clicar. É uma porta para ataques <strong>XSS</strong> se o href vier de dados do usuário, e é considerado má prática. Para ações, use <code>&lt;button&gt;</code>.
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Privacidade:</strong> e-mails em <code>mailto:</code> são coletados por robôs de spam. Para sites públicos, considere um formulário de contato.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 15: LINKS EM IMAGENS, CARDS E BOTÕES -->
+        <section class="content-section" id="links-blocos">
+            <span class="section-label">15 · LINKS EM IMAGENS, CARDS E BOTÕES</span>
+            <h1>O que pode (e o que <span class="highlight">não pode</span>) virar link.</h1>
+            <div class="content-block">
+                <h3>🖼️ Imagem como link</h3>
+                <p>O <code>alt</code> da imagem vira o <strong>texto do link</strong> para leitores de tela. Descreva o <strong>destino</strong>, não a imagem:</p>
+                <pre><code class="code-block">&lt;a href="/"&gt;
+  &lt;img src="logo.png" alt="HTMLab, página inicial"&gt;
+&lt;/a&gt;</code></pre>
+
+                <h3>🃏 Card inteiro clicável</h3>
+                <p>No HTML5, o <code>&lt;a&gt;</code> pode envolver <strong>blocos</strong> (títulos, parágrafos, imagens):</p>
+                <pre><code class="code-block">&lt;a href="/produtos/camisa" class="card"&gt;
+  &lt;img src="camisa.jpg" alt=""&gt;
+  &lt;h3&gt;Camisa Azul&lt;/h3&gt;
+  &lt;p&gt;R$ 79,90&lt;/p&gt;
+&lt;/a&gt;</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Cuidado:</strong> o leitor de tela lê <strong>todo o conteúdo</strong> do card como texto do link. Se o card for grande, prefira deixar só o título como link e expandir a área de clique com CSS:
+                </div>
+                <pre><code class="code-block">.card { position: relative; }
+.card h3 a::after {           /* o "pseudo-elemento" cobre o card todo */
+  content: "";
+  position: absolute;
+  inset: 0;
+}</code></pre>
+
+                <h3>🚫 Aninhamento proibido</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>❌ Inválido</h4>
+                        <pre><code class="code-block">&lt;a href="/a"&gt;
+  &lt;a href="/b"&gt;link dentro de link&lt;/a&gt;
+&lt;/a&gt;
+
+&lt;a href="/c"&gt;
+  &lt;button&gt;botão dentro de link&lt;/button&gt;
+&lt;/a&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>Por quê?</h4>
+                        <p>Elementos interativos (<code>a</code>, <code>button</code>, <code>input</code>, <code>select</code>...) não podem ficar dentro de um <code>&lt;a&gt;</code>. O navegador "desmonta" os links aninhados e o clique fica imprevisível.</p>
+                    </div>
+                </div>
+
+                <h3>🔗 Link × 🔘 Botão: qual usar?</h3>
+                <table class="content-table">
+                    <thead><tr><th></th><th><code>&lt;a href&gt;</code></th><th><code>&lt;button&gt;</code></th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Função</strong></td><td><strong>Navegar</strong>: muda de página ou de lugar</td><td><strong>Agir</strong>: envia, abre, salva, alterna</td></tr>
+                        <tr><td><strong>Teclado</strong></td><td>Ativa com <kbd>Enter</kbd></td><td>Ativa com <kbd>Enter</kbd> e <kbd>Espaço</kbd></td></tr>
+                        <tr><td><strong>Extras do navegador</strong></td><td>Abrir em nova aba, copiar endereço, histórico</td><td>Nenhum</td></tr>
+                        <tr><td><strong>Exemplos</strong></td><td>Menu, "Ver produto", "Ler mais"</td><td>"Adicionar ao carrinho", "Abrir menu", "Curtir"</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <strong>⚠️ Antipadrões:</strong> <code>&lt;a href="#" onclick="..."&gt;</code>, <code>&lt;a href="javascript:void(0)"&gt;</code> e <code>&lt;div onclick="..."&gt;</code>. Se faz uma ação, é <code>&lt;button&gt;</code>. A aparência (parecer link ou botão) é só CSS.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 16: MENUS, BREADCRUMBS E SKIP LINKS -->
+        <section class="content-section" id="navegacao-estruturada">
+            <span class="section-label">16 · MENUS, BREADCRUMBS, SKIP LINKS E PAGINAÇÃO</span>
+            <h1>Padrões de navegação <span class="highlight">profissionais</span>.</h1>
+            <div class="content-block">
+                <h3>🧭 Menu principal com página atual</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Principal"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas" aria-current="page"&gt;Aulas&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/contato"&gt;Contato&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+/* CSS: destaque a página atual sem classe extra */
+nav a[aria-current="page"] { font-weight: 700; border-bottom: 3px solid; }</code></pre>
+                <ul>
+                    <li><code>&lt;nav&gt;</code> marca blocos de navegação; com mais de um, diferencie com <code>aria-label</code></li>
+                    <li>Uma <strong>lista</strong> (<code>ul</code>/<code>li</code>) faz o leitor de tela anunciar "lista, 3 itens"</li>
+                    <li><code>aria-current="page"</code> anuncia "página atual" para leitores de tela</li>
+                </ul>
+
+                <h3>🍞 Breadcrumb (trilha de navegação)</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Você está em"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas"&gt;Aulas&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a aria-current="page"&gt;Links&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+                    <nav aria-label="Exemplo de breadcrumb">
+                        <ol class="breadcrumb-demo">
+                            <li><a href="../">Início</a></li>
+                            <li><a href="../#aulas">Aulas</a></li>
+                            <li><a aria-current="page">Navegação com Links</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <h3>⏭️ Skip link: "Pular para o conteúdo"</h3>
+                <p>O primeiro link da página, invisível até receber foco pelo teclado. Permite pular o menu inteiro com um <kbd>Tab</kbd> + <kbd>Enter</kbd>. Exigido pelas diretrizes de acessibilidade (WCAG 2.4.1).</p>
+                <pre><code class="code-block">&lt;body&gt;
+  &lt;a href="#conteudo" class="skip-link"&gt;Pular para o conteúdo&lt;/a&gt;
+  &lt;header&gt;...menu enorme...&lt;/header&gt;
+  &lt;main id="conteudo"&gt;...&lt;/main&gt;
+&lt;/body&gt;
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;          /* escondido */
+}
+.skip-link:focus { top: 1rem; }  /* aparece com Tab */</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Teste agora:</strong> recarregue esta página e aperte <kbd>Tab</kbd> uma vez. Esta aula tem um skip link! Muitos sites grandes (GitHub, gov.br) também têm.
+                </div>
+
+                <h3>📄 Paginação</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Paginação"&gt;
+  &lt;a href="?pagina=1" rel="prev"&gt;← Anterior&lt;/a&gt;
+  &lt;a href="?pagina=1"&gt;1&lt;/a&gt;
+  &lt;a aria-current="page"&gt;2&lt;/a&gt;
+  &lt;a href="?pagina=3"&gt;3&lt;/a&gt;
+  &lt;a href="?pagina=3" rel="next"&gt;Próxima →&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 17: ESTILOS DE LINKS -->
         <section class="content-section" id="estilos">
-            <span class="section-label">11 · ESTILOS DE LINKS</span>
+            <span class="section-label">17 · ESTILOS DE LINKS</span>
             <h1>Deixe seus links <span class="highlight">atraentes</span>.</h1>
             <div class="content-block">
                 <p>Links podem ser estilizados com CSS para melhorar a experiência visual. Existem pseudo-classes especiais para links.</p>
@@ -454,8 +891,65 @@ a:focus {
 }</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 18: ESTILOS NA PRÁTICA -->
+        <section class="content-section" id="estilos-avancados">
+            <span class="section-label">18 · ESTILOS DE LINKS NA PRÁTICA</span>
+            <h1>Estados, ordem e <span class="highlight">detalhes</span> de design.</h1>
+            <div class="content-block">
+                <h3>📐 A ordem importa: LVHFA</h3>
+                <p>Como as pseudo-classes têm a mesma especificidade, a <strong>última</strong> vence. Use sempre esta ordem (mnemônico: <strong>L</strong>o<strong>V</strong>e <strong>H</strong>ate <strong>F</strong>ocus <strong>A</strong>ctive):</p>
+                <pre><code class="code-block">a:link    { }   /* 1. não visitado     */
+a:visited { }   /* 2. visitado         */
+a:hover   { }   /* 3. mouse em cima    */
+a:focus-visible { } /* 4. foco pelo teclado */
+a:active  { }   /* 5. sendo clicado    */</code></pre>
+
+                <h3>🎮 Teste os estados:</h3>
+                <div class="preview-box states-demo">
+                    <p>Passe o mouse, clique e segure, ou navegue com <kbd>Tab</kbd> até
+                        <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/a" target="_blank" rel="noopener" class="demo-link">este link do MDN</a>,
+                        <a href="https://www.w3.org/" target="_blank" rel="noopener" class="demo-link">este do W3C</a> e
+                        <a href="https://github.com/rhayssakramer/html-lab" target="_blank" rel="noopener" class="demo-link">este do GitHub</a>.
+                        Links externos ganham um ↗ automaticamente.</p>
+                </div>
+
+                <h3>✨ Detalhes que fazem diferença</h3>
+                <pre><code class="code-block">a {
+  color: #ff6b35;
+  text-decoration-thickness: 2px;   /* espessura do sublinhado */
+  text-underline-offset: 0.25em;    /* distância do texto */
+  text-decoration-color: rgb(255 107 53 / 0.4);
+}
+
+a:hover { text-decoration-color: currentColor; }
+
+/* Foco visível só para teclado, sem incomodar quem usa mouse */
+a:focus-visible {
+  outline: 3px solid #4a90a4;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Ícone automático em links externos e PDFs */
+a[href^="http"]:not([href*="meusite.com"])::after { content: " ↗"; }
+a[href$=".pdf"]::after { content: " (PDF)"; }
+
+/* :any-link = qualquer &lt;a&gt; com href (visitado ou não) */
+:any-link { cursor: pointer; }</code></pre>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Não remova o sublinhado de links no meio do texto</strong> sem outra pista além da cor: pessoas com daltonismo podem não distinguir. Em menus e botões, tudo bem, o contexto deixa claro.
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Privacidade:</strong> por segurança, <code>:visited</code> só aceita mudar <strong>cores</strong>. Antes, sites maliciosos descobriam seu histórico medindo quais links ficavam "visitados".
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 19: ACESSIBILIDADE -->
         <section class="content-section" id="acessibilidade">
-            <span class="section-label">12 · ACESSIBILIDADE</span>
+            <span class="section-label">19 · ACESSIBILIDADE</span>
             <h1>Links <span class="highlight">acessíveis</span> para todos.</h1>
             <div class="content-block">
                 <p>Acessibilidade em links é fundamental para usuários com deficiências visuais ou motoras que usam leitores de tela e navegação via teclado.</p>
@@ -494,8 +988,248 @@ a:focus {
 &lt;/a&gt;</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 20: SEGURANÇA -->
+        <section class="content-section" id="seguranca">
+            <span class="section-label">20 · SEGURANÇA EM LINKS</span>
+            <h1>Links também podem ser <span class="highlight">perigosos</span>.</h1>
+            <div class="content-block">
+                <h3>🎣 Tabnabbing: por que existe o noopener</h3>
+                <p>Quando um link abre em nova aba com <code>target="_blank"</code>, a página nova ganhava acesso à sua aba pelo <code>window.opener</code>. Um site malicioso podia trocar sua página, <strong>em segundo plano</strong>, por uma tela de login falsa:</p>
+                <ol>
+                    <li>Você clica em um link externo no seu banco; ele abre em nova aba</li>
+                    <li>A página nova executa <code>window.opener.location = "https://banco-falso.com"</code></li>
+                    <li>Você volta para a aba original... e ela agora é uma cópia falsa pedindo sua senha</li>
+                </ol>
+                <p><code>rel="noopener"</code> corta esse acesso. Desde 2021, os navegadores modernos aplicam <code>noopener</code> <strong>automaticamente</strong> em <code>target="_blank"</code>, mas declarar continua sendo boa prática (navegadores antigos, clareza do código).</p>
+
+                <h3>🕵️ noreferrer e referrerpolicy</h3>
+                <p>Ao clicar em um link, o navegador conta ao destino de qual página você veio (cabeçalho <code>Referer</code>). Para não vazar URLs internas ou com dados (<code>?token=...</code>):</p>
+                <pre><code class="code-block">&lt;a href="https://externo.com" rel="noreferrer"&gt;Sem informar a origem&lt;/a&gt;
+&lt;a href="https://externo.com" referrerpolicy="origin"&gt;Só o domínio, sem o caminho&lt;/a&gt;</code></pre>
+
+                <h3>🏷️ Os rel de SEO e confiança</h3>
+                <table class="content-table">
+                    <thead><tr><th>rel</th><th>Use quando</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>nofollow</code></td><td>Você não quer "dar seu voto" (autoridade) ao site linkado</td></tr>
+                        <tr><td><code>ugc</code></td><td>Links criados por usuários: comentários, fóruns (<em>user generated content</em>)</td></tr>
+                        <tr><td><code>sponsored</code></td><td>Links pagos, patrocinados ou de afiliados</td></tr>
+                        <tr><td><code>me</code></td><td>Link para outro perfil seu (usado para verificar perfis no Mastodon, por exemplo)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎭 Phishing: o texto pode mentir</h3>
+                <p>O texto do link e o destino real podem ser totalmente diferentes:</p>
+                <pre><code class="code-block">&lt;a href="https://golpe.xyz/roubar-senha"&gt;https://www.seubanco.com.br&lt;/a&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Ensine (e pratique):</strong> antes de clicar, passe o mouse e veja o endereço real no canto inferior do navegador. No celular, pressione e segure o link.
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Desenvolvedores:</strong> nunca coloque no <code>href</code> uma URL vinda do usuário sem validar. Aceite só <code>http:</code> e <code>https:</code>; bloqueie <code>javascript:</code> e <code>data:</code> para evitar XSS.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 21: SEO E PERFORMANCE -->
+        <section class="content-section" id="seo-performance">
+            <span class="section-label">21 · SEO E PERFORMANCE</span>
+            <h1>Links que ajudam o Google e deixam o site <span class="highlight">instantâneo</span>.</h1>
+            <div class="content-block">
+                <h3>🔍 Links e SEO</h3>
+                <ul>
+                    <li><strong>Texto âncora descritivo:</strong> o Google usa o texto do link para entender a página de destino. "Curso de HTML grátis" &gt; "clique aqui"</li>
+                    <li><strong>Links internos:</strong> conecte páginas relacionadas do seu site; elas ajudam os buscadores a descobrir e valorizar o conteúdo</li>
+                    <li><strong>Links quebrados</strong> (erro 404) prejudicam a experiência e o ranqueamento: verifique periodicamente</li>
+                    <li><strong>Links reais:</strong> o Google segue <code>&lt;a href&gt;</code>, mas não segue <code>&lt;div onclick&gt;</code> nem <code>&lt;span&gt;</code> com JavaScript</li>
+                </ul>
+
+                <h3>⚡ Pré-carregando a próxima página</h3>
+                <pre><code class="code-block">&lt;!-- Baixa em segundo plano a página que o usuário provavelmente vai abrir --&gt;
+&lt;link rel="prefetch" href="/aula4/"&gt;
+
+&lt;!-- 🆕 Speculation Rules (Chromium): pré-renderiza ao passar o mouse --&gt;
+&lt;script type="speculationrules"&gt;
+{
+  "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+}
+&lt;/script&gt;</code></pre>
+                <p>Com a pré-renderização, o clique abre a página <strong>instantaneamente</strong>, porque ela já foi carregada escondida.</p>
+
+                <h3>🎞️ Transições animadas entre páginas</h3>
+                <p>Com uma linha de CSS em <strong>todas</strong> as páginas do site, a troca de página ganha um efeito suave de fade, sem JavaScript (navegadores baseados em Chromium):</p>
+                <pre><code class="code-block">@view-transition {
+  navigation: auto;
+}</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Melhoria progressiva:</strong> navegadores que não suportam esses recursos simplesmente navegam normalmente. Nada quebra.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 22: HACKS E TRUQUES -->
+        <section class="content-section" id="hacks">
+            <span class="section-label">22 · HACKS E TRUQUES AVANÇADOS</span>
+            <h1>Truques com links que poucos <span class="highlight">conhecem</span>.</h1>
+            <div class="content-block">
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Abas reaproveitadas com target nomeado</h4>
+                        <p>Todos os links com o mesmo nome de target abrem <strong>na mesma aba</strong>, em vez de criar uma nova a cada clique.</p>
+                        <pre><code class="code-block">&lt;a href="doc1.html" target="docs"&gt;Doc 1&lt;/a&gt;
+&lt;a href="doc2.html" target="docs"&gt;Doc 2&lt;/a&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Abas sem JavaScript com :target</h4>
+                        <pre><code class="code-block">&lt;a href="#aba1"&gt;Aba 1&lt;/a&gt; &lt;a href="#aba2"&gt;Aba 2&lt;/a&gt;
+&lt;div id="aba1" class="aba"&gt;...&lt;/div&gt;
+&lt;div id="aba2" class="aba"&gt;...&lt;/div&gt;
+
+.aba { display: none; }
+.aba:target { display: block; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Ler a query string</h4>
+                        <p>Use a URL para guardar filtros e estados compartilháveis.</p>
+                        <pre><code class="code-block">// URL: busca.html?q=html&amp;pagina=2
+const params = new URLSearchParams(location.search);
+params.get('q');      // "html"
+params.get('pagina'); // "2"</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Reagir à mudança de âncora</h4>
+                        <pre><code class="code-block">window.addEventListener('hashchange', () =&gt; {
+  console.log('Agora em:', location.hash);
+});</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Todos os links da página</h4>
+                        <p>No console, liste e audite todos os links de qualquer site:</p>
+                        <pre><code class="code-block">[...document.links].map(a =&gt; a.href)
+
+// links externos sem rel="noopener"
+[...document.links].filter(a =&gt;
+  a.target === '_blank' &amp;&amp; !a.relList.contains('noopener'))</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Botão "copiar link" da seção</h4>
+                        <pre><code class="code-block">const url = location.origin + location.pathname + '#contato';
+navigator.clipboard.writeText(url);</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Atalhos de teclado do navegador</h4>
+                        <p><kbd>Ctrl</kbd>+clique (ou botão do meio): nova aba em segundo plano. <kbd>Shift</kbd>+clique: nova janela. <kbd>Alt</kbd>+clique: baixa o arquivo. Por isso links de verdade são melhores que <code>div</code>s clicáveis!</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Link que recarrega a página</h4>
+                        <p><code>href=""</code> (vazio) aponta para a própria página atual e a recarrega, mantendo a query string.</p>
+                        <pre><code class="code-block">&lt;a href=""&gt;Atualizar&lt;/a&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Link que abre um popover</h4>
+                        <p>Para ações, use botão + popover nativo, sem JavaScript:</p>
+                        <pre><code class="code-block">&lt;button popovertarget="menu"&gt;Menu&lt;/button&gt;
+&lt;nav id="menu" popover&gt;...links...&lt;/nav&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. Adicionar evento ao calendário</h4>
+                        <pre><code class="code-block">&lt;a href="https://calendar.google.com/calendar/render
+?action=TEMPLATE&amp;text=Aula+de+HTML
+&amp;dates=20261205T190000/20261205T210000"&gt;
+  📅 Adicionar ao Google Agenda
+&lt;/a&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>11. Compartilhar nas redes</h4>
+                        <pre><code class="code-block">&lt;a href="https://wa.me/?text=Olha%20essa%20aula%3A%20https%3A%2F%2Fhtmlab.dev"&gt;
+  Compartilhar no WhatsApp
+&lt;/a&gt;
+&lt;a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhtmlab.dev"&gt;
+  Compartilhar no LinkedIn
+&lt;/a&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>12. Indicar o tamanho do download</h4>
+                        <p>Avise o formato e o tamanho antes do clique, principalmente para quem usa dados móveis:</p>
+                        <pre><code class="code-block">&lt;a href="relatorio.pdf" download&gt;
+  Relatório anual (PDF, 2,3 MB)
+&lt;/a&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 23: ERROS COMUNS -->
+        <section class="content-section" id="erros-comuns">
+            <span class="section-label">23 · ERROS COMUNS</span>
+            <h1>Os bugs de link que <span class="highlight">todo mundo</span> já cometeu.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>❌ Erro</th><th>O que acontece</th><th>✅ Correção</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>href="www.site.com"</code></td><td>Vira caminho relativo → 404</td><td><code>href="https://www.site.com"</code></td></tr>
+                        <tr><td><code>href="#Contato"</code> com <code>id="contato"</code></td><td>Não rola (maiúsculas importam)</td><td>Escreva igual nos dois</td></tr>
+                        <tr><td><code>id</code> repetido</td><td>Vai sempre para o primeiro</td><td>ids únicos</td></tr>
+                        <tr><td><code>href="sobre.html"</code> com arquivo <code>Sobre.html</code></td><td>Funciona no Windows, quebra no servidor</td><td>Nomes em minúsculas</td></tr>
+                        <tr><td>Espaço no nome do arquivo</td><td>URL com <code>%20</code>, links frágeis</td><td>Use hífen</td></tr>
+                        <tr><td><code>&lt;a href="#"&gt;</code> para ações</td><td>Pula para o topo, adiciona <code>#</code> na URL</td><td><code>&lt;button type="button"&gt;</code></td></tr>
+                        <tr><td>Link dentro de link</td><td>HTML inválido, clique imprevisível</td><td>Separe os links</td></tr>
+                        <tr><td>"Clique aqui", "Saiba mais" repetidos</td><td>Leitor de tela lista 10 "saiba mais" sem contexto</td><td>Texto que descreve o destino</td></tr>
+                        <tr><td>URL crua como texto (<code>https://bit.ly/3xYz</code>)</td><td>Ilegível e lido letra por letra</td><td>Texto descritivo</td></tr>
+                        <tr><td>Abrir tudo em nova aba</td><td>Quebra o botão "voltar", confunde</td><td>Nova aba só quando houver motivo, e avise</td></tr>
+                        <tr><td>Remover o <code>outline</code> do foco</td><td>Quem usa teclado se perde</td><td>Estilize o <code>:focus-visible</code></td></tr>
+                        <tr><td>Link para <code>C:\Users\...</code></td><td>Só funciona no seu PC</td><td>Caminho relativo</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box tip">
+                    <strong>✨ Ferramentas para achar links quebrados:</strong> o <a href="https://validator.w3.org/checklink" target="_blank" rel="noopener">W3C Link Checker</a>, a aba <em>Console</em>/<em>Network</em> do DevTools (erros 404) e o relatório do Google Search Console.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 24: BOAS PRÁTICAS -->
+        <section class="content-section" id="boas-praticas">
+            <span class="section-label">24 · BOAS PRÁTICAS</span>
+            <h1>Crie links de forma <span class="highlight">profissional</span>.</h1>
+            <div class="content-block">
+                <h3>✅ O que Fazer</h3>
+                <ul>
+                    <li><strong>Texto descritivo:</strong> "Clique aqui" ❌ vs "Leia nosso artigo" ✅</li>
+                    <li><strong>Links únicos:</strong> Cada link deve levar a um destino claro</li>
+                    <li><strong>Verificar destinos:</strong> Teste todos os links antes de publicar</li>
+                    <li><strong>Usar target="_blank" com rel="noopener noreferrer"</strong> para externos</li>
+                    <li><strong>Hierarquia clara:</strong> Organize links de forma lógica</li>
+                    <li><strong>Acessibilidade:</strong> Links devem ser navegáveis via teclado</li>
+                </ul>
+                <h3>❌ O que Evitar</h3>
+                <ul>
+                    <li>Textos genéricos como "clique aqui" ou "saiba mais"</li>
+                    <li>Links quebrados ou desatualizados</li>
+                    <li>Abrir links externos na mesma aba sem avisar</li>
+                    <li>Links decorativos sem função acessível</li>
+                    <li>URLs complexas ou técnicas como texto do link</li>
+                    <li>Múltiplos espaços ou quebras em links</li>
+                </ul>
+                <h3>🎯 Bom vs Ruim</h3>
+                <pre><code class="code-block">&lt;!-- ❌ RUIM --&gt;
+&lt;a href="https://blog.com"&gt;clique aqui&lt;/a&gt;
+&lt;a href="https://shop.com"&gt;https://shop.com&lt;/a&gt;
+&lt;a href="google.com"&gt;site&lt;/a&gt;
+
+&lt;!-- ✅ BOM --&gt;
+&lt;a href="https://blog.com" rel="nofollow"&gt;Leia nosso Blog&lt;/a&gt;
+&lt;a href="https://shop.com" target="_blank" rel="noopener noreferrer"&gt;
+    Visite nossa Loja
+&lt;/a&gt;
+&lt;a href="https://www.google.com" target="_blank" rel="noopener noreferrer"&gt;
+    Pesquisar no Google
+&lt;/a&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 25: EXEMPLOS PRÁTICOS -->
         <section class="content-section" id="exemplos-praticos">
-            <span class="section-label">13 · EXEMPLOS PRÁTICOS</span>
+            <span class="section-label">25 · EXEMPLOS PRÁTICOS</span>
             <h1>Exemplos <span class="highlight">reais</span> de uso de links.</h1>
             <div class="content-block">
                 <h3>🛒 E-commerce</h3>
@@ -564,8 +1298,10 @@ a:focus {
 &lt;/footer&gt;</code></pre>
             </div>
         </section>
+
+        <!-- SEÇÃO 26: DESAFIO DA AULA -->
         <section class="content-section" id="desafio">
-            <span class="section-label">14 · DESAFIO DA AULA</span>
+            <span class="section-label">26 · DESAFIO DA AULA</span>
             <h1>Coloque em <span class="highlight">prática</span>!</h1>
             <div class="content-block">
                 <h3>🎯 Seu Desafio</h3>
@@ -595,6 +1331,36 @@ a:focus {
                     <li>Implemente um breadcrumb (caminho navegável)</li>
                     <li>Crie um menu dropdown com sublinks</li>
                 </ul>
+
+                <h3>🏆 Desafios por nível</h3>
+                <div class="challenge-box">
+                    <h4>🥉 Nível 1: Mini-site de 3 páginas</h4>
+                    <ul>
+                        <li>Crie <code>index.html</code>, <code>sobre.html</code> e <code>contato/index.html</code> (em uma subpasta!)</li>
+                        <li>Menu em <code>&lt;nav&gt;</code> com lista, presente em todas as páginas, usando caminhos relativos corretos (<code>../</code>)</li>
+                        <li>Marque a página atual com <code>aria-current="page"</code></li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥈 Nível 2: Página de contato completa</h4>
+                    <ul>
+                        <li>Links de <code>mailto:</code> com assunto pré-preenchido, <code>tel:</code> e <code>https://wa.me/</code> com mensagem</li>
+                        <li>Link para o endereço no Google Maps</li>
+                        <li>Um PDF para download com formato e tamanho no texto do link</li>
+                        <li>Links externos com <code>rel="noopener"</code> e aviso "(abre em nova aba)"</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥇 Nível 3: Modo hacker</h4>
+                    <ul>
+                        <li>Skip link "Pular para o conteúdo" funcionando com <kbd>Tab</kbd></li>
+                        <li>Breadcrumb com <code>&lt;ol&gt;</code> e separadores via CSS</li>
+                        <li>Abas sem JavaScript usando <code>:target</code></li>
+                        <li><code>scroll-margin-top</code> para um header fixo e <code>scroll-behavior: smooth</code> respeitando <code>prefers-reduced-motion</code></li>
+                        <li>Ícone ↗ automático em links externos com seletor de atributo</li>
+                        <li>Rode <code>[...document.links]</code> no console e confira se todos os links funcionam</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -604,7 +1370,7 @@ a:focus {
                 <img src="../img/right-arrow.png" alt="←" class="btn-icon">
                 Voltar para Aulas
             </a>
-            <a href="../" class="btn btn-primary">
+            <a href="../aula4/" class="btn btn-primary">
                 Próxima Aula
                 <img src="../img/right-arrow.png" alt="→" class="btn-icon">
             </a>
