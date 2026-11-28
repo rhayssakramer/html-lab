@@ -21,19 +21,27 @@
                     <a href="../#aulas" aria-controls="topicos-aula">Aulas</a>
                     <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 4">
                         <li><a href="#o-que-sao-imagens">1. O que são Imagens</a></li>
-                        <li><a href="#tag-img">2. A Tag img</a></li>
+                        <li><a href="#tag-img">2. A Tag &lt;img&gt;</a></li>
                         <li><a href="#atributo-src">3. Atributo src</a></li>
                         <li><a href="#atributo-alt">4. Atributo alt</a></li>
-                        <li><a href="#dimensoes">5. Dimensões</a></li>
-                        <li><a href="#tag-figure">6. Figure</a></li>
+                        <li><a href="#dimensoes">5. Dimensões e object-fit</a></li>
+                        <li><a href="#imagens-responsivas">6. srcset e sizes</a></li>
                         <li><a href="#tag-picture">7. Picture</a></li>
-                        <li><a href="#formatos">8. Formatos</a></li>
-                        <li><a href="#lazy-loading">9. Lazy Loading</a></li>
-                        <li><a href="#performance">10. Performance</a></li>
-                        <li><a href="#boas-praticas">11. Boas Práticas</a></li>
-                        <li><a href="#exemplos-praticos">12. Exemplos</a></li>
-                        <li><a href="#acessibilidade">13. Acessibilidade</a></li>
-                        <li><a href="#desafio">14. Desafio</a></li>
+                        <li><a href="#tag-figure">8. Figure</a></li>
+                        <li><a href="#formatos">9. Formatos</a></li>
+                        <li><a href="#svg">10. SVG e Ícones</a></li>
+                        <li><a href="#lazy-loading">11. Lazy Loading</a></li>
+                        <li><a href="#performance">12. Performance</a></li>
+                        <li><a href="#css-imagens">13. Imagens com CSS</a></li>
+                        <li><a href="#favicons-og">14. Favicons e Open Graph</a></li>
+                        <li><a href="#mapas-imagem">15. Mapas de Imagem</a></li>
+                        <li><a href="#acessibilidade">16. Acessibilidade</a></li>
+                        <li><a href="#direitos">17. Direitos Autorais</a></li>
+                        <li><a href="#hacks">18. Hacks e Truques</a></li>
+                        <li><a href="#erros-comuns">19. Erros Comuns</a></li>
+                        <li><a href="#boas-praticas">20. Boas Práticas</a></li>
+                        <li><a href="#exemplos-praticos">21. Exemplos</a></li>
+                        <li><a href="#desafio">22. Desafio</a></li>
                     </ul>
                 </div>
                 <a href="../#recursos">Recursos</a>
@@ -61,19 +69,28 @@
                 <a href="#tag-img">2. A Tag &lt;img&gt;</a>
                 <a href="#atributo-src">3. Atributo src</a>
                 <a href="#atributo-alt">4. Atributo alt</a>
-                <a href="#dimensoes">5. Dimensões</a>
-                <a href="#tag-figure">6. Figure</a>
+                <a href="#dimensoes">5. Dimensões e object-fit</a>
+                <a href="#imagens-responsivas">6. srcset e sizes</a>
                 <a href="#tag-picture">7. Picture</a>
-                <a href="#formatos">8. Formatos</a>
-                <a href="#lazy-loading">9. Lazy Loading</a>
-                <a href="#performance">10. Performance</a>
-                <a href="#boas-praticas">11. Boas Práticas</a>
-                <a href="#exemplos-praticos">12. Exemplos</a>
-                <a href="#acessibilidade">13. Acessibilidade</a>
-                <a href="#desafio">14. Desafio</a>
+                <a href="#tag-figure">8. Figure</a>
+                <a href="#formatos">9. Formatos</a>
+                <a href="#svg">10. SVG e Ícones</a>
+                <a href="#lazy-loading">11. Lazy Loading</a>
+                <a href="#performance">12. Performance</a>
+                <a href="#css-imagens">13. Imagens com CSS</a>
+                <a href="#favicons-og">14. Favicons e Open Graph</a>
+                <a href="#mapas-imagem">15. Mapas de Imagem</a>
+                <a href="#acessibilidade">16. Acessibilidade</a>
+                <a href="#direitos">17. Direitos Autorais</a>
+                <a href="#hacks">18. Hacks e Truques</a>
+                <a href="#erros-comuns">19. Erros Comuns</a>
+                <a href="#boas-praticas">20. Boas Práticas</a>
+                <a href="#exemplos-praticos">21. Exemplos</a>
+                <a href="#desafio">22. Desafio</a>
             </nav>
         </section>
 
+        <!-- SEÇÃO 1: O QUE SÃO IMAGENS -->
         <section class="content-section" id="o-que-sao-imagens">
             <span class="section-label">01 · O QUE SÃO IMAGENS NA WEB</span>
             <h1>Imagens: a linguagem <span class="highlight">visual</span> da web</h1>
@@ -83,7 +100,7 @@
                 <ul>
                     <li><strong>Comunicação visual</strong>: transmitem informações em milissegundos</li>
                     <li><strong>Engajamento</strong>: conteúdo visual atrai e mantém atenção</li>
-                    <li><strong>Memória</strong>: pessoas lembram 65% de imagens vs 10% de texto</li>
+                    <li><strong>Memória</strong>: informações acompanhadas de imagens tendem a ser lembradas com mais facilidade</li>
                     <li><strong>SEO</strong>: imagens otimizadas ajudam no posicionamento</li>
                 </ul>
                 <div class="info-box info">
@@ -92,6 +109,7 @@
             </div>
         </section>
 
+        <!-- SEÇÃO 2: A TAG <IMG> -->
         <section class="content-section" id="tag-img">
             <span class="section-label">02 · A TAG &lt;img&gt;</span>
             <h1>A tag mais importante para <span class="highlight">imagens</span></h1>
@@ -113,9 +131,31 @@
                 <div class="info-box warning">
                     <strong>⚠️ Importante:</strong> A tag <code>&lt;img&gt;</code> é autofechável. Não feche com <code>&lt;/img&gt;</code>!
                 </div>
+                <h3>📋 Todos os atributos do &lt;img&gt;</h3>
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>Para que serve</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>src</code></td><td>Caminho da imagem (obrigatório)</td></tr>
+                        <tr><td><code>alt</code></td><td>Texto alternativo (obrigatório, mesmo que vazio)</td></tr>
+                        <tr><td><code>width</code> / <code>height</code></td><td>Dimensões intrínsecas em pixels, <strong>sem</strong> "px"</td></tr>
+                        <tr><td><code>srcset</code></td><td>Lista de versões da imagem em tamanhos diferentes</td></tr>
+                        <tr><td><code>sizes</code></td><td>Quanto espaço a imagem ocupa na tela (usado com <code>srcset</code>)</td></tr>
+                        <tr><td><code>loading</code></td><td><code>lazy</code> (adiar) ou <code>eager</code> (padrão, carregar já)</td></tr>
+                        <tr><td><code>decoding</code></td><td><code>async</code>, <code>sync</code> ou <code>auto</code>: como decodificar sem travar a página</td></tr>
+                        <tr><td><code>fetchpriority</code></td><td><code>high</code>, <code>low</code> ou <code>auto</code>: prioridade do download</td></tr>
+                        <tr><td><code>title</code></td><td>Dica ao passar o mouse (não substitui o <code>alt</code>!)</td></tr>
+                        <tr><td><code>crossorigin</code></td><td>Permite usar imagens de outro domínio em <code>&lt;canvas&gt;</code></td></tr>
+                        <tr><td><code>referrerpolicy</code></td><td>Quanta informação de origem enviar ao servidor da imagem</td></tr>
+                        <tr><td><code>usemap</code></td><td>Liga a imagem a um mapa de áreas clicáveis (<code>&lt;map&gt;</code>)</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box info">
+                    <strong>📌 Curiosidade:</strong> o <code>&lt;img&gt;</code> é um elemento <strong>inline substituído</strong> (<em>replaced element</em>): fica na linha do texto como uma palavra, mas seu conteúdo vem de fora (o arquivo). Por isso aparece um pequeno espaço embaixo das imagens: é o espaço reservado para as "pernas" das letras. Resolva com <code>img { display: block; }</code> ou <code>vertical-align: middle</code>.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 3: ATRIBUTO SRC -->
         <section class="content-section" id="atributo-src">
             <span class="section-label">03 · ATRIBUTO src</span>
             <h1>Especificando o <span class="highlight">caminho</span> da imagem</h1>
@@ -136,9 +176,36 @@
                         <pre><code class="code-block">&lt;img src="https://ex.com/img.jpg" alt="Img"&gt;</code></pre>
                     </div>
                 </div>
+                <h3>🧪 Imagem embutida com data URI</h3>
+                <p>Imagens pequenas (ícones de poucos bytes) podem ir <strong>dentro</strong> do HTML, sem arquivo separado:</p>
+                <pre><code class="code-block">&lt;img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ff6b35'/%3E%3C/svg%3E" alt="" width="20" height="20"&gt;</code></pre>
+                <p>Evite para imagens grandes: o HTML fica pesado e a imagem não é guardada em cache separadamente.</p>
+
+                <h3>💔 Quando a imagem não carrega</h3>
+                <p>Se o caminho estiver errado, o navegador mostra um ícone quebrado e o texto do <code>alt</code>. Veja abaixo uma imagem quebrada sem tratamento e outra com uma imagem reserva via <code>onerror</code>:</p>
+                <div class="preview-box">
+                    <div class="broken-demo">
+                        <figure>
+                            <img src="imagem-que-nao-existe.jpg" alt="Foto da equipe (arquivo não encontrado)" width="200" height="120" data-demo-broken>
+                            <figcaption>Sem tratamento</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="outra-que-nao-existe.jpg" alt="Foto do produto" width="200" height="120" data-fallback="../img/html-3d.webp">
+                            <figcaption>Com fallback</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <pre><code class="code-block">img.addEventListener('error', () =&gt; {
+  img.src = 'img/placeholder.webp'; // imagem reserva
+}, { once: true });                 // once evita loop infinito se a reserva também falhar</code></pre>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Hotlinking:</strong> usar no <code>src</code> a URL de uma imagem hospedada no site de outra pessoa gasta a banda dela, pode quebrar a qualquer momento e pode violar direitos autorais. Baixe (com permissão) e hospede no seu projeto.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 4: ATRIBUTO ALT -->
         <section class="content-section" id="atributo-alt">
             <span class="section-label">04 · ATRIBUTO alt</span>
             <h1>Tornando imagens <span class="highlight">acessíveis</span></h1>
@@ -157,36 +224,153 @@
 &lt;img src="foto.jpg" alt="Equipe reunida"&gt;</code></pre>
                     </div>
                 </div>
+                <h3>🧭 Cada imagem tem um tipo de alt</h3>
+                <table class="content-table">
+                    <thead><tr><th>Tipo de imagem</th><th>Como escrever o alt</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Informativa</strong></td><td>Descreva a informação que ela passa</td><td><code>alt="Mapa: a loja fica ao lado da estação Recife"</code></td></tr>
+                        <tr><td><strong>Decorativa</strong></td><td><code>alt=""</code> (vazio): o leitor de tela ignora</td><td>Ornamentos, fundos, ícones ao lado de um texto que já diz tudo</td></tr>
+                        <tr><td><strong>Funcional</strong> (dentro de link ou botão)</td><td>Descreva a <strong>ação ou destino</strong>, não a aparência</td><td><code>alt="Buscar"</code> em uma lupa; <code>alt="Página inicial"</code> no logo</td></tr>
+                        <tr><td><strong>Imagem de texto</strong></td><td>Repita o texto exato</td><td><code>alt="Promoção: 50% de desconto"</code></td></tr>
+                        <tr><td><strong>Complexa</strong> (gráfico, infográfico)</td><td>Resumo curto no alt + descrição completa no texto ou <code>figcaption</code></td><td><code>alt="Gráfico de vendas: alta de 30% em 2026"</code></td></tr>
+                        <tr><td><strong>Logo</strong></td><td>Nome da empresa</td><td><code>alt="HTMLab"</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎮 Qual alt usar? Responda e descubra</h3>
+                <div class="preview-box alt-helper">
+                    <p class="demo-label">A imagem...</p>
+                    <div class="demo-row" role="group" aria-label="Tipo de imagem">
+                        <button type="button" class="pill-btn" data-alt="decorativa">é só enfeite</button>
+                        <button type="button" class="pill-btn" data-alt="funcional">está dentro de um link ou botão</button>
+                        <button type="button" class="pill-btn" data-alt="texto">contém texto</button>
+                        <button type="button" class="pill-btn" data-alt="complexa">é um gráfico ou diagrama</button>
+                        <button type="button" class="pill-btn" data-alt="redundante">repete o que o texto ao lado já diz</button>
+                        <button type="button" class="pill-btn" data-alt="informativa">passa uma informação</button>
+                    </div>
+                    <div class="demo-result" id="alt-result" aria-live="polite">👆 Escolha uma opção</div>
+                </div>
+
+                <h3>✍️ Regras de ouro</h3>
+                <ul>
+                    <li><strong>Nunca omita</strong> o atributo: sem <code>alt</code>, o leitor de tela lê o <strong>nome do arquivo</strong> ("IMG underline 2847 ponto jpg")</li>
+                    <li><strong>Não comece com "imagem de" ou "foto de"</strong>: o leitor de tela já anuncia "imagem"</li>
+                    <li><strong>Seja conciso</strong>: uma frase curta, até uns 125 caracteres</li>
+                    <li><strong>Contexto importa</strong>: a mesma foto pode ter alts diferentes em uma loja ("Tênis azul, solado branco") e em um blog de corrida ("Tênis usado na maratona de 2026")</li>
+                    <li><strong>Não encha de palavras-chave</strong> para SEO: o Google penaliza</li>
+                    <li><strong><code>alt=""</code> ≠ sem alt</strong>: vazio significa "decorativa, pode ignorar"; ausente é um erro</li>
+                </ul>
             </div>
         </section>
 
+        <!-- SEÇÃO 5: DIMENSÕES E OBJECT-FIT -->
         <section class="content-section" id="dimensoes">
             <span class="section-label">05 · DIMENSÕES: width E height</span>
             <h1>Controlando o tamanho da <span class="highlight">imagem</span></h1>
             <div class="content-block">
                 <p>Use width e height para evitar layout shift.</p>
-                <pre><code class="code-block">&lt;img src="foto.jpg" alt="Foto" width="300" height="200"&gt;
-&lt;img src="foto.jpg" alt="Foto" width="300" height="auto"&gt;</code></pre>
+                <pre><code class="code-block">&lt;img src="foto.jpg" alt="Foto" width="300" height="200"&gt;</code></pre>
                 <h3>Para responsividade</h3>
                 <pre><code class="code-block">img {
     max-width: 100%;
     height: auto;
 }</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ Atenção:</strong> <code>width</code> e <code>height</code> no HTML aceitam <strong>apenas números</strong> (pixels). <code>height="auto"</code> ou <code>width="50%"</code> são inválidos: proporções e tamanhos flexíveis ficam no CSS.
+                </div>
+
+                <h3>📉 Layout shift (CLS): por que definir width e height</h3>
+                <p>Sem dimensões, o navegador não sabe o tamanho da imagem até baixá-la. O texto aparece primeiro e depois "pula" para baixo quando a imagem chega. Isso irrita (quem nunca clicou no lugar errado?) e piora a nota de <strong>CLS</strong> (<em>Cumulative Layout Shift</em>) do Google.</p>
+                <p>Com <code>width</code> e <code>height</code>, o navegador calcula a <strong>proporção</strong> e reserva o espaço antes do download, mesmo que o CSS mude o tamanho:</p>
+                <pre><code class="code-block">&lt;img src="foto.jpg" alt="..." width="1200" height="800"&gt;
+
+img { max-width: 100%; height: auto; }  /* responsiva, proporção 3:2 mantida */</code></pre>
+
+                <h3>📐 aspect-ratio: proporção fixa com CSS</h3>
+                <pre><code class="code-block">.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* sempre retangular widescreen */
+  object-fit: cover;
+}</code></pre>
+
+                <h3>🎮 object-fit: como a imagem preenche a caixa</h3>
+                <p>Quando a caixa tem proporção diferente da imagem, o <code>object-fit</code> decide o que fazer:</p>
+                <div class="preview-box fit-demo">
+                    <div class="demo-row" role="group" aria-label="Valor de object-fit">
+                        <button type="button" class="pill-btn" data-fit="fill">fill</button>
+                        <button type="button" class="pill-btn" data-fit="contain">contain</button>
+                        <button type="button" class="pill-btn active" data-fit="cover">cover</button>
+                        <button type="button" class="pill-btn" data-fit="none">none</button>
+                        <button type="button" class="pill-btn" data-fit="scale-down">scale-down</button>
+                    </div>
+                    <label for="fit-pos" class="demo-label">object-position: <output id="fit-pos-out" for="fit-pos">50</output>% 50%</label>
+                    <input type="range" id="fit-pos" min="0" max="100" value="50" class="demo-range">
+                    <div class="fit-box"><img id="fit-img" src="../img/html-3d.webp" alt="Logo 3D do HTML5" width="300" height="300"></div>
+                    <p class="demo-result" id="fit-desc" aria-live="polite"></p>
+                </div>
             </div>
         </section>
 
-        <section class="content-section" id="tag-figure">
-            <span class="section-label">06 · TAG &lt;figure&gt;</span>
-            <h1>Agrupando imagens com <span class="highlight">contexto</span></h1>
+        <!-- SEÇÃO 6: SRCSET E SIZES -->
+        <section class="content-section" id="imagens-responsivas">
+            <span class="section-label">06 · IMAGENS RESPONSIVAS: SRCSET E SIZES</span>
+            <h1>A imagem certa para <span class="highlight">cada tela</span>.</h1>
             <div class="content-block">
-                <p>A tag <code>&lt;figure&gt;</code> agrupa conteúdo visual com legenda.</p>
-                <pre><code class="code-block">&lt;figure&gt;
-    &lt;img src="grafico.png" alt="Gráfico Q1"&gt;
-    &lt;figcaption&gt;Gráfico de vendas do primeiro trimestre&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre>
+                <p>Um celular não precisa baixar a mesma foto de 2000px que um monitor 4K. Com <code>srcset</code>, você oferece <strong>várias versões</strong> e o navegador escolhe a melhor sozinho, considerando o tamanho da tela e a densidade de pixels.</p>
+
+                <h3>1️⃣ Descritor x: mesma largura, telas de densidades diferentes</h3>
+                <p>Ideal para imagens de tamanho fixo (logos, avatares):</p>
+                <pre><code class="code-block">&lt;img src="avatar-100.jpg"
+     srcset="avatar-100.jpg 1x, avatar-200.jpg 2x, avatar-300.jpg 3x"
+     alt="Foto de perfil da Ana" width="100" height="100"&gt;</code></pre>
+
+                <h3>2️⃣ Descritor w + sizes: imagens que mudam de largura</h3>
+                <p>Ideal para fotos de conteúdo que ocupam porcentagens da tela:</p>
+                <pre><code class="code-block">&lt;img src="praia-800.jpg"
+     srcset="praia-400.jpg 400w,
+             praia-800.jpg 800w,
+             praia-1200.jpg 1200w,
+             praia-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw,
+            (max-width: 1200px) 50vw,
+            600px"
+     alt="Praia de Porto de Galinhas na maré baixa"
+     width="1600" height="1067"&gt;</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>Parte</th><th>Significado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>praia-400.jpg 400w</code></td><td>"Este arquivo tem 400 pixels de largura real"</td></tr>
+                        <tr><td><code>(max-width: 600px) 100vw</code></td><td>"Em telas até 600px, a imagem ocupa 100% da largura"</td></tr>
+                        <tr><td><code>600px</code> (último valor)</td><td>"Nos outros casos, ela ocupa 600px"</td></tr>
+                        <tr><td><code>src</code></td><td>Reserva para navegadores muito antigos</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎮 Calculadora: qual arquivo o navegador escolhe?</h3>
+                <div class="preview-box srcset-calc">
+                    <p class="demo-label">Arquivos disponíveis: 400w, 800w, 1200w, 1600w · sizes do exemplo acima</p>
+                    <label for="calc-vw" class="demo-label">Largura da tela: <output id="calc-vw-out" for="calc-vw">390</output>px</label>
+                    <input type="range" id="calc-vw" min="320" max="1920" step="10" value="390" class="demo-range">
+                    <label for="calc-dpr" class="demo-label">Densidade de pixels (DPR):</label>
+                    <select id="calc-dpr" class="demo-input">
+                        <option value="1">1x (monitor comum)</option>
+                        <option value="2" selected>2x (celular, notebook retina)</option>
+                        <option value="3">3x (celulares top de linha)</option>
+                    </select>
+                    <p class="demo-result" id="calc-result" aria-live="polite"></p>
+                    <p>Sua tela agora: <code id="calc-real"></code></p>
+                </div>
+
+                <div class="info-box info">
+                    <strong>📌 srcset × picture:</strong> com <code>srcset</code>, o <strong>navegador decide</strong> (pode até baixar uma versão menor se a internet estiver lenta). Com <code>&lt;picture&gt;</code> + <code>media</code>, <strong>você obriga</strong> uma imagem específica. Use <code>srcset</code> para tamanhos; <code>&lt;picture&gt;</code> para recortes diferentes ou formatos.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Dica:</strong> <code>sizes="auto"</code> (novidade do Chromium) calcula o tamanho sozinho, mas só funciona com <code>loading="lazy"</code>. Nos outros casos, você precisa informar o <code>sizes</code>.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 7: PICTURE -->
         <section class="content-section" id="tag-picture">
             <span class="section-label">07 · TAG &lt;picture&gt;</span>
             <h1>Imagens adaptadas a cada <span class="highlight">dispositivo</span></h1>
@@ -196,11 +380,71 @@
     &lt;source media="(max-width: 600px)" srcset="img-pequena.jpg"&gt;
     &lt;img src="img-grande.jpg" alt="Imagem responsiva"&gt;
 &lt;/picture&gt;</code></pre>
+                <h3>🎨 Os 3 usos do &lt;picture&gt;</h3>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Formatos modernos com fallback</h4>
+                        <p>O navegador usa o primeiro <code>&lt;source&gt;</code> que suportar. O <code>&lt;img&gt;</code> final é obrigatório e serve de reserva.</p>
+                        <pre><code class="code-block">&lt;picture&gt;
+  &lt;source srcset="foto.avif" type="image/avif"&gt;
+  &lt;source srcset="foto.webp" type="image/webp"&gt;
+  &lt;img src="foto.jpg" alt="..." width="800" height="600"&gt;
+&lt;/picture&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Direção de arte (recorte diferente)</h4>
+                        <p>No celular, uma foto vertical e mais fechada; no desktop, a panorâmica completa.</p>
+                        <pre><code class="code-block">&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="banner-vertical.jpg"&gt;
+  &lt;img src="banner-panoramico.jpg" alt="..."&gt;
+&lt;/picture&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Tema claro e escuro</h4>
+                        <p>Uma versão da imagem para cada tema do sistema.</p>
+                        <pre><code class="code-block">&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="logo-branco.png"&gt;
+  &lt;img src="logo-preto.png" alt="HTMLab"&gt;
+&lt;/picture&gt;</code></pre>
+                    </div>
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Importante:</strong> o <code>alt</code>, o <code>width</code>/<code>height</code> e o <code>loading</code> ficam sempre no <code>&lt;img&gt;</code>, nunca no <code>&lt;source&gt;</code>. Estilize o <code>&lt;img&gt;</code> com CSS, não o <code>&lt;picture&gt;</code>.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 8: FIGURE -->
+        <section class="content-section" id="tag-figure">
+            <span class="section-label">08 · TAG &lt;figure&gt;</span>
+            <h1>Agrupando imagens com <span class="highlight">contexto</span></h1>
+            <div class="content-block">
+                <p>A tag <code>&lt;figure&gt;</code> agrupa conteúdo visual com legenda.</p>
+                <pre><code class="code-block">&lt;figure&gt;
+    &lt;img src="grafico.png" alt="Gráfico Q1"&gt;
+    &lt;figcaption&gt;Gráfico de vendas do primeiro trimestre&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <h3>🧩 Mais sobre figure</h3>
+                <ul>
+                    <li>O <code>&lt;figcaption&gt;</code> pode ser o <strong>primeiro ou o último</strong> filho do <code>&lt;figure&gt;</code></li>
+                    <li>Um <code>&lt;figure&gt;</code> pode ter <strong>várias imagens</strong> com uma legenda só</li>
+                    <li>Não é só para imagens: gráficos, trechos de código, citações, vídeos e tabelas também são "figuras"</li>
+                    <li>Use quando o conteúdo é <strong>referenciado pelo texto</strong> e poderia ser movido para um apêndice sem quebrar a leitura</li>
+                </ul>
+                <pre><code class="code-block">&lt;figure&gt;
+  &lt;img src="antes.jpg" alt="Sala antes da reforma, paredes descascadas" width="400" height="300"&gt;
+  &lt;img src="depois.jpg" alt="Sala depois da reforma, pintada de verde" width="400" height="300"&gt;
+  &lt;figcaption&gt;Figura 2: antes e depois da reforma. Foto: Ana Lima.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ alt × figcaption:</strong> eles se complementam. O <code>alt</code> <strong>substitui</strong> a imagem (descreve o que se vê); o <code>figcaption</code> é <strong>visível para todos</strong> e dá contexto (créditos, explicação). Não repita o mesmo texto nos dois.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: FORMATOS -->
         <section class="content-section" id="formatos">
-            <span class="section-label">08 · FORMATOS DE IMAGEM</span>
+            <span class="section-label">09 · FORMATOS DE IMAGEM</span>
             <h1>Escolhendo o formato <span class="highlight">ideal</span></h1>
             <div class="content-block">
                 <table class="content-table">
@@ -212,20 +456,120 @@
                         <tr><td><strong>SVG</strong></td><td>Ícones, vetoriais</td><td>✅ Excelente</td></tr>
                     </tbody>
                 </table>
+                <h3>📊 Comparativo completo</h3>
+                <table class="content-table">
+                    <thead><tr><th>Formato</th><th>Compressão</th><th>Transparência</th><th>Animação</th><th>Melhor para</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>JPEG</strong></td><td>Com perdas</td><td>❌</td><td>❌</td><td>Fotos (compatibilidade máxima)</td></tr>
+                        <tr><td><strong>PNG</strong></td><td>Sem perdas</td><td>✅</td><td>❌ (APNG ✅)</td><td>Prints de tela, logos com transparência</td></tr>
+                        <tr><td><strong>GIF</strong></td><td>Sem perdas, 256 cores</td><td>✅ (só liga/desliga)</td><td>✅</td><td>Pouco hoje: prefira vídeo ou WebP animado</td></tr>
+                        <tr><td><strong>WebP</strong></td><td>Com e sem perdas</td><td>✅</td><td>✅</td><td>Substituto geral de JPEG e PNG (~25–35% menor)</td></tr>
+                        <tr><td><strong>AVIF</strong></td><td>Com e sem perdas</td><td>✅</td><td>✅</td><td>Fotos com a menor compressão (~50% menor que JPEG)</td></tr>
+                        <tr><td><strong>SVG</strong></td><td>Vetorial (texto)</td><td>✅</td><td>✅ (CSS/SMIL)</td><td>Logos, ícones, ilustrações: perfeito em qualquer tamanho</td></tr>
+                        <tr><td><strong>ICO</strong></td><td>—</td><td>✅</td><td>❌</td><td>Favicon legado</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🧭 Qual formato escolher?</h3>
+                <ol>
+                    <li>É logo, ícone ou ilustração de formas simples? → <strong>SVG</strong></li>
+                    <li>É foto? → <strong>AVIF</strong> ou <strong>WebP</strong>, com JPEG de reserva via <code>&lt;picture&gt;</code></li>
+                    <li>Precisa de transparência e não é vetor? → <strong>WebP</strong> ou PNG</li>
+                    <li>É animação? → <strong>vídeo</strong> (<code>&lt;video autoplay muted loop playsinline&gt;</code>) ou WebP animado. GIFs são enormes!</li>
+                </ol>
+
+                <h3>🔎 O seu navegador suporta:</h3>
+                <div class="preview-box">
+                    <div id="format-support" class="format-grid" aria-live="polite"></div>
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 10: SVG E ÍCONES -->
+        <section class="content-section" id="svg">
+            <span class="section-label">10 · SVG E ÍCONES</span>
+            <h1>Imagens feitas de <span class="highlight">código</span>.</h1>
+            <div class="content-block">
+                <p><strong>SVG</strong> (<em>Scalable Vector Graphics</em>) descreve a imagem com formas matemáticas em XML. Resultado: fica <strong>nítida em qualquer tamanho</strong>, geralmente pesa pouco e pode ser estilizada com CSS.</p>
+
+                <h3>🔀 Três formas de usar</h3>
+                <table class="content-table">
+                    <thead><tr><th>Forma</th><th>Código</th><th>Estilizar com CSS?</th></tr></thead>
+                    <tbody>
+                        <tr><td>Como imagem</td><td><code>&lt;img src="icone.svg" alt="..."&gt;</code></td><td>❌ Só o tamanho (vai para o cache)</td></tr>
+                        <tr><td>Inline</td><td><code>&lt;svg&gt;...&lt;/svg&gt;</code> direto no HTML</td><td>✅ Cores, animações, hover</td></tr>
+                        <tr><td>Fundo CSS</td><td><code>background-image: url(icone.svg)</code></td><td>❌ Decorativo apenas</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎨 SVG inline que herda a cor do texto</h3>
+                <pre><code class="code-block">&lt;a href="/" class="logo"&gt;
+  &lt;svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-labelledby="titulo-logo"&gt;
+    &lt;title id="titulo-logo"&gt;Página inicial&lt;/title&gt;
+    &lt;path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/&gt;
+  &lt;/svg&gt;
+&lt;/a&gt;
+
+.logo { color: #1a1a1a; }
+.logo:hover { color: #ff6b35; }  /* o ícone muda junto! */</code></pre>
+                <h3>👀 Resultado Visual (passe o mouse):</h3>
+                <div class="preview-box svg-demo">
+                    <a href="../" class="svg-icon-link">
+                        <svg viewBox="0 0 24 24" width="48" height="48" role="img" aria-labelledby="svg-demo-titulo">
+                            <title id="svg-demo-titulo">Página inicial do HTMLab</title>
+                            <path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/>
+                        </svg>
+                    </a>
+                    <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" class="svg-spin">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="#4a90a4" stroke-width="10" stroke-dasharray="80 30"/>
+                        <circle cx="60" cy="60" r="25" fill="#ff6b35"/>
+                    </svg>
+                </div>
+                <ul>
+                    <li><code>viewBox</code> define o sistema de coordenadas: o SVG escala sem distorcer</li>
+                    <li><code>currentColor</code> usa a cor do texto do elemento pai</li>
+                    <li>SVG informativo: <code>role="img"</code> + <code>&lt;title&gt;</code>; decorativo: <code>aria-hidden="true"</code></li>
+                </ul>
+                <div class="info-box warning">
+                    <strong>⚠️ Segurança:</strong> SVG pode conter JavaScript. Nunca exiba inline SVGs enviados por usuários sem sanitizar. Como <code>&lt;img src="x.svg"&gt;</code>, os scripts não rodam.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Ícones prontos:</strong> bibliotecas como Lucide, Heroicons, Phosphor e Material Symbols oferecem milhares de ícones SVG gratuitos para copiar e colar.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 11: LAZY LOADING -->
         <section class="content-section" id="lazy-loading">
-            <span class="section-label">09 · LAZY LOADING</span>
+            <span class="section-label">11 · LAZY LOADING</span>
             <h1>Carregando imagens sob <span class="highlight">demanda</span></h1>
             <div class="content-block">
                 <p>Lazy loading adia o carregamento até a imagem ficar visível.</p>
                 <pre><code class="code-block">&lt;img src="imagem.jpg" alt="Imagem" loading="lazy"&gt;</code></pre>
+                <h3>⚠️ Quando NÃO usar lazy</h3>
+                <p>Nunca use <code>loading="lazy"</code> nas imagens que aparecem <strong>logo ao abrir a página</strong> (banner, hero, logo, primeira foto do produto). Elas atrasariam, piorando o <strong>LCP</strong> (<em>Largest Contentful Paint</em>), a métrica do Google que mede quando o maior elemento aparece.</p>
+                <pre><code class="code-block">&lt;!-- Imagem principal, visível de cara: prioridade máxima --&gt;
+&lt;img src="hero.webp" alt="..." width="1200" height="600" fetchpriority="high"&gt;
+
+&lt;!-- Imagens mais abaixo na página --&gt;
+&lt;img src="galeria-1.webp" alt="..." width="400" height="300" loading="lazy" decoding="async"&gt;</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>Efeito</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>loading="lazy"</code></td><td>Só baixa quando a imagem estiver perto de aparecer na tela</td></tr>
+                        <tr><td><code>fetchpriority="high"</code></td><td>Baixa antes das outras imagens</td></tr>
+                        <tr><td><code>decoding="async"</code></td><td>Decodifica sem travar a renderização do resto da página</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box tip">
+                    <strong>✨ Bônus:</strong> <code>loading="lazy"</code> também funciona em <code>&lt;iframe&gt;</code> (vídeos do YouTube, mapas). E lembre: lazy loading <strong>precisa</strong> de <code>width</code> e <code>height</code>, senão a página "pula" quando as imagens carregam.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 12: PERFORMANCE -->
         <section class="content-section" id="performance">
-            <span class="section-label">10 · OTIMIZAÇÃO DE PERFORMANCE</span>
+            <span class="section-label">12 · OTIMIZAÇÃO DE PERFORMANCE</span>
             <h1>Tornando imagens <span class="highlight">leves</span> e rápidas</h1>
             <div class="content-block">
                 <h3>Checklist</h3>
@@ -236,18 +580,356 @@
                     <li>✅ Comprimida</li>
                     <li>✅ Lazy loading</li>
                 </ul>
+                <h3>🛠️ Ferramentas de compressão</h3>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>Squoosh (squoosh.app)</h4>
+                        <p>Do Google, no navegador. Compare formatos e qualidade lado a lado antes de baixar.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>TinyPNG / TinyJPG</h4>
+                        <p>Arraste e solte: reduz PNG, JPEG e WebP mantendo a qualidade visual.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>SVGOMG</h4>
+                        <p>Remove o "lixo" que os editores deixam em arquivos SVG.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>CDNs de imagem</h4>
+                        <p>Cloudinary, imgix, Cloudflare Images: redimensionam e convertem automaticamente pela URL (<code>?w=400&amp;format=auto</code>).</p>
+                    </div>
+                </div>
+
+                <h3>📏 Regra do tamanho certo</h3>
+                <p>Não envie uma foto de 4000px para mostrar em 400px. O tamanho ideal é a <strong>largura exibida × densidade da tela</strong>: para 400px em uma tela retina (2x), uma imagem de <strong>800px</strong> de largura basta.</p>
+
+                <h3>⚡ Pré-carregar a imagem mais importante</h3>
+                <pre><code class="code-block">&lt;link rel="preload" as="image" href="hero.webp" fetchpriority="high"&gt;
+
+&lt;!-- Com versões responsivas --&gt;
+&lt;link rel="preload" as="image"
+      imagesrcset="hero-800.webp 800w, hero-1600.webp 1600w"
+      imagesizes="100vw"&gt;</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Meça:</strong> rode o <strong>Lighthouse</strong> (DevTools → aba Lighthouse) ou o <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a>. Eles apontam imagens grandes demais, sem dimensões ou em formatos antigos.
+                </div>
             </div>
         </section>
 
+        <!-- SEÇÃO 13: IMAGENS COM CSS -->
+        <section class="content-section" id="css-imagens">
+            <span class="section-label">13 · IMAGENS COM CSS</span>
+            <h1>Quando usar &lt;img&gt; e quando usar <span class="highlight">CSS</span>.</h1>
+            <div class="content-block">
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>&lt;img&gt; no HTML</h4>
+                        <ul>
+                            <li>A imagem <strong>é conteúdo</strong> (produto, foto de notícia, gráfico)</li>
+                            <li>Precisa de <code>alt</code>, aparece na busca do Google Imagens</li>
+                            <li>Pode ser impressa, salva, compartilhada</li>
+                            <li>Suporta <code>srcset</code>, <code>loading="lazy"</code>, <code>fetchpriority</code></li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>background-image no CSS</h4>
+                        <ul>
+                            <li>A imagem é <strong>decoração</strong> (texturas, padrões, fundos)</li>
+                            <li>Invisível para leitores de tela</li>
+                            <li>Fácil de trocar por tema, hover ou breakpoint</li>
+                            <li>Combina com gradientes e várias camadas</li>
+                        </ul>
+                    </div>
+                </div>
+                <pre><code class="code-block">.hero {
+  background:
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)),  /* escurece para dar contraste */
+    url("praia.webp") center / cover no-repeat;
+}
+
+/* Versões por densidade, no CSS */
+.banner {
+  background-image: image-set(
+    "banner.avif" type("image/avif"),
+    "banner.webp" type("image/webp"),
+    "banner.jpg" type("image/jpeg")
+  );
+}</code></pre>
+
+                <h3>🎮 Filtros CSS ao vivo</h3>
+                <div class="filter-lab">
+                    <div class="filter-controls">
+                        <label>grayscale <output data-out="grayscale">0</output>%<input type="range" data-filter="grayscale" data-unit="%" min="0" max="100" value="0"></label>
+                        <label>sepia <output data-out="sepia">0</output>%<input type="range" data-filter="sepia" data-unit="%" min="0" max="100" value="0"></label>
+                        <label>blur <output data-out="blur">0</output>px<input type="range" data-filter="blur" data-unit="px" min="0" max="10" step="0.5" value="0"></label>
+                        <label>brightness <output data-out="brightness">100</output>%<input type="range" data-filter="brightness" data-unit="%" min="0" max="200" value="100"></label>
+                        <label>contrast <output data-out="contrast">100</output>%<input type="range" data-filter="contrast" data-unit="%" min="0" max="200" value="100"></label>
+                        <label>hue-rotate <output data-out="hue-rotate">0</output>deg<input type="range" data-filter="hue-rotate" data-unit="deg" min="0" max="360" value="0"></label>
+                        <label>border-radius <output data-out="radius">0</output>%<input type="range" id="filter-radius" min="0" max="50" value="0"></label>
+                    </div>
+                    <div class="filter-preview">
+                        <img id="filter-img" src="../img/html-3d.webp" alt="Logo 3D do HTML5 com filtros aplicados" width="260" height="260">
+                        <pre class="demo-result" id="filter-css" aria-live="polite"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 14: FAVICONS E OPEN GRAPH -->
+        <section class="content-section" id="favicons-og">
+            <span class="section-label">14 · FAVICONS E IMAGENS DE COMPARTILHAMENTO</span>
+            <h1>As imagens que aparecem <span class="highlight">fora</span> da página.</h1>
+            <div class="content-block">
+                <h3>⭐ Favicon: o ícone da aba</h3>
+                <pre><code class="code-block">&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;     &lt;!-- navegadores antigos --&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt; &lt;!-- moderno, nítido --&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt; &lt;!-- 180×180, tela inicial do iPhone --&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;          &lt;!-- ícones 192 e 512 para Android/PWA --&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Favicon que muda no modo escuro:</strong> um SVG pode ter CSS interno com <code>prefers-color-scheme</code>:
+                </div>
+                <pre><code class="code-block">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
+  &lt;style&gt;
+    path { fill: #1a1a1a; }
+    @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
+  &lt;/style&gt;
+  &lt;path d="..."/&gt;
+&lt;/svg&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Favicon de emoji em uma linha:</strong>
+                    <code>&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🚀&lt;/text&gt;&lt;/svg&gt;"&gt;</code>
+                </div>
+
+                <h3>📲 Imagem de compartilhamento (Open Graph)</h3>
+                <p>É a imagem que aparece quando alguém cola o link do seu site no WhatsApp, LinkedIn, Facebook ou Discord:</p>
+                <pre><code class="code-block">&lt;meta property="og:image" content="https://meusite.com/compartilhar.jpg"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta property="og:image:alt" content="Capa do curso HTMLab"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+                <ul>
+                    <li>Tamanho recomendado: <strong>1200 × 630 px</strong> (proporção 1,91:1)</li>
+                    <li>A URL precisa ser <strong>absoluta</strong> (com <code>https://</code>)</li>
+                    <li>Deixe o texto importante no centro: algumas redes cortam as bordas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 15: MAPAS DE IMAGEM -->
+        <section class="content-section" id="mapas-imagem">
+            <span class="section-label">15 · MAPAS DE IMAGEM: &lt;map&gt; E &lt;area&gt;</span>
+            <h1>Áreas clicáveis <span class="highlight">dentro</span> de uma imagem.</h1>
+            <div class="content-block">
+                <p>Um recurso antigo, mas ainda válido: definir regiões de uma imagem que funcionam como links.</p>
+                <pre><code class="code-block">&lt;img src="mapa-brasil.png" alt="Mapa do Brasil por região" usemap="#regioes" width="600" height="600"&gt;
+
+&lt;map name="regioes"&gt;
+  &lt;area shape="rect"   coords="300,50,550,250" href="norte.html"    alt="Região Norte"&gt;
+  &lt;area shape="circle" coords="480,300,60"     href="nordeste.html" alt="Região Nordeste"&gt;
+  &lt;area shape="poly"   coords="200,350,320,330,330,450,210,470" href="sul.html" alt="Região Sul"&gt;
+&lt;/map&gt;</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>shape</th><th>coords</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>rect</code></td><td>x1,y1 (canto superior esquerdo), x2,y2 (canto inferior direito)</td></tr>
+                        <tr><td><code>circle</code></td><td>x,y do centro e raio</td></tr>
+                        <tr><td><code>poly</code></td><td>pares x,y de cada vértice</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <strong>⚠️ Limitação:</strong> as coordenadas são em pixels fixos e <strong>não acompanham</strong> imagens responsivas. Hoje, prefira um <strong>SVG com links</strong> (<code>&lt;a&gt;</code> dentro do SVG) ou elementos posicionados com CSS sobre a imagem. Cada <code>&lt;area&gt;</code> precisa do seu próprio <code>alt</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 16: ACESSIBILIDADE -->
+        <section class="content-section" id="acessibilidade">
+            <span class="section-label">16 · ACESSIBILIDADE EM IMAGENS</span>
+            <h1>Incluindo todos com <span class="highlight">imagens</span></h1>
+            <div class="content-block">
+                <p>Pessoas cegas ou com baixa visão dependem de descrições para entender imagens. No Brasil, a <strong>Lei Brasileira de Inclusão</strong> (Lei 13.146/2015) exige que sites sejam acessíveis, e as diretrizes internacionais <strong>WCAG</strong> explicam como fazer isso na prática.</p>
+                <ul>
+                    <li><strong>Todo <code>&lt;img&gt;</code> tem <code>alt</code></strong>: descritivo se informa, vazio se decora</li>
+                    <li><strong>Evite texto dentro de imagens</strong>: não dá para aumentar, traduzir, copiar nem pesquisar. Se não houver jeito, repita o texto no <code>alt</code></li>
+                    <li><strong>Contraste</strong>: texto sobre foto precisa de contraste suficiente (use uma sobreposição escura)</li>
+                    <li><strong>Gráficos e infográficos</strong>: resumo no <code>alt</code> + dados completos em texto ou tabela</li>
+                    <li><strong>Animações</strong>: GIFs que piscam mais de 3 vezes por segundo podem causar crises em pessoas com epilepsia fotossensível. Ofereça pausa e respeite <code>prefers-reduced-motion</code></li>
+                    <li><strong>Imagens de fundo no CSS</strong> são invisíveis para leitores de tela: nunca coloque informação importante só nelas</li>
+                    <li><strong>SVG inline</strong>: use <code>role="img"</code> e <code>&lt;title&gt;</code> (veja a seção de SVG)</li>
+                </ul>
+                <pre><code class="code-block">&lt;!-- Descrição longa ligada à imagem --&gt;
+&lt;img src="grafico.png" alt="Vendas por trimestre em 2026" aria-describedby="desc-grafico"&gt;
+&lt;p id="desc-grafico"&gt;Q1: R$ 10 mil; Q2: R$ 15 mil; Q3: R$ 12 mil; Q4: R$ 20 mil.&lt;/p&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Teste:</strong> no DevTools, aba <em>Elements</em>, selecione uma imagem e veja o painel <em>Accessibility</em>: ele mostra exatamente o nome que o leitor de tela vai anunciar.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 17: DIREITOS AUTORAIS -->
+        <section class="content-section" id="direitos">
+            <span class="section-label">17 · DIREITOS AUTORAIS E BANCOS DE IMAGEM</span>
+            <h1>Nem toda imagem da internet é <span class="highlight">livre</span>.</h1>
+            <div class="content-block">
+                <p>Encontrar uma imagem no Google <strong>não significa</strong> que você pode usá-la. Por padrão, toda imagem tem direitos autorais do criador. Use apenas imagens próprias, licenciadas ou de bancos gratuitos.</p>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>📷 Fotos gratuitas</h4>
+                        <p><strong>Unsplash</strong>, <strong>Pexels</strong> e <strong>Pixabay</strong>: uso livre, inclusive comercial (confira a licença de cada site).</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🎨 Ilustrações</h4>
+                        <p><strong>unDraw</strong>, <strong>Storyset</strong> e <strong>Open Peeps</strong>: ilustrações vetoriais personalizáveis.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🔣 Ícones</h4>
+                        <p><strong>Lucide</strong>, <strong>Heroicons</strong>, <strong>Phosphor</strong> e <strong>Material Symbols</strong>: SVGs de código aberto.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>📜 Creative Commons</h4>
+                        <p>Licenças como <strong>CC BY</strong> exigem <strong>crédito</strong> ao autor. Wikimedia Commons tem milhões de imagens assim.</p>
+                    </div>
+                </div>
+                <pre><code class="code-block">&lt;figure&gt;
+  &lt;img src="recife.jpg" alt="Pontes sobre o rio Capibaribe ao entardecer" width="800" height="533"&gt;
+  &lt;figcaption&gt;
+    Foto: &lt;a href="https://unsplash.com/@autora"&gt;Maria Souza&lt;/a&gt; no Unsplash
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Imagens geradas por IA:</strong> verifique os termos da ferramenta, evite imitar estilos de artistas e marcas, e descreva no <code>alt</code> o que a imagem mostra, como faria com qualquer outra.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 18: HACKS E TRUQUES -->
+        <section class="content-section" id="hacks">
+            <span class="section-label">18 · HACKS E TRUQUES AVANÇADOS</span>
+            <h1>Truques de imagem que impressionam <span class="highlight">de verdade</span>.</h1>
+            <div class="content-block">
+                <h3>👀 Resultado Visual (os hacks funcionando):</h3>
+                <div class="preview-box hacks-img">
+                    <figure><img src="../img/html-3d.webp" alt="" width="140" height="140" class="h-gray"><figcaption>Cinza → cor no hover</figcaption></figure>
+                    <figure><img src="../img/html-3d.webp" alt="" width="140" height="140" class="h-circle"><figcaption>clip-path: circle()</figcaption></figure>
+                    <figure><img src="../img/html-3d.webp" alt="" width="140" height="140" class="h-hex"><figcaption>clip-path: polygon()</figcaption></figure>
+                    <figure><img src="../img/html-3d.webp" alt="" width="140" height="140" class="h-zoom"><figcaption>Zoom no hover</figcaption></figure>
+                    <figure><img src="../img/html-3d.webp" alt="" width="140" height="140" class="h-shadow"><figcaption>drop-shadow</figcaption></figure>
+                    <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA3SURBVChTY2CAgv+rev7/zzb9D2Znm8LZCEmoAnSMkMSpAIsgigJkO9Ex3A3YFKFIwgBeSVwAAKeiaZfZHQSNAAAAAElFTkSuQmCC" alt="" width="8" height="8" class="h-pixel"><figcaption>image-rendering: pixelated</figcaption></figure>
+                </div>
+
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Sombra que segue o formato (PNG/SVG transparente)</h4>
+                        <p><code>box-shadow</code> faz sombra quadrada; <code>drop-shadow</code> segue o contorno da imagem.</p>
+                        <pre><code class="code-block">img { filter: drop-shadow(8px 8px 0 #000); }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Recortes com clip-path</h4>
+                        <pre><code class="code-block">.circulo { clip-path: circle(50%); }
+.hexagono { clip-path: polygon(25% 0, 75% 0, 100% 50%,
+                              75% 100%, 25% 100%, 0 50%); }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Zoom suave no hover</h4>
+                        <pre><code class="code-block">.card { overflow: hidden; }
+.card img { transition: transform .4s; }
+.card:hover img { transform: scale(1.1); }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Placeholder borrado (LQIP)</h4>
+                        <p>Mostre uma versão minúscula e borrada como fundo enquanto a imagem real carrega.</p>
+                        <pre><code class="code-block">&lt;img src="foto.webp" alt="..." loading="lazy"
+     style="background: url(data:image/webp;base64,UklGR...) center/cover"&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Cor dominante como placeholder</h4>
+                        <pre><code class="code-block">&lt;img src="praia.webp" alt="..." style="background: #7fb8d6"&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Texto contornando a imagem</h4>
+                        <p><code>shape-outside</code> faz o texto acompanhar o formato da imagem, como em revistas.</p>
+                        <pre><code class="code-block">img {
+  float: left;
+  shape-outside: circle(50%);
+  clip-path: circle(50%);
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Pixel art nítida</h4>
+                        <p>Ao ampliar imagens pequenas, evita o borrão.</p>
+                        <pre><code class="code-block">img { image-rendering: pixelated; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Esperar a imagem estar pronta</h4>
+                        <pre><code class="code-block">const img = new Image();
+img.src = 'grande.webp';
+await img.decode();        // decodificada, pronta para exibir sem travar
+document.body.append(img);</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Descobrir o tamanho real e qual srcset foi usado</h4>
+                        <pre><code class="code-block">img.naturalWidth;   // largura real do arquivo
+img.currentSrc;     // qual arquivo do srcset foi escolhido
+img.complete;       // já terminou de carregar?</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. Encontrar imagens sem alt</h4>
+                        <p>Cole no console de qualquer site:</p>
+                        <pre><code class="code-block">document.querySelectorAll('img:not([alt])')</code></pre>
+                        <p>Ou destaque visualmente com CSS: <code>img:not([alt]) { outline: 5px solid red; }</code></p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>11. Colar imagem da área de transferência</h4>
+                        <pre><code class="code-block">document.addEventListener('paste', e =&gt; {
+  const arquivo = e.clipboardData.files[0];
+  if (arquivo?.type.startsWith('image/'))
+    img.src = URL.createObjectURL(arquivo);
+});</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>12. Imagem que combina com o fundo</h4>
+                        <p>Remove o fundo branco de logos em JPG sobre fundos coloridos.</p>
+                        <pre><code class="code-block">img { mix-blend-mode: multiply; }</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 19: ERROS COMUNS -->
+        <section class="content-section" id="erros-comuns">
+            <span class="section-label">19 · ERROS COMUNS</span>
+            <h1>Os erros com imagens que <span class="highlight">mais aparecem</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>❌ Erro</th><th>Consequência</th><th>✅ Correção</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;img src="foto.jpg"&gt;</code> sem alt</td><td>Leitor de tela lê o nome do arquivo</td><td><code>alt</code> descritivo ou <code>alt=""</code></td></tr>
+                        <tr><td><code>alt="imagem"</code>, <code>alt="foto1"</code></td><td>Não informa nada</td><td>Descreva o conteúdo</td></tr>
+                        <tr><td>Sem <code>width</code> e <code>height</code></td><td>A página pula ao carregar (CLS)</td><td>Defina as dimensões reais</td></tr>
+                        <tr><td><code>height="auto"</code> no HTML</td><td>Atributo inválido</td><td><code>height: auto</code> no CSS</td></tr>
+                        <tr><td>Foto de 5 MB / 4000px exibida em 400px</td><td>Página lenta, gasta dados móveis</td><td>Redimensione e comprima</td></tr>
+                        <tr><td>Esticar com <code>width</code> e <code>height</code> fora de proporção</td><td>Imagem deformada</td><td><code>object-fit: cover</code></td></tr>
+                        <tr><td><code>loading="lazy"</code> no banner principal</td><td>Piora o LCP</td><td><code>fetchpriority="high"</code> no banner</td></tr>
+                        <tr><td>GIF animado enorme</td><td>Vários MB</td><td>Vídeo MP4/WebM ou WebP animado</td></tr>
+                        <tr><td>Texto importante dentro da imagem</td><td>Não traduz, não escala, não indexa</td><td>Texto em HTML sobre a imagem</td></tr>
+                        <tr><td><code>Foto.JPG</code> no servidor, <code>foto.jpg</code> no código</td><td>Imagem quebrada em servidores Linux</td><td>Nomes em minúsculas</td></tr>
+                        <tr><td>Fechar a tag: <code>&lt;/img&gt;</code></td><td>HTML inválido</td><td><code>&lt;img&gt;</code> é vazio, não tem fechamento</td></tr>
+                        <tr><td>Imagem de conteúdo como <code>background-image</code></td><td>Invisível para leitores de tela e buscadores</td><td>Use <code>&lt;img&gt;</code> com <code>alt</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 20: BOAS PRÁTICAS -->
         <section class="content-section" id="boas-praticas">
-            <span class="section-label">11 · BOAS PRÁTICAS</span>
+            <span class="section-label">20 · BOAS PRÁTICAS</span>
             <h1>Checklist essencial para <span class="highlight">imagens</span></h1>
             <div class="content-block">
                 <h3>Sempre faça</h3>
                 <ul>
                     <li>✅ Use atributo <code>alt</code> SEMPRE</li>
                     <li>✅ Defina <code>width</code> e <code>height</code></li>
-                    <li>✅ Optimize tamanho antes de enviar</li>
+                    <li>✅ Otimize o tamanho antes de enviar</li>
                 </ul>
                 <h3>Nunca faça</h3>
                 <ul>
@@ -258,8 +940,9 @@
             </div>
         </section>
 
+        <!-- SEÇÃO 21: EXEMPLOS -->
         <section class="content-section" id="exemplos-praticos">
-            <span class="section-label">12 · EXEMPLOS PRÁTICOS</span>
+            <span class="section-label">21 · EXEMPLOS PRÁTICOS</span>
             <h1>Código pronto para <span class="highlight">usar</span></h1>
             <div class="content-block">
                 <h3>Exemplo 1: Responsiva</h3>
@@ -272,16 +955,9 @@
             </div>
         </section>
 
-        <section class="content-section" id="acessibilidade">
-            <span class="section-label">13 · ACESSIBILIDADE EM IMAGENS</span>
-            <h1>Incluindo todos com <span class="highlight">imagens</span></h1>
-            <div class="content-block">
-                <p>Pessoas com deficiência visual precisam de descrições. É lei (WCAG 2.1).</p>
-            </div>
-        </section>
-
+        <!-- SEÇÃO 22: DESAFIO -->
         <section class="content-section" id="desafio">
-            <span class="section-label">14 · DESAFIO DA AULA</span>
+            <span class="section-label">22 · DESAFIO DA AULA</span>
             <h1>Coloque em <span class="highlight">prática</span>!</h1>
             <div class="content-block">
                 <div class="challenge-box">
@@ -291,6 +967,34 @@
                         <li>Use &lt;figure&gt; e &lt;figcaption&gt;</li>
                         <li>Lazy loading habilitado</li>
                         <li>Responsiva</li>
+                    </ul>
+                </div>
+                <h3>🏆 Desafios por nível</h3>
+                <div class="challenge-box">
+                    <h4>🥉 Nível 1: Galeria acessível</h4>
+                    <ul>
+                        <li>6 imagens com <code>width</code>, <code>height</code> e <code>alt</code> adequado (pelo menos uma decorativa com <code>alt=""</code>)</li>
+                        <li>Cada imagem em um <code>&lt;figure&gt;</code> com <code>&lt;figcaption&gt;</code> de créditos</li>
+                        <li>Miniaturas do mesmo tamanho com <code>aspect-ratio</code> + <code>object-fit: cover</code></li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥈 Nível 2: Performance</h4>
+                    <ul>
+                        <li>Converta as fotos para WebP/AVIF no Squoosh e use <code>&lt;picture&gt;</code> com JPEG de reserva</li>
+                        <li>Hero com <code>fetchpriority="high"</code>; o resto com <code>loading="lazy"</code></li>
+                        <li>Uma imagem responsiva com <code>srcset</code> e <code>sizes</code></li>
+                        <li>Rode o Lighthouse e chegue a 90+ em performance</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥇 Nível 3: Modo hacker</h4>
+                    <ul>
+                        <li>Logo em SVG inline que muda de cor no hover com <code>currentColor</code></li>
+                        <li>Favicon em SVG que se adapta ao modo escuro</li>
+                        <li>Placeholder borrado (LQIP) que some quando a imagem carrega</li>
+                        <li>Imagem reserva com <code>onerror</code> para fotos que falharem</li>
+                        <li>Tags <code>og:image</code> e teste colando o link no WhatsApp</li>
                     </ul>
                 </div>
             </div>
