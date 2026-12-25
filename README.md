@@ -38,7 +38,7 @@ Cada aula é uma página independente sobre um tema específico do HTML. Você p
 | **[05](aula5/)** | Criando Formulários | Formulários | Form · Todos os tipos de input · Textarea · Select · Datalist · Label e Fieldset · Validação nativa · Constraint Validation API · Autocomplete · FormData · Segurança · Acessibilidade · Hacks avançados |
 | **[06](aula6/)** | Trabalhando com Listas | Listas | ul · ol (type, start, reversed) · li · dl/dt/dd · Quando usar cada tipo · Aninhamento · Acessibilidade · ::marker e contadores CSS · Listas em layouts · JavaScript · Hacks |
 | **[07](aula7/)** | Áudio e Vídeo | Mídia | Tag `<audio>` · Tag `<video>` · `<source>` · Formatos e codecs · autoplay · preload · controles · WebVTT · Media API · eventos · responsividade · performance · acessibilidade · Hacks |
-| **[08](aula8/)** | HTML Semântico Moderno | Semântica | Header · Nav · Main · Article · Section · Footer · SEO |
+| **[08](aula8/)** | HTML Semântico Moderno | Semântica | Header · Nav · Main · Article · Section · Aside · Footer · Outline e títulos · Landmarks · Acessibilidade · SEO · JSON-LD · Laboratório de auditoria · Hacks |
 
 ---
 

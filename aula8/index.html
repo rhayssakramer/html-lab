@@ -1,0 +1,734 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 8 - HTML Semântico Moderno | HTML Lab</title>
+    <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../"><img src="../img/logo.png" alt="Logo" class="logo-icon"></a>
+                <h1>HTMLAB</h1>
+            </div>
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="../#como-funciona">Sobre</a>
+                <div class="nav-dropdown">
+                    <a href="../#aulas" aria-controls="topicos-aula">Aulas</a>
+                    <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 8">
+                        <li><a href="#semantica">1. O que é Semântica</a></li>
+                        <li><a href="#header">2. A Tag header</a></li>
+                        <li><a href="#nav">3. A Tag nav</a></li>
+                        <li><a href="#main">4. A Tag main</a></li>
+                        <li><a href="#article">5. A Tag article</a></li>
+                        <li><a href="#section">6. A Tag section</a></li>
+                        <li><a href="#aside">7. A Tag aside</a></li>
+                        <li><a href="#footer">8. A Tag footer</a></li>
+                        <li><a href="#outros-elementos">9. Outros Elementos</a></li>
+                        <li><a href="#outline">10. Outline e Títulos</a></li>
+                        <li><a href="#estrutura-completa">11. Estrutura Completa</a></li>
+                        <li><a href="#div-span">12. Div, Span e Semântica</a></li>
+                        <li><a href="#acessibilidade">13. Acessibilidade</a></li>
+                        <li><a href="#landmarks">14. Landmarks e ARIA</a></li>
+                        <li><a href="#seo">15. SEO</a></li>
+                        <li><a href="#dados-estruturados">16. Dados Estruturados</a></li>
+                        <li><a href="#layouts">17. Layouts Responsivos</a></li>
+                        <li><a href="#laboratorio">18. Laboratório Semântico</a></li>
+                        <li><a href="#hacks">19. Hacks e Truques</a></li>
+                        <li><a href="#erros">20. Erros Comuns</a></li>
+                        <li><a href="#desafio">21. Desafio da Aula</a></li>
+                    </ul>
+                </div>
+                <a href="../#recursos">Recursos</a>
+                <a href="https://github.com/rhayssakramer/tudo-sobre-html" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="aula-container" id="conteudo-aula">
+        <section class="aula-header-hero">
+            <div class="hero-content">
+                <h1>HTML Semântico <span class="highlight">Moderno</span></h1>
+                <p class="hero-text">Tags header, nav, main, article, section, aside, footer. SEO, acessibilidade e estrutura semântica.</p>
+                <button id="btn-hero" class="btn btn-primary">Bora começar 🚀</button>
+            </div>
+            <div class="hero-illustration">
+                <img src="../img/html-3d.webp" alt="HTML 3D" class="hero-image">
+            </div>
+        </section>
+
+        <section class="toc-section" id="toc-section">
+            <h2>📚 Índice de Conteúdos</h2>
+            <nav class="toc-list" aria-label="Índice da aula">
+                <a href="#semantica">1. O que é Semântica</a>
+                <a href="#header">2. A Tag header</a>
+                <a href="#nav">3. A Tag nav</a>
+                <a href="#main">4. A Tag main</a>
+                <a href="#article">5. A Tag article</a>
+                <a href="#section">6. A Tag section</a>
+                <a href="#aside">7. A Tag aside</a>
+                <a href="#footer">8. A Tag footer</a>
+                <a href="#outros-elementos">9. Outros Elementos</a>
+                <a href="#outline">10. Outline e Títulos</a>
+                <a href="#estrutura-completa">11. Estrutura Completa</a>
+                <a href="#div-span">12. Div, Span e Semântica</a>
+                <a href="#acessibilidade">13. Acessibilidade</a>
+                <a href="#landmarks">14. Landmarks e ARIA</a>
+                <a href="#seo">15. SEO</a>
+                <a href="#dados-estruturados">16. Dados Estruturados</a>
+                <a href="#layouts">17. Layouts Responsivos</a>
+                <a href="#laboratorio">18. Laboratório Semântico</a>
+                <a href="#hacks">19. Hacks e Truques</a>
+                <a href="#erros">20. Erros Comuns</a>
+                <a href="#desafio">21. Desafio da Aula</a>
+            </nav>
+        </section>
+
+        <section class="content-section" id="semantica">
+            <span class="section-label">01 · O QUE É SEMÂNTICA</span>
+            <h1>O HTML explica o <span class="highlight">significado</span> do conteúdo.</h1>
+            <div class="content-block">
+                <p><strong>Semântica</strong> é escolher a tag pelo papel que o conteúdo desempenha. Um <code>&lt;button&gt;</code> é uma ação; um <code>&lt;nav&gt;</code> é um conjunto de links; um <code>&lt;article&gt;</code> é um conteúdo independente.</p>
+                <p>CSS muda aparência. HTML semântico muda compreensão. A diferença ajuda navegadores, leitores de tela, buscadores, extensões, modo leitura e outros desenvolvedores.</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>❌ “Div sopa”</h4>
+                        <pre><code class="code-block">&lt;div class="topo"&gt;&lt;div class="menu"&gt;...&lt;/div&gt;&lt;/div&gt;
+&lt;div class="conteudo"&gt;
+  &lt;div class="titulo"&gt;Notícia&lt;/div&gt;
+  &lt;div class="texto"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>✅ Estrutura semântica</h4>
+                        <pre><code class="code-block">&lt;header&gt;&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Notícia&lt;/h1&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+                    </div>
+                </div>
+                <h3>🏆 O que melhora</h3>
+                <ul>
+                    <li><strong>Acessibilidade:</strong> tecnologias assistivas anunciam regiões e permitem saltar entre elas</li>
+                    <li><strong>SEO:</strong> mecanismos entendem melhor a função e a hierarquia do conteúdo</li>
+                    <li><strong>Manutenção:</strong> o código comunica a intenção sem depender só de nomes de classes</li>
+                    <li><strong>Interoperabilidade:</strong> outras ferramentas conseguem identificar cabeçalho, artigo, navegação e rodapé</li>
+                </ul>
+                <div class="info-box warning">
+                    <strong>⚠️ Semântica não é “usar menos div”:</strong> é usar o elemento que representa o conteúdo. Quando nenhum elemento nativo corresponde ao papel, <code>&lt;div&gt;</code> ou <code>&lt;span&gt;</code> continuam válidos.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="header">
+            <span class="section-label">02 · A TAG &lt;header&gt;</span>
+            <h1>O cabeçalho de uma página ou <span class="highlight">seção</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;header&gt;</code> agrupa conteúdo introdutório: títulos, subtítulos, logotipo, data, autoria ou controles de uma seção. Pode haver mais de um header na página.</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Header da página</h4>
+                        <pre><code class="code-block">&lt;header&gt;
+  &lt;a href="/"&gt;HTMLab&lt;/a&gt;
+  &lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>Header de artigo</h4>
+                        <pre><code class="code-block">&lt;article&gt;
+  &lt;header&gt;
+    &lt;h1&gt;HTML Semântico&lt;/h1&gt;
+    &lt;p&gt;Por Ana · 25/12/2026&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+                    </div>
+                </div>
+                <h3>📌 Não confunda</h3>
+                <ul>
+                    <li><code>&lt;header&gt;</code> é uma região; <code>&lt;head&gt;</code> é metadado e fica fora do conteúdo visível</li>
+                    <li>Um header dentro de <code>&lt;article&gt;</code> ou <code>&lt;section&gt;</code> apresenta aquela parte específica</li>
+                    <li>Não coloque outro <code>&lt;header&gt;</code> dentro de um header ou de um footer</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section" id="nav">
+            <span class="section-label">03 · A TAG &lt;nav&gt;</span>
+            <h1>Blocos de links com <span class="highlight">navegação</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;nav&gt;</code> representa navegação principal ou conjuntos importantes de links. Ele não deve envolver todo link da página.</p>
+                <pre><code class="code-block">&lt;nav aria-label="Menu principal"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas"&gt;Aulas&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                <h3>🧭 Quando há vários navs</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Redes sociais"&gt;...&lt;/nav&gt;</code></pre>
+                <p>O nome de cada região torna a navegação clara para tecnologias assistivas. A lista interna também anuncia “lista, n itens”.</p>
+                <div class="info-box info">
+                    <strong>📌 Não use &lt;nav&gt; para:</strong> um link isolado, os controles de um player ou todos os links do rodapé automaticamente. Use quando o bloco realmente organiza destinos importantes.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="main">
+            <span class="section-label">04 · A TAG &lt;main&gt;</span>
+            <h1>O assunto <span class="highlight">principal</span> da página.</h1>
+            <div class="content-block">
+                <p><code>&lt;main&gt;</code> contém o conteúdo central e diretamente relacionado ao assunto da página. Cabeçalho global, menus repetidos, sidebar do site e rodapé global ficam fora.</p>
+                <pre><code class="code-block">&lt;header&gt;...&lt;/header&gt;
+&lt;main id="conteudo"&gt;
+  &lt;article&gt;...conteúdo principal...&lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+                <ul>
+                    <li>Use <strong>um único</strong> <code>&lt;main&gt;</code> visível por documento</li>
+                    <li>Não coloque <code>&lt;main&gt;</code> dentro de <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> ou <code>&lt;nav&gt;</code></li>
+                    <li>O alvo de um skip link costuma ser o próprio <code>&lt;main&gt;</code></li>
+                </ul>
+                <pre><code class="code-block">&lt;a class="skip-link" href="#conteudo"&gt;Pular para o conteúdo&lt;/a&gt;
+&lt;main id="conteudo" tabindex="-1"&gt;...&lt;/main&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="content-section" id="article">
+            <span class="section-label">05 · A TAG &lt;article&gt;</span>
+            <h1>Conteúdo que funciona de forma <span class="highlight">independente</span>.</h1>
+            <div class="content-block">
+                <p>Use <code>&lt;article&gt;</code> para um conteúdo autocontido que faria sentido por si só: post, notícia, comentário, card de produto, widget ou entrada de fórum.</p>
+                <pre><code class="code-block">&lt;article&gt;
+  &lt;header&gt;
+    &lt;h2&gt;Como escolher a tag certa&lt;/h2&gt;
+    &lt;p&gt;Publicado por Ana&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;p&gt;...&lt;/p&gt;
+  &lt;footer&gt;&lt;a href="/post/42"&gt;12 comentários&lt;/a&gt;&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+                <h3>🪆 Articles aninhados</h3>
+                <p>Um comentário pode ser <code>&lt;article&gt;</code> dentro do artigo principal. O header/footer de cada comentário pertence a ele e não ao documento inteiro.</p>
+                <div class="info-box tip">
+                    <strong>✨ Teste:</strong> pergunte “se eu colocasse este trecho em um feed RSS, um iframe ou uma página isolada, ele faria sentido?”. Se sim, provavelmente é um <code>&lt;article&gt;</code>.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="section">
+            <span class="section-label">06 · A TAG &lt;section&gt;</span>
+            <h1>Uma área temática do <span class="highlight">documento</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;section&gt;</code> agrupa conteúdo que compartilha o mesmo tema. Normalmente deve ter um título próprio que dá nome à região.</p>
+                <pre><code class="code-block">&lt;section aria-labelledby="precos-titulo"&gt;
+  &lt;h2 id="precos-titulo"&gt;Planos e preços&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+                <h3>Article × Section</h3>
+                <table class="content-table">
+                    <thead><tr><th>&lt;article&gt;</th><th>&lt;section&gt;</th></tr></thead>
+                    <tbody>
+                        <tr><td>Conteúdo independente e redistribuível</td><td>Parte temática de algo maior</td></tr>
+                        <tr><td>Post, notícia, comentário, produto</td><td>Introdução, benefícios, preços, FAQ</td></tr>
+                        <tr><td>Pode conter seu próprio header/footer</td><td>Deve normalmente ter um título</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <strong>⚠️ Não use section só para estilizar:</strong> se não há tema nem título, uma <code>&lt;div&gt;</code> provavelmente é mais correta.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="aside">
+            <span class="section-label">07 · A TAG &lt;aside&gt;</span>
+            <h1>Conteúdo relacionado, mas <span class="highlight">secundário</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;aside&gt;</code> representa informação tangencialmente relacionada ao conteúdo ao redor. Pode ser uma barra lateral, uma nota, glossário, publicidade ou “relacionados”.</p>
+                <pre><code class="code-block">&lt;main&gt;
+  &lt;article&gt;...post principal...&lt;/article&gt;
+  &lt;aside aria-labelledby="relacionados"&gt;
+    &lt;h2 id="relacionados"&gt;Artigos relacionados&lt;/h2&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre>
+                <h3>📦 Dentro e fora de article</h3>
+                <ul>
+                    <li>Dentro de um <code>&lt;article&gt;</code>: nota lateral diretamente ligada àquele artigo</li>
+                    <li>Fora do artigo ou do main: conteúdo lateral relacionado ao site inteiro</li>
+                </ul>
+                <div class="info-box info">
+                    <strong>📌 Lado visual ≠ aside:</strong> uma coluna pode estar ao lado sem ser semanticamente um aside. A relação de significado importa mais que a posição.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="footer">
+            <span class="section-label">08 · A TAG &lt;footer&gt;</span>
+            <h1>Informações finais de um documento ou <span class="highlight">seção</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;footer&gt;</code> guarda informações sobre o seu pai: autoria, copyright, links, datas, fontes, licença ou navegação final.</p>
+                <pre><code class="code-block">&lt;footer&gt;
+  &lt;p&gt;© 2026 HTMLab&lt;/p&gt;
+  &lt;nav aria-label="Rodapé"&gt;
+    &lt;a href="/privacidade"&gt;Privacidade&lt;/a&gt;
+    &lt;a href="/contato"&gt;Contato&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+                <p>Assim como <code>&lt;header&gt;</code>, pode existir um footer para a página e footers em artigos ou seções.</p>
+                <div class="info-box warning">
+                    <strong>⚠️ Não aninhe footer em header ou vice-versa.</strong> E não use footer só porque quer “ficar no fim” visualmente: use CSS para posição; use footer para significado.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="outros-elementos">
+            <span class="section-label">09 · OUTROS ELEMENTOS SEMÂNTICOS</span>
+            <h1>Semântica além das <span class="highlight">7 tags principais</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Elemento</th><th>Uso semântico</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;hgroup&gt;</code></td><td>Agrupa título principal e subtítulo/resumo sem criar níveis falsos</td></tr>
+                        <tr><td><code>&lt;address&gt;</code></td><td>Contato da autoria do artigo ou do documento</td></tr>
+                        <tr><td><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td><td>Conteúdo citado/referenciado com legenda</td></tr>
+                        <tr><td><code>&lt;blockquote&gt;</code> + <code>&lt;cite&gt;</code></td><td>Citação longa e título da obra</td></tr>
+                        <tr><td><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code></td><td>Conteúdo expansível e FAQ</td></tr>
+                        <tr><td><code>&lt;search&gt;</code></td><td>Agrupa busca na página</td></tr>
+                        <tr><td><code>&lt;time&gt;</code></td><td>Data/hora legível para máquinas</td></tr>
+                        <tr><td><code>&lt;mark&gt;</code></td><td>Texto relevante para o contexto atual</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;hgroup&gt;
+  &lt;h1&gt;HTML Semântico&lt;/h1&gt;
+  &lt;p&gt;Estrutura que pessoas e máquinas entendem.&lt;/p&gt;
+&lt;/hgroup&gt;
+
+&lt;address&gt;
+  Escrito por &lt;a href="mailto:ana@exemplo.com"&gt;Ana&lt;/a&gt;.
+&lt;/address&gt;
+
+&lt;search&gt;
+  &lt;form role="search"&gt;...&lt;/form&gt;
+&lt;/search&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Regra geral:</strong> primeiro escolha a semântica, depois estilize. A existência de uma classe não muda o significado do elemento.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="outline">
+            <span class="section-label">10 · OUTLINE E HIERARQUIA DE TÍTULOS</span>
+            <h1>Um sumário que <span class="highlight">faz sentido</span>.</h1>
+            <div class="content-block">
+                <p>O documento moderno não cria “mini-h1” automáticos em cada <code>&lt;section&gt;</code>. Títulos <code>h1</code> a <code>h6</code> continuam com níveis globais.</p>
+                <pre><code class="code-block">&lt;main&gt;
+  &lt;h1&gt;Guia de HTML&lt;/h1&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Textos&lt;/h2&gt;
+    &lt;section&gt;&lt;h3&gt;Títulos&lt;/h3&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h3&gt;Parágrafos&lt;/h3&gt;&lt;/section&gt;
+  &lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Mídia&lt;/h2&gt;&lt;/section&gt;
+&lt;/main&gt;</code></pre>
+                <ul>
+                    <li>Um título principal <code>&lt;h1&gt;</code> costuma descrever a página inteira</li>
+                    <li>Não pule níveis somente porque o tamanho visual parece bonito</li>
+                    <li>A ordem DOM e a hierarquia de títulos precisam ser coerentes</li>
+                    <li>O usuário pode trocar a aparência no CSS sem trocar o significado</li>
+                </ul>
+                <div class="preview-box">
+                    <p class="demo-label">Cole uma estrutura com headings:</p>
+                    <textarea id="outline-input" class="demo-input" rows="8" spellcheck="false">&lt;h1&gt;Guia&lt;/h1&gt;
+&lt;h2&gt;Fundamentos&lt;/h2&gt;
+&lt;h3&gt;Tags&lt;/h3&gt;
+&lt;h2&gt;Avançado&lt;/h2&gt;
+&lt;h4&gt;SEO&lt;/h4&gt;</textarea>
+                    <div id="outline-result" class="outline-output" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="estrutura-completa">
+            <span class="section-label">11 · ESTRUTURA COMPLETA</span>
+            <h1>As tags trabalhando <span class="highlight">juntas</span>.</h1>
+            <div class="content-block">
+                <pre><code class="code-block">&lt;header&gt;
+  &lt;hgroup&gt;&lt;h1&gt;Jornal HTMLab&lt;/h1&gt;&lt;p&gt;Notícias da web&lt;/p&gt;&lt;/hgroup&gt;
+  &lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section aria-labelledby="ultimas"&gt;
+    &lt;h2 id="ultimas"&gt;Últimas notícias&lt;/h2&gt;
+    &lt;article&gt;
+      &lt;header&gt;&lt;h3&gt;HTML semântico modernizado&lt;/h3&gt;&lt;/header&gt;
+      &lt;p&gt;...&lt;/p&gt;
+      &lt;footer&gt;Publicado por Ana&lt;/footer&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+
+  &lt;aside aria-labelledby="populares"&gt;
+    &lt;h2 id="populares"&gt;Mais lidos&lt;/h2&gt;
+    &lt;ol&gt;...&lt;/ol&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;nav aria-label="Rodapé"&gt;...&lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+                <h3>👀 Esquema visual</h3>
+                <div class="semantic-map" aria-label="Mapa visual da estrutura semântica">
+                    <div class="map-region map-header"><span>header</span><small>nav</small></div>
+                    <div class="map-body">
+                        <div class="map-region map-main"><span>main</span><strong>section</strong><em>article</em></div>
+                        <div class="map-region map-aside"><span>aside</span><small>lista relacionada</small></div>
+                    </div>
+                    <div class="map-region map-footer"><span>footer</span><small>nav</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="div-span">
+            <span class="section-label">12 · DIV, SPAN E SEMÂNTICA</span>
+            <h1>Os genéricos continuam <span class="highlight">úteis</span>.</h1>
+            <div class="content-block">
+                <p><code>&lt;div&gt;</code> agrupa em bloco e <code>&lt;span&gt;</code> agrupa inline. Eles não carregam significado, o que é perfeito para layout, estilo e componentes sem elemento nativo adequado.</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Use div para</h4>
+                        <ul><li>Grid, wrapper e coluna</li><li>Container de componente visual</li><li>Agrupar nós para JavaScript</li><li>Layout sem significado novo</li></ul>
+                    </div>
+                    <div class="column">
+                        <h4>Use tags semânticas para</h4>
+                        <ul><li>Navegação → nav</li><li>Notícia → article</li><li>Área temática → section</li><li>Título → h1–h6</li></ul>
+                    </div>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Não transforme div em botão:</strong> use <code>&lt;button&gt;</code>. Se uma div faz papel de navegação, use <code>&lt;a href&gt;</code>. Tags nativas já oferecem teclado, foco e comportamento.
+                </div>
+                <pre><code class="code-block">&lt;!-- Visual parecido, semântica muito diferente --&gt;
+&lt;div class="botao" onclick="salvar()"&gt;Salvar&lt;/div&gt;
+&lt;button type="button" onclick="salvar()"&gt;Salvar&lt;/button&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="content-section" id="acessibilidade">
+            <span class="section-label">13 · ACESSIBILIDADE</span>
+            <h1>Semântica cria um caminho para <span class="highlight">todas as pessoas</span>.</h1>
+            <div class="content-block">
+                <p>O documento semântico produz uma árvore acessível que leitores de tela, controles por voz e teclado conseguem percorrer.</p>
+                <ul>
+                    <li><strong>Landmarks:</strong> header, nav, main, aside e footer permitem pular regiões</li>
+                    <li><strong>Títulos:</strong> H navega a hierarquia e os tópicos</li>
+                    <li><strong>Listas:</strong> anunciam quantidade e relação dos itens</li>
+                    <li><strong>Elementos nativos:</strong> botões, links e formulários já têm foco e teclado</li>
+                    <li><strong>Nomes únicos:</strong> várias regions iguais devem ter <code>aria-label</code>/<code>aria-labelledby</code></li>
+                </ul>
+                <h3>🔍 Ordem visual × ordem do DOM</h3>
+                <p>A ordem do código deve continuar fazendo sentido quando CSS não carregar. Mudar visualmente com <code>order</code> ou posicionamento absoluto pode deixar o teclado navegando por uma ordem diferente da tela.</p>
+                <pre><code class="code-block">&lt;main id="conteudo" tabindex="-1"&gt;
+  &lt;h1&gt;Título&lt;/h1&gt;
+  &lt;p&gt;Introdução&lt;/p&gt;
+  &lt;section&gt;...
+&lt;/main&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ CSS visual não corrige a árvore:</strong> <code>display: flex</code>, Grid ou <code>role</code> podem ajudar na aparência/descrição, mas não substituem a ordem lógica do HTML.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="landmarks">
+            <span class="section-label">14 · LANDMARKS E ARIA</span>
+            <h1>Nativo primeiro; ARIA <span class="highlight">quando necessário</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Elemento HTML</th><th>Landmark / papel</th><th>Quando precisa de ARIA</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;header&gt;</code> no body</td><td>banner</td><td>Evite se já estiver no body; nomeie só quando fizer sentido</td></tr>
+                        <tr><td><code>&lt;nav&gt;</code></td><td>navigation</td><td>Nomeie se houver vários navs</td></tr>
+                        <tr><td><code>&lt;main&gt;</code></td><td>main</td><td>Um só; normalmente não precisa de role</td></tr>
+                        <tr><td><code>&lt;aside&gt;</code></td><td>complementary</td><td>Nomeie se houver mais de um</td></tr>
+                        <tr><td><code>&lt;footer&gt;</code> no body</td><td>contentinfo</td><td>Normalmente não precisa de role</td></tr>
+                        <tr><td><code>&lt;section&gt;</code></td><td>region só se tiver nome</td><td><code>aria-labelledby</code> pode nomear a região</td></tr>
+                        <tr><td><code>&lt;form&gt;</code></td><td>form só se tiver nome</td><td><code>aria-label</code> ou <code>aria-labelledby</code></td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Rodapé"&gt;...&lt;/nav&gt;
+
+&lt;section aria-labelledby="faq-titulo"&gt;
+  &lt;h2 id="faq-titulo"&gt;Perguntas frequentes&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ Primeira regra da ARIA:</strong> se existe um elemento HTML nativo com a semântica desejada, use-o. Não escreva <code>&lt;div role="main"&gt;</code> se você pode usar <code>&lt;main&gt;</code>.
+                </div>
+                <div class="info-box info">
+                    <strong>📌 aria-label × aria-labelledby:</strong> o primeiro recebe um nome textual; o segundo aponta para um título visível. Prefira a referência visível quando existe.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="seo">
+            <span class="section-label">15 · SEO E ESTRUTURA</span>
+            <h1>Semântica ajuda buscadores a <span class="highlight">entender</span>.</h1>
+            <div class="content-block">
+                <p>HTML semântico não garante a primeira posição, mas facilita a indexação, o entendimento do conteúdo principal e recursos como snippets.</p>
+                <ul>
+                    <li><strong>Um H1 claro</strong> e títulos hierárquicos</li>
+                    <li><strong>Conteúdo principal em main</strong> e artigos em article</li>
+                    <li><strong>Links com texto descritivo</strong> e URLs úteis</li>
+                    <li><strong>Metadados</strong>: <code>title</code>, description, canonical, Open Graph</li>
+                    <li><strong>Conteúdo legível</strong> mesmo sem CSS ou JavaScript</li>
+                </ul>
+                <pre><code class="code-block">&lt;head&gt;
+  &lt;title&gt;Guia de HTML Semântico | HTMLab&lt;/title&gt;
+  &lt;meta name="description" content="Aprenda header, nav, main, article, section, aside e footer."&gt;
+  &lt;link rel="canonical" href="https://htmlab.dev/aula8/"&gt;
+&lt;/head&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ Não esconda títulos ou texto só para buscadores.</strong> Cloaking e repetição de palavras-chave prejudicam usuários e podem gerar penalização.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="dados-estruturados">
+            <span class="section-label">16 · DADOS ESTRUTURADOS</span>
+            <h1>Semântica para máquinas com <span class="highlight">JSON-LD</span>.</h1>
+            <div class="content-block">
+                <p>JSON-LD descreve entidades (Artigo, Produto, Evento, Organização) usando vocabulário Schema.org. Ele complementa o HTML; não substitui texto visível.</p>
+                <pre><code class="code-block">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "HTML Semântico Moderno",
+  "author": {
+    "@type": "Person",
+    "name": "HTMLab"
+  },
+  "datePublished": "2026-12-25",
+  "mainEntityOfPage": "https://htmlab.dev/aula8/"
+}
+&lt;/script&gt;</code></pre>
+                <h3>Regras importantes</h3>
+                <ul>
+                    <li>Descreva o que realmente aparece para o usuário</li>
+                    <li>Use URLs absolutas nos campos de página/imagem</li>
+                    <li>Não invente avaliações, preços, autor ou datas</li>
+                    <li>Valide com ferramentas oficiais, como o Rich Results Test</li>
+                </ul>
+                <div class="info-box info">
+                    <strong>📌 Dados estruturados não garantem destaque:</strong> eles deixam a informação elegível e mais fácil de interpretar pelos buscadores.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="layouts">
+            <span class="section-label">17 · LAYOUTS RESPONSIVOS</span>
+            <h1>A mesma semântica em qualquer <span class="highlight">largura</span>.</h1>
+            <div class="content-block">
+                <p>CSS Grid pode reorganizar visualmente as regiões. O melhor layout mantém a ordem lógica do HTML e adapta somente as colunas.</p>
+                <pre><code class="code-block">&lt;main class="pagina"&gt;
+  &lt;article&gt;...&lt;/article&gt;
+  &lt;aside&gt;...&lt;/aside&gt;
+&lt;/main&gt;
+
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 2rem;
+}
+
+@media (max-width: 800px) {
+  .pagina { grid-template-columns: 1fr; }
+}</code></pre>
+                <h3>👀 Mini layout semântico</h3>
+                <div class="layout-demo">
+                    <header>header <small>nav</small></header>
+                    <main>
+                        <article>article <small>conteúdo principal</small></article>
+                        <aside>aside <small>conteúdo relacionado</small></aside>
+                    </main>
+                    <footer>footer</footer>
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Cuidado com CSS order:</strong> mover visualmente o aside antes do artigo pode deixar o foco e a ordem da árvore diferentes. Reordene só quando continuar lógico para teclado e leitura.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="laboratorio">
+            <span class="section-label">18 · LABORATÓRIO SEMÂNTICO</span>
+            <h1>Compare <span class="highlight">div soup</span> com HTML semântico.</h1>
+            <div class="content-block">
+                <p>Digite HTML ou escolha um exemplo. A auditoria lista os elementos semânticos, títulos, landmarks e problemas comuns.</p>
+                <div class="semantic-lab">
+                    <div class="lab-input">
+                        <div class="demo-row">
+                            <button type="button" class="demo-btn" data-semantic-example="bad">❌ Div soup</button>
+                            <button type="button" class="demo-btn" data-semantic-example="good">✅ Semântico</button>
+                            <button type="button" class="demo-btn" data-semantic-example="issues">⚠️ Com problemas</button>
+                        </div>
+                        <label for="semantic-input" class="demo-label">HTML:</label>
+                        <textarea id="semantic-input" class="demo-input" rows="12" spellcheck="false"></textarea>
+                    </div>
+                    <div class="lab-output">
+                        <h3>🔎 Relatório</h3>
+                        <div id="semantic-report" class="semantic-report" aria-live="polite"></div>
+                    </div>
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Limite:</strong> este analisador pedagógico identifica padrões básicos. A avaliação completa também exige contexto, navegação por teclado, leitura com tecnologia assistiva e revisão manual.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="hacks">
+            <span class="section-label">19 · HACKS E TRUQUES</span>
+            <h1>Atalhos para auditar a <span class="highlight">semântica</span>.</h1>
+            <div class="content-block">
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Ver todos os landmarks</h4>
+                        <pre><code class="code-block">[...document.querySelectorAll(
+  'header, nav, main, section[aria-label], section[aria-labelledby], aside, footer'
+)].map(el =&gt; el.tagName + ': ' + (el.getAttribute('aria-label') || el.id))</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Gerar um outline de headings</h4>
+                        <pre><code class="code-block">[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+  .map(h =&gt; h.tagName + ' ' + h.textContent.trim())</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Achar mains duplicados</h4>
+                        <pre><code class="code-block">document.querySelectorAll('main').length</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Skip link em uma regra</h4>
+                        <pre><code class="code-block">.skip-link { position: fixed; top: -100px; }
+.skip-link:focus { top: 1rem; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Nomear seções automaticamente</h4>
+                        <pre><code class="code-block">&lt;section aria-labelledby="precos"&gt;
+  &lt;h2 id="precos"&gt;Preços&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Destacar semântica visualmente</h4>
+                        <pre><code class="code-block">header { outline: 2px solid royalblue; }
+main { outline: 2px solid green; }
+article { outline: 2px solid orange; }
+section { outline: 2px dashed purple; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Auditar o DOM no DevTools</h4>
+                        <p>Ative o painel de Acessibilidade e veja nome, papel, estados e a ordem da árvore.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Testar sem CSS</h4>
+                        <p>Desative a folha de estilos no DevTools. A leitura deve continuar lógica, mesmo sem colunas e cores.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Emmet semântico</h4>
+                        <pre><code class="code-block">header&gt;nav&gt;ul&gt;li*3&gt;a
+main&gt;article&gt;header&gt;h1+p
+footer&gt;nav&gt;a*3</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. Native first</h4>
+                        <p>Antes de adicionar ARIA, tente trocar por <code>button</code>, <code>a</code>, <code>nav</code>, <code>main</code> ou outro elemento nativo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="erros">
+            <span class="section-label">20 · ERROS COMUNS</span>
+            <h1>Erros que quebram a <span class="highlight">estrutura lógica</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>❌ Erro</th><th>Por que é ruim</th><th>✅ Correção</th></tr></thead>
+                    <tbody>
+                        <tr><td>Vários <code>&lt;main&gt;</code> visíveis</td><td>Ambiguidade sobre o conteúdo principal</td><td>Um main por página</td></tr>
+                        <tr><td><code>&lt;section&gt;</code> só para caixa/estilo</td><td>Cria uma região sem tema</td><td><code>&lt;div&gt;</code> ou section com título</td></tr>
+                        <tr><td><code>&lt;div role="navigation"&gt;</code></td><td>Refaz um recurso nativo de forma incompleta</td><td><code>&lt;nav&gt;</code></td></tr>
+                        <tr><td>Vários <code>h1</code> sem justificar</td><td>Confunde o assunto principal</td><td>Um H1 e níveis contínuos</td></tr>
+                        <tr><td><code>section</code> sem heading nem nome</td><td>Não vira region útil e não tem contexto</td><td>Adicione título ou troque por div</td></tr>
+                        <tr><td><code>aside</code> para qualquer coluna lateral</td><td>Side visual não garante relação secundária</td><td>Use apenas para conteúdo tangencial</td></tr>
+                        <tr><td><code>article</code> para cada bloco de layout</td><td>Finge independência que não existe</td><td>Use para conteúdo autocontido</td></tr>
+                        <tr><td>Links do menu fora de <code>ul</code>/<code>nav</code></td><td>Perde número de itens e contexto</td><td><code>&lt;nav&gt;&lt;ul&gt;...&lt;/ul&gt;&lt;/nav&gt;</code></td></tr>
+                        <tr><td>ARIA contradiz o elemento</td><td>Cria comportamento inesperado na árvore</td><td>Prefira HTML nativo</td></tr>
+                        <tr><td>Usar CSS <code>order</code> para reordenar conteúdo essencial</td><td>Ordem visual e teclado divergem</td><td>Mantenha a ordem lógica no DOM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-section" id="desafio">
+            <span class="section-label">21 · DESAFIO DA AULA</span>
+            <h1>Construa uma página <span class="highlight">semântica</span>!</h1>
+            <div class="content-block">
+                <div class="challenge-box">
+                    <h4>🥉 Nível 1: Página de notícias</h4>
+                    <ul>
+                        <li>Header com logo e nav principal</li>
+                        <li>Um main com lista de artigos</li>
+                        <li>Cada article com header, h2, texto e footer</li>
+                        <li>Aside para “Mais lidos” e footer global</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥈 Nível 2: Acessibilidade</h4>
+                    <ul>
+                        <li>Skip link apontando para main</li>
+                        <li>Dois navs com <code>aria-label</code> diferentes</li>
+                        <li>H1, H2, H3 sem pular níveis</li>
+                        <li>Teste tudo só com teclado e confira foco visível</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥇 Nível 3: Auditoria completa</h4>
+                    <ul>
+                        <li>Inspecione a árvore de acessibilidade no DevTools</li>
+                        <li>Teste com CSS desativado</li>
+                        <li>Adicione dados estruturados Article válidos</li>
+                        <li>Valide no W3C e corrija erros de aninhamento</li>
+                        <li>Use o laboratório desta aula para revisar o DOM</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Estrutura que comunica</h2>
+            <p>Agora você sabe escolher elementos pelo significado, construir landmarks e criar páginas acessíveis e fáceis de entender.</p>
+            <div class="cta-buttons">
+                <a href="../aula7/index.html" class="btn btn-secondary"><img src="../img/right-arrow.png" alt="←" class="btn-icon-left"> Voltar para Aula 7</a>
+                <a href="../aula9/index.html" class="btn btn-primary">Próxima Aula <img src="../img/right-arrow.png" alt="→" class="btn-icon"></a>
+            </div>
+        </section>
+    </main>
+
+    <button class="scroll-to-top" onclick="scrollToTop()"><img src="../img/next.png" alt="↑"></button>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 <a href="https://github.com/rhayssakramer/tudo-sobre-html">HTML Lab</a>. Feito com 🧡 para quem quer aprender HTML de verdade.</p>
+            <div class="footer-links">
+                <a href="../">Sobre</a>
+                <a href="../">Aulas</a>
+                <a href="https://github.com/rhayssakramer" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
