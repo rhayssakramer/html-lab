@@ -36,7 +36,7 @@ Cada aula é uma página independente sobre um tema específico do HTML. Você p
 | **[03](aula3/)** | Navegação com Links | Links | Tag `<a>` · Anatomia de URL · Caminhos relativos · Âncoras e `:target` · target e rel · mailto/tel/WhatsApp · Download · Skip links e breadcrumbs · Segurança · SEO · Hacks |
 | **[04](aula4/)** | Inserindo Imagens | Imagens | Tag `<img>` · Alt (tipos e regras) · object-fit · srcset e sizes · Picture · Figure · Formatos (WebP, AVIF, SVG) · Lazy loading e LCP · Filtros CSS · Favicons e Open Graph · Direitos autorais · Hacks |
 | **[05](aula5/)** | Criando Formulários | Formulários | Form · Todos os tipos de input · Textarea · Select · Datalist · Label e Fieldset · Validação nativa · Constraint Validation API · Autocomplete · FormData · Segurança · Acessibilidade · Hacks avançados |
-| **[06](aula6/)** | Trabalhando com Listas | Listas | UL · OL · LI · DL · Aninhamento · Semântica |
+| **[06](aula6/)** | Trabalhando com Listas | Listas | ul · ol (type, start, reversed) · li · dl/dt/dd · Quando usar cada tipo · Aninhamento · Acessibilidade · ::marker e contadores CSS · Listas em layouts · JavaScript · Hacks |
 | **[07](aula7/)** | Audio e Vídeo | Mídia | Tag `<audio>` · Tag `<video>` · Formatos · Controles |
 | **[08](aula8/)** | HTML Semântico Moderno | Semântica | Header · Nav · Main · Article · Section · Footer · SEO |
 

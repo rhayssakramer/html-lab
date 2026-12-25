@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 6 - Trabalhando com Listas | HTML Lab</title>
+    <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../"><img src="../img/logo.png" alt="Logo" class="logo-icon"></a>
+                <h1>HTMLAB</h1>
+            </div>
+            <nav class="nav">
+                <a href="../#como-funciona">Sobre</a>
+                <div class="nav-dropdown">
+                    <a href="../#aulas" aria-controls="topicos-aula">Aulas</a>
+                    <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 6">
+                        <li><a href="#o-que-sao-listas">1. O que são Listas</a></li>
+                        <li><a href="#ul">2. Lista Não Ordenada: ul</a></li>
+                        <li><a href="#ol">3. Lista Ordenada: ol</a></li>
+                        <li><a href="#li">4. O Item de Lista: li</a></li>
+                        <li><a href="#dl">5. Lista de Descrição: dl, dt, dd</a></li>
+                        <li><a href="#quando-usar">6. Quando Usar Cada Tipo</a></li>
+                        <li><a href="#aninhamento">7. Listas Aninhadas</a></li>
+                        <li><a href="#semantica">8. Semântica e Acessibilidade</a></li>
+                        <li><a href="#navegacao">9. Listas em Menus</a></li>
+                        <li><a href="#css-listas">10. Estilizando com CSS</a></li>
+                        <li><a href="#contadores">11. Contadores e @counter-style</a></li>
+                        <li><a href="#layouts">12. Listas em Layouts</a></li>
+                        <li><a href="#outras-listas">13. Outras Listas do HTML</a></li>
+                        <li><a href="#javascript">14. Listas com JavaScript</a></li>
+                        <li><a href="#hacks">15. Hacks e Truques</a></li>
+                        <li><a href="#erros-comuns">16. Erros Comuns</a></li>
+                        <li><a href="#boas-praticas">17. Boas Práticas</a></li>
+                        <li><a href="#exemplos-praticos">18. Exemplo Prático</a></li>
+                        <li><a href="#desafio">19. Desafio</a></li>
+                    </ul>
+                </div>
+                <a href="../#recursos">Recursos</a>
+                <a href="https://github.com/rhayssakramer/tudo-sobre-html" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="aula-container">
+        <section class="aula-header-hero">
+            <div class="hero-content">
+                <h1>Trabalhando com <span class="highlight">Listas</span></h1>
+                <p class="hero-text">Tags ul, ol, li, dl. Quando usar cada tipo, aninhamento, semântica e boas práticas.</p>
+                <button id="btn-hero" class="btn btn-primary">Bora começar 🚀</button>
+            </div>
+            <div class="hero-illustration">
+                <img src="../img/html-3d.webp" alt="HTML 3D" class="hero-image">
+            </div>
+        </section>
+
+        <section class="toc-section" id="toc-section">
+            <h2>📚 Índice de Conteúdos</h2>
+            <nav class="toc-list">
+                <a href="#o-que-sao-listas">1. O que são Listas</a>
+                <a href="#ul">2. Lista Não Ordenada: ul</a>
+                <a href="#ol">3. Lista Ordenada: ol</a>
+                <a href="#li">4. O Item de Lista: li</a>
+                <a href="#dl">5. Lista de Descrição: dl, dt, dd</a>
+                <a href="#quando-usar">6. Quando Usar Cada Tipo</a>
+                <a href="#aninhamento">7. Listas Aninhadas</a>
+                <a href="#semantica">8. Semântica e Acessibilidade</a>
+                <a href="#navegacao">9. Listas em Menus</a>
+                <a href="#css-listas">10. Estilizando com CSS</a>
+                <a href="#contadores">11. Contadores e @counter-style</a>
+                <a href="#layouts">12. Listas em Layouts</a>
+                <a href="#outras-listas">13. Outras Listas do HTML</a>
+                <a href="#javascript">14. Listas com JavaScript</a>
+                <a href="#hacks">15. Hacks e Truques</a>
+                <a href="#erros-comuns">16. Erros Comuns</a>
+                <a href="#boas-praticas">17. Boas Práticas</a>
+                <a href="#exemplos-praticos">18. Exemplo Prático</a>
+                <a href="#desafio">19. Desafio</a>
+            </nav>
+        </section>
+
+        <!-- SEÇÃO 1: O QUE SÃO LISTAS -->
+        <section class="content-section" id="o-que-sao-listas">
+            <span class="section-label">01 · O QUE SÃO LISTAS</span>
+            <h1>Organizando informação em <span class="highlight">itens</span>.</h1>
+            <div class="content-block">
+                <p>Listas agrupam itens <strong>relacionados</strong>. Estão em todo lugar na web, muitas vezes sem parecer: menus, breadcrumbs, resultados de busca, carrinhos de compra, comentários, passos de uma receita, galerias de produtos.</p>
+                <h3>📋 Os três tipos de lista do HTML</h3>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>&lt;ul&gt; não ordenada</h4>
+                        <p><em>Unordered list</em>: a ordem dos itens <strong>não importa</strong>. Marcadores (bolinhas) por padrão.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>&lt;ol&gt; ordenada</h4>
+                        <p><em>Ordered list</em>: a ordem <strong>importa</strong> (passos, ranking). Números por padrão.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>&lt;dl&gt; de descrição</h4>
+                        <p><em>Description list</em>: pares de <strong>termo e descrição</strong> (glossário, ficha técnica, FAQ).</p>
+                    </div>
+                </div>
+                <h3>🏆 Por que usar listas de verdade?</h3>
+                <ul>
+                    <li><strong>Acessibilidade:</strong> leitores de tela anunciam "lista, 5 itens" e permitem pular a lista inteira</li>
+                    <li><strong>Escaneabilidade:</strong> itens curtos e alinhados são lidos muito mais rápido que um parágrafo</li>
+                    <li><strong>SEO:</strong> buscadores entendem a estrutura e às vezes exibem listas direto nos resultados</li>
+                    <li><strong>Manutenção:</strong> adicionar, remover e reordenar itens é trivial</li>
+                </ul>
+                <div class="info-box warning">
+                    <strong>⚠️ Não faça listas "na mão":</strong> <code>• Item&lt;br&gt;• Item&lt;br&gt;</code> parece lista, mas para o navegador e para o leitor de tela é só texto solto.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: LISTA NÃO ORDENADA: UL -->
+        <section class="content-section" id="ul">
+            <span class="section-label">02 · LISTA NÃO ORDENADA: &lt;ul&gt;</span>
+            <h1>Quando a ordem <span class="highlight">não importa</span>.</h1>
+            <div class="content-block">
+                <p>Use <code>&lt;ul&gt;</code> quando trocar a ordem dos itens não mudaria o sentido. Cada item vai em um <code>&lt;li&gt;</code> (<em>list item</em>).</p>
+                <pre><code class="code-block">&lt;h3&gt;Ingredientes&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;2 xícaras de farinha&lt;/li&gt;
+  &lt;li&gt;3 ovos&lt;/li&gt;
+  &lt;li&gt;1 xícara de leite&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box list-preview">
+                    <p class="preview-subtitle">Ingredientes</p>
+                    <ul>
+                        <li>2 xícaras de farinha</li>
+                        <li>3 ovos</li>
+                        <li>1 xícara de leite</li>
+                    </ul>
+                </div>
+                <h3>🎯 Exemplos de uso</h3>
+                <ul>
+                    <li>Ingredientes, características de um produto, benefícios de um plano</li>
+                    <li>Menus de navegação e links do rodapé</li>
+                    <li>Tags, categorias, galeria de cards</li>
+                </ul>
+                <div class="info-box info">
+                    <strong>📌 Comportamento padrão:</strong> <code>&lt;ul&gt;</code> é um elemento de bloco, com <code>padding-left: 40px</code> (espaço para o marcador) e margens em cima e embaixo. O marcador muda sozinho nos níveis aninhados: <strong>disco ●</strong>, depois <strong>círculo ○</strong>, depois <strong>quadrado ■</strong>.
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Obsoleto:</strong> o atributo <code>type="circle"</code> no <code>&lt;ul&gt;</code> não existe mais no HTML5. Use CSS: <code>list-style-type: circle</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: LISTA ORDENADA: OL -->
+        <section class="content-section" id="ol">
+            <span class="section-label">03 · LISTA ORDENADA: &lt;ol&gt;</span>
+            <h1>Quando a ordem <span class="highlight">faz diferença</span>.</h1>
+            <div class="content-block">
+                <p>Use <code>&lt;ol&gt;</code> quando a sequência tem significado: passos, ranking, instruções, cronologia. Trocar a ordem mudaria o sentido.</p>
+                <pre><code class="code-block">&lt;ol&gt;
+  &lt;li&gt;Pré-aqueça o forno a 180 °C&lt;/li&gt;
+  &lt;li&gt;Misture os ingredientes secos&lt;/li&gt;
+  &lt;li&gt;Asse por 40 minutos&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                <h3>⚙️ Atributos exclusivos do &lt;ol&gt;</h3>
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>Efeito</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>type</code></td><td>Tipo de numeração: <code>1</code>, <code>a</code>, <code>A</code>, <code>i</code>, <code>I</code></td><td><code>&lt;ol type="A"&gt;</code> → A, B, C</td></tr>
+                        <tr><td><code>start</code></td><td>Número inicial (sempre em algarismos)</td><td><code>&lt;ol start="5"&gt;</code> → 5, 6, 7</td></tr>
+                        <tr><td><code>reversed</code></td><td>Conta de trás para frente</td><td><code>&lt;ol reversed&gt;</code> → 3, 2, 1</td></tr>
+                        <tr><td><code>value</code> (no <code>&lt;li&gt;</code>)</td><td>Força o número de um item; os seguintes continuam dali</td><td><code>&lt;li value="10"&gt;</code></td></tr>
+                    </tbody>
+                </table>
+                <h3>🎮 Teste os atributos</h3>
+                <div class="preview-box ol-lab">
+                    <div class="ol-controls">
+                        <label class="demo-label">type
+                            <select id="ol-type" class="demo-input">
+                                <option value="1">1 (números)</option>
+                                <option value="a">a (letras minúsculas)</option>
+                                <option value="A">A (letras maiúsculas)</option>
+                                <option value="i">i (romanos minúsculos)</option>
+                                <option value="I">I (romanos maiúsculos)</option>
+                            </select>
+                        </label>
+                        <label class="demo-label">start
+                            <input type="number" id="ol-start" class="demo-input" value="1" min="-99" max="999">
+                        </label>
+                        <label class="demo-label inline-check"><input type="checkbox" id="ol-reversed"> reversed</label>
+                    </div>
+                    <ol id="ol-demo" class="ol-result">
+                        <li>Abrir o editor</li>
+                        <li>Escrever o HTML</li>
+                        <li>Salvar o arquivo</li>
+                        <li>Abrir no navegador</li>
+                    </ol>
+                    <pre class="demo-result" id="ol-code" aria-live="polite"></pre>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Por que o type continua no HTML?</strong> Diferente do <code>type</code> do <code>&lt;ul&gt;</code>, o do <code>&lt;ol&gt;</code> <strong>não foi removido</strong>: em documentos jurídicos e acadêmicos, "item 3.b" ou "cláusula IV" fazem parte do conteúdo, não só do visual.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: O ITEM DE LISTA: LI -->
+        <section class="content-section" id="li">
+            <span class="section-label">04 · O ITEM DE LISTA: &lt;li&gt;</span>
+            <h1>O único filho <span class="highlight">permitido</span>.</h1>
+            <div class="content-block">
+                <p>O <code>&lt;li&gt;</code> é o item de uma lista. Ele tem duas regras estritas:</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>1. Dentro de ul/ol, só li</h4>
+                        <p>Os filhos diretos de <code>&lt;ul&gt;</code> e <code>&lt;ol&gt;</code> só podem ser <code>&lt;li&gt;</code> (e <code>&lt;script&gt;</code>/<code>&lt;template&gt;</code>). Nada de <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code> ou texto solto entre os itens.</p>
+                    </div>
+                    <div class="column">
+                        <h4>2. Dentro de li, quase tudo</h4>
+                        <p>O <code>&lt;li&gt;</code> aceita qualquer conteúdo: texto, links, imagens, parágrafos, títulos, cards e até outras listas.</p>
+                    </div>
+                </div>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>❌ Inválido</h4>
+                        <pre><code class="code-block">&lt;ul&gt;
+  &lt;p&gt;Frutas:&lt;/p&gt;
+  &lt;li&gt;Manga&lt;/li&gt;
+  &lt;div&gt;&lt;li&gt;Caju&lt;/li&gt;&lt;/div&gt;
+&lt;/ul&gt;
+&lt;li&gt;Item sem lista&lt;/li&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>✅ Válido</h4>
+                        <pre><code class="code-block">&lt;p&gt;Frutas:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Manga&lt;/li&gt;
+  &lt;li&gt;
+    &lt;h4&gt;Caju&lt;/h4&gt;
+    &lt;p&gt;Típico do Nordeste.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                    </div>
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Tag de fechamento opcional:</strong> o HTML permite omitir <code>&lt;/li&gt;</code>: o próximo <code>&lt;li&gt;</code> fecha o anterior automaticamente. Funciona, mas sempre feche: evita confusão no aninhamento.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ O &lt;li&gt; também aparece em</strong> <code>&lt;menu&gt;</code>, uma alternativa semântica ao <code>&lt;ul&gt;</code> para listas de ações (barras de ferramentas). Veja na seção de outras listas.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: LISTA DE DESCRIÇÃO: DL, DT, DD -->
+        <section class="content-section" id="dl">
+            <span class="section-label">05 · LISTA DE DESCRIÇÃO: &lt;dl&gt;, &lt;dt&gt; E &lt;dd&gt;</span>
+            <h1>Termos e suas <span class="highlight">definições</span>.</h1>
+            <div class="content-block">
+                <p>A <code>&lt;dl&gt;</code> (<em>description list</em>) agrupa pares de <strong>nome e valor</strong>:</p>
+                <table class="content-table">
+                    <thead><tr><th>Tag</th><th>Significado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;dl&gt;</code></td><td>A lista inteira</td></tr>
+                        <tr><td><code>&lt;dt&gt;</code></td><td><em>Description term</em>: o termo, o nome, a pergunta</td></tr>
+                        <tr><td><code>&lt;dd&gt;</code></td><td><em>Description details</em>: a definição, o valor, a resposta</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Linguagem de marcação que estrutura a página.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Linguagem de estilo que define a aparência.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+                    <dl class="dl-demo">
+                        <dt>HTML</dt>
+                        <dd>Linguagem de marcação que estrutura a página.</dd>
+                        <dt>CSS</dt>
+                        <dd>Linguagem de estilo que define a aparência.</dd>
+                    </dl>
+                </div>
+
+                <h3>🔀 Combinações permitidas</h3>
+                <pre><code class="code-block">&lt;dl&gt;
+  &lt;!-- Um termo, várias descrições --&gt;
+  &lt;dt&gt;Manga&lt;/dt&gt;
+  &lt;dd&gt;Fruta tropical.&lt;/dd&gt;
+  &lt;dd&gt;Parte da roupa que cobre o braço.&lt;/dd&gt;
+
+  &lt;!-- Vários termos, uma descrição (sinônimos) --&gt;
+  &lt;dt&gt;Aipim&lt;/dt&gt;
+  &lt;dt&gt;Macaxeira&lt;/dt&gt;
+  &lt;dt&gt;Mandioca&lt;/dt&gt;
+  &lt;dd&gt;Raiz muito usada na culinária brasileira.&lt;/dd&gt;
+
+  &lt;!-- Grupo envolvido em div (permitido, útil para estilizar) --&gt;
+  &lt;div class="item"&gt;
+    &lt;dt&gt;Peso&lt;/dt&gt;
+    &lt;dd&gt;1,2 kg&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+
+                <h3>🎯 Onde usar a dl</h3>
+                <div class="tags-grid">
+                    <div class="tag-card"><h4>📖 Glossários</h4><p>Termo e definição.</p></div>
+                    <div class="tag-card"><h4>🧾 Fichas técnicas</h4><p>Peso, dimensões, material, garantia.</p></div>
+                    <div class="tag-card"><h4>👤 Metadados</h4><p>Autor, data de publicação, tempo de leitura.</p></div>
+                    <div class="tag-card"><h4>❓ FAQs simples</h4><p>Pergunta no <code>dt</code>, resposta no <code>dd</code>.</p></div>
+                    <div class="tag-card"><h4>🎬 Ficha de filme</h4><p>Direção, elenco (vários <code>dd</code>), duração.</p></div>
+                    <div class="tag-card"><h4>🧾 Resumo de pedido</h4><p>Subtotal, frete, total.</p></div>
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Não use &lt;dl&gt;</strong> para diálogos (falas de personagens) nem só para conseguir o recuo do <code>&lt;dd&gt;</code>. O recuo é CSS; a <code>dl</code> é para pares nome-valor.
+                </div>
+                <div class="info-box info">
+                    <strong>📌 Histórico:</strong> no HTML 4 ela se chamava "definition list". O HTML5 ampliou o significado para "description list": qualquer grupo de nomes e valores, não só definições.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: QUANDO USAR CADA TIPO -->
+        <section class="content-section" id="quando-usar">
+            <span class="section-label">06 · QUANDO USAR CADA TIPO</span>
+            <h1>ul, ol ou dl? A <span class="highlight">pergunta certa</span>.</h1>
+            <div class="content-block">
+                <h3>🧭 O teste rápido</h3>
+                <ol>
+                    <li>Os itens são <strong>pares de nome e valor</strong>? → <code>&lt;dl&gt;</code></li>
+                    <li>Se eu <strong>trocar a ordem</strong> dos itens, o sentido muda? → <code>&lt;ol&gt;</code></li>
+                    <li>Caso contrário → <code>&lt;ul&gt;</code></li>
+                </ol>
+                <table class="content-table">
+                    <thead><tr><th>Conteúdo</th><th>Lista</th><th>Por quê</th></tr></thead>
+                    <tbody>
+                        <tr><td>Passos de uma receita</td><td><code>ol</code></td><td>Fazer na ordem errada estraga o bolo</td></tr>
+                        <tr><td>Ingredientes</td><td><code>ul</code></td><td>A ordem de listar não importa</td></tr>
+                        <tr><td>Top 10 filmes</td><td><code>ol</code></td><td>A posição é a informação</td></tr>
+                        <tr><td>Menu de navegação</td><td><code>ul</code></td><td>Os links são equivalentes</td></tr>
+                        <tr><td>Breadcrumb (Início › Aulas › Listas)</td><td><code>ol</code></td><td>É uma hierarquia em sequência</td></tr>
+                        <tr><td>Ficha técnica do celular</td><td><code>dl</code></td><td>Pares "Tela: 6,1 polegadas"</td></tr>
+                        <tr><td>Resultados de busca</td><td><code>ol</code></td><td>Ordenados por relevância</td></tr>
+                        <tr><td>Comentários de um post</td><td><code>ol</code> ou <code>ul</code></td><td><code>ol</code> se a cronologia importa</td></tr>
+                        <tr><td>Glossário</td><td><code>dl</code></td><td>Termo e definição</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎮 Quiz: qual lista você usaria?</h3>
+                <div class="preview-box quiz">
+                    <p class="quiz-pergunta" id="quiz-pergunta"></p>
+                    <div class="demo-row" role="group" aria-label="Respostas">
+                        <button type="button" class="pill-btn" data-resposta="ul">&lt;ul&gt;</button>
+                        <button type="button" class="pill-btn" data-resposta="ol">&lt;ol&gt;</button>
+                        <button type="button" class="pill-btn" data-resposta="dl">&lt;dl&gt;</button>
+                    </div>
+                    <p class="demo-result" id="quiz-feedback" aria-live="polite">Escolha uma resposta 👆</p>
+                    <button type="button" class="demo-btn" id="quiz-proxima">Próxima pergunta →</button>
+                    <p class="quiz-placar" id="quiz-placar"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: LISTAS ANINHADAS -->
+        <section class="content-section" id="aninhamento">
+            <span class="section-label">07 · LISTAS ANINHADAS</span>
+            <h1>Listas dentro de <span class="highlight">listas</span>.</h1>
+            <div class="content-block">
+                <p>Para criar sublistas, coloque a nova lista <strong>dentro do &lt;li&gt;</strong> do item pai, depois do texto dele. Dá para misturar tipos: uma <code>ol</code> dentro de uma <code>ul</code> e vice-versa.</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>✅ Correto</h4>
+                        <pre><code class="code-block">&lt;ul&gt;
+  &lt;li&gt;Frutas
+    &lt;ul&gt;
+      &lt;li&gt;Manga&lt;/li&gt;
+      &lt;li&gt;Caju&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Verduras&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                    </div>
+                    <div class="column">
+                        <h4>❌ Erro mais comum</h4>
+                        <pre><code class="code-block">&lt;ul&gt;
+  &lt;li&gt;Frutas&lt;/li&gt;
+  &lt;ul&gt;            &lt;!-- solta! --&gt;
+    &lt;li&gt;Manga&lt;/li&gt;
+    &lt;li&gt;Caju&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;li&gt;Verduras&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        <p>Visualmente parece igual, mas é <strong>inválido</strong> e o leitor de tela não entende que Manga e Caju pertencem a Frutas.</p>
+                    </div>
+                </div>
+
+                <h3>👀 Resultado Visual: aninhamento misto</h3>
+                <div class="preview-box list-preview">
+                    <ol>
+                        <li>Fundamentos
+                            <ul>
+                                <li>HTML
+                                    <ul>
+                                        <li>Textos</li>
+                                        <li>Listas</li>
+                                    </ul>
+                                </li>
+                                <li>CSS</li>
+                            </ul>
+                        </li>
+                        <li>Projetos
+                            <ol type="a">
+                                <li>Portfólio</li>
+                                <li>Landing page</li>
+                            </ol>
+                        </li>
+                    </ol>
+                </div>
+                <p>Repare: os marcadores mudam sozinhos (● ○ ■) a cada nível da <code>ul</code>.</p>
+
+                <h3>🔢 Numeração hierárquica (1, 1.1, 1.1.1) com CSS</h3>
+                <pre><code class="code-block">ol { counter-reset: item; list-style: none; }
+ol &gt; li { counter-increment: item; }
+ol &gt; li::before { content: counters(item, ".") ". "; }</code></pre>
+                <div class="preview-box list-preview">
+                    <ol class="nested-counter">
+                        <li>Introdução
+                            <ol>
+                                <li>História</li>
+                                <li>Conceitos
+                                    <ol>
+                                        <li>Tags</li>
+                                        <li>Atributos</li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>Prática</li>
+                    </ol>
+                </div>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Limite:</strong> mais de 3 níveis de aninhamento costumam confundir. Se a hierarquia for profunda, considere títulos, seções ou um <code>&lt;details&gt;</code> para recolher partes.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: SEMÂNTICA E ACESSIBILIDADE -->
+        <section class="content-section" id="semantica">
+            <span class="section-label">08 · SEMÂNTICA E ACESSIBILIDADE</span>
+            <h1>O que o leitor de tela <span class="highlight">anuncia</span>.</h1>
+            <div class="content-block">
+                <p>Ao entrar em uma lista, o leitor de tela diz algo como <em>"lista, 4 itens"</em>, e em cada item <em>"1 de 4"</em>. Isso ajuda a pessoa a saber o tamanho do conteúdo e a pular a lista inteira se não for de interesse.</p>
+                <table class="content-table">
+                    <thead><tr><th>Elemento</th><th>Papel (role) implícito</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;menu&gt;</code></td><td><code>list</code></td></tr>
+                        <tr><td><code>&lt;li&gt;</code></td><td><code>listitem</code></td></tr>
+                        <tr><td><code>&lt;dt&gt;</code> / <code>&lt;dd&gt;</code></td><td><code>term</code> / <code>definition</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🐛 O bug do Safari com list-style: none</h3>
+                <p>No Safari com VoiceOver, uma lista com <code>list-style: none</code> <strong>deixa de ser anunciada como lista</strong> (decisão da Apple para evitar "listite" em sites que usam listas só para layout). Se a semântica for importante, devolva o papel explicitamente:</p>
+                <pre><code class="code-block">&lt;ul role="list" class="sem-marcador"&gt;
+  &lt;li&gt;...&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <div class="info-box tip">
+                    <strong>✨ Alternativa só com CSS:</strong> em vez de <code>list-style: none</code>, use <code>list-style-type: ""</code> (texto vazio). O marcador some e o Safari continua tratando como lista.
+                </div>
+
+                <h3>🏷️ Rotule listas importantes</h3>
+                <pre><code class="code-block">&lt;h2 id="titulo-beneficios"&gt;Benefícios do plano&lt;/h2&gt;
+&lt;ul aria-labelledby="titulo-beneficios"&gt;
+  &lt;li&gt;Aulas ilimitadas&lt;/li&gt;
+  &lt;li&gt;Certificado&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+                <h3>✍️ Boas práticas de conteúdo</h3>
+                <ul>
+                    <li><strong>Introduza a lista</strong> com um título ou frase: o leitor sabe o que vem a seguir</li>
+                    <li><strong>Itens paralelos</strong>: comece todos do mesmo jeito (todos verbos, ou todos substantivos)</li>
+                    <li><strong>Itens curtos</strong>: uma ideia por item</li>
+                    <li><strong>Não use listas só para recuar texto</strong>: recuo é CSS</li>
+                    <li><strong>Não use emoji como marcador no texto</strong> (<code>&lt;li&gt;✅ Item&lt;/li&gt;</code>): o leitor de tela lê "marca de verificação" em cada item. Coloque-o via CSS <code>::marker</code> ou com <code>aria-hidden</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: LISTAS EM MENUS -->
+        <section class="content-section" id="navegacao">
+            <span class="section-label">09 · LISTAS EM MENUS E NAVEGAÇÃO</span>
+            <h1>Por que todo menu é uma <span class="highlight">lista</span>.</h1>
+            <div class="content-block">
+                <p>Um menu é uma lista de links. Usar <code>&lt;nav&gt;</code> + <code>&lt;ul&gt;</code> faz o leitor de tela anunciar "navegação, lista, 4 itens": a pessoa sabe quantas opções existem antes de começar.</p>
+                <pre><code class="code-block">&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas" aria-current="page"&gt;Aulas&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/sobre"&gt;Sobre&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/contato"&gt;Contato&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+.menu {
+  display: flex;       /* itens lado a lado */
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+                    <nav aria-label="Exemplo de menu">
+                        <ul class="menu-demo" role="list">
+                            <li><a href="#navegacao">Início</a></li>
+                            <li><a href="#navegacao" aria-current="page">Aulas</a></li>
+                            <li><a href="#navegacao">Sobre</a></li>
+                            <li><a href="#navegacao">Contato</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <h3>📂 Submenus: listas aninhadas</h3>
+                <pre><code class="code-block">&lt;li&gt;
+  &lt;a href="/aulas"&gt;Aulas&lt;/a&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/aulas/html"&gt;HTML&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas/css"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;</code></pre>
+
+                <h3>🍞 Breadcrumb e paginação</h3>
+                <pre><code class="code-block">&lt;nav aria-label="Você está em"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/aulas"&gt;Aulas&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;Listas&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Repare:</strong> o menu suspenso "Aulas", no topo desta página, é uma <code>&lt;ul&gt;</code>! Inspecione com <kbd>F12</kbd>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 10: ESTILIZANDO COM CSS -->
+        <section class="content-section" id="css-listas">
+            <span class="section-label">10 · ESTILIZANDO LISTAS COM CSS</span>
+            <h1>Marcadores do <span class="highlight">seu jeito</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Propriedade</th><th>Controla</th><th>Valores comuns</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>list-style-type</code></td><td>Tipo do marcador</td><td><code>disc</code>, <code>circle</code>, <code>square</code>, <code>decimal</code>, <code>decimal-leading-zero</code>, <code>lower-alpha</code>, <code>upper-roman</code>, <code>lower-greek</code>, <code>none</code>, ou um texto: <code>"👉 "</code></td></tr>
+                        <tr><td><code>list-style-position</code></td><td>Marcador fora ou dentro da caixa</td><td><code>outside</code> (padrão), <code>inside</code></td></tr>
+                        <tr><td><code>list-style-image</code></td><td>Imagem como marcador</td><td><code>url("check.svg")</code></td></tr>
+                        <tr><td><code>list-style</code></td><td>Atalho das três</td><td><code>square inside</code></td></tr>
+                        <tr><td><code>::marker</code></td><td>Estilizar o próprio marcador</td><td><code>color</code>, <code>font-size</code>, <code>content</code></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🎮 Laboratório de listas</h3>
+                <div class="list-lab">
+                    <div class="list-controls">
+                        <label class="demo-label">list-style-type
+                            <select id="lab-type" class="demo-input">
+                                <option value="disc">disc</option>
+                                <option value="circle">circle</option>
+                                <option value="square">square</option>
+                                <option value="decimal">decimal</option>
+                                <option value="decimal-leading-zero">decimal-leading-zero</option>
+                                <option value="lower-alpha">lower-alpha</option>
+                                <option value="upper-roman">upper-roman</option>
+                                <option value="lower-greek">lower-greek</option>
+                                <option value="&quot;👉 &quot;">"👉 " (texto)</option>
+                                <option value="&quot;✔ &quot;">"✔ " (texto)</option>
+                                <option value="none">none</option>
+                            </select>
+                        </label>
+                        <label class="demo-label">list-style-position
+                            <select id="lab-pos" class="demo-input">
+                                <option value="outside">outside</option>
+                                <option value="inside">inside</option>
+                            </select>
+                        </label>
+                        <label class="demo-label">::marker color
+                            <input type="color" id="lab-color" value="#ff6b35" class="demo-color">
+                        </label>
+                        <label class="demo-label">::marker tamanho: <output id="lab-size-out">1.2</output>em
+                            <input type="range" id="lab-size" min="0.6" max="2.5" step="0.1" value="1.2" class="demo-range">
+                        </label>
+                    </div>
+                    <div class="list-lab-preview">
+                        <ul id="lab-list">
+                            <li>Item com um texto curto</li>
+                            <li>Item com um texto bem mais longo, para você ver a diferença entre <code>inside</code> e <code>outside</code> quando a linha quebra</li>
+                            <li>Terceiro item</li>
+                        </ul>
+                        <pre class="demo-result" id="lab-css" aria-live="polite"></pre>
+                    </div>
+                </div>
+
+                <h3>🎨 ::marker na prática</h3>
+                <pre><code class="code-block">li::marker {
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+/* Marcador diferente por item, com data-* */
+li[data-icone]::marker { content: attr(data-icone) " "; }</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Limites do ::marker:</strong> ele aceita só algumas propriedades (cor, fonte, <code>content</code>, animações). Para posicionar, girar ou colocar fundo no marcador, esconda-o e use <code>li::before</code> com <code>position: absolute</code>.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Zerando o estilo padrão:</strong> para usar listas em layouts (menus, cards), quase sempre você vai precisar de:
+                    <code>ul { list-style: none; padding: 0; margin: 0; }</code> (e lembre do <code>role="list"</code> se a semântica importar).
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 11: CONTADORES E @COUNTER-STYLE -->
+        <section class="content-section" id="contadores">
+            <span class="section-label">11 · CONTADORES CSS E @COUNTER-STYLE</span>
+            <h1>Numeração <span class="highlight">personalizada</span>.</h1>
+            <div class="content-block">
+                <h3>🔢 Contadores manuais</h3>
+                <p>Com <code>counter-reset</code>, <code>counter-increment</code> e <code>counter()</code>, você cria qualquer numeração, com estilo total:</p>
+                <pre><code class="code-block">.passos { counter-reset: passo; list-style: none; }
+.passos li { counter-increment: passo; }
+.passos li::before {
+  content: "Passo " counter(passo);
+  background: #ff6b35;
+  color: white;
+  border-radius: 50px;
+  padding: 0.1em 0.7em;
+  margin-right: 0.5em;
+}</code></pre>
+                <div class="preview-box">
+                    <ol class="passos-demo" role="list">
+                        <li>Crie o arquivo <code>index.html</code></li>
+                        <li>Escreva a estrutura básica</li>
+                        <li>Abra no navegador</li>
+                    </ol>
+                </div>
+
+                <h3>🧩 @counter-style: seu próprio sistema de numeração</h3>
+                <pre><code class="code-block">@counter-style emoji-numeros {
+  system: cyclic;
+  symbols: "1️⃣" "2️⃣" "3️⃣" "4️⃣" "5️⃣";
+  suffix: " ";
+}
+
+ol.especial { list-style-type: emoji-numeros; }</code></pre>
+                <div class="preview-box">
+                    <ol class="counter-style-demo">
+                        <li>Planejar</li>
+                        <li>Codar</li>
+                        <li>Testar</li>
+                        <li>Publicar</li>
+                    </ol>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Bônus:</strong> o CSS já traz dezenas de sistemas prontos: <code>armenian</code>, <code>georgian</code>, <code>hiragana</code>, <code>cjk-decimal</code>, <code>hebrew</code>... experimente no laboratório acima trocando o valor no DevTools.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 12: LISTAS EM LAYOUTS -->
+        <section class="content-section" id="layouts">
+            <span class="section-label">12 · LISTAS EM LAYOUTS</span>
+            <h1>Listas que <span class="highlight">não parecem</span> listas.</h1>
+            <div class="content-block">
+                <p>Muitos componentes de interface são listas por dentro, estilizadas com Flexbox ou Grid:</p>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>Galeria de produtos</h4>
+                        <pre><code class="code-block">.produtos {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>Tags / chips</h4>
+                        <pre><code class="code-block">.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>Lista em colunas</h4>
+                        <pre><code class="code-block">ul.longa {
+  columns: 3 180px;  /* até 3 colunas */
+  column-gap: 2rem;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>Linha do tempo</h4>
+                        <pre><code class="code-block">.timeline li {
+  border-left: 3px solid #ff6b35;
+  padding-left: 1rem;
+  position: relative;
+}</code></pre>
+                    </div>
+                </div>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box">
+                    <p class="demo-label">Tags (flex-wrap):</p>
+                    <ul class="chips-demo" role="list" aria-label="Tecnologias">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Acessibilidade</li><li>SEO</li><li>Git</li>
+                    </ul>
+                    <p class="demo-label">Galeria (grid):</p>
+                    <ul class="grid-demo" role="list" aria-label="Produtos">
+                        <li><strong>Camiseta</strong><span>R$ 59,90</span></li>
+                        <li><strong>Caneca</strong><span>R$ 34,90</span></li>
+                        <li><strong>Adesivos</strong><span>R$ 9,90</span></li>
+                        <li><strong>Boné</strong><span>R$ 49,90</span></li>
+                    </ul>
+                    <p class="demo-label">Colunas (columns):</p>
+                    <ul class="columns-demo">
+                        <li>Acre</li><li>Alagoas</li><li>Amapá</li><li>Amazonas</li><li>Bahia</li><li>Ceará</li><li>Espírito Santo</li><li>Goiás</li><li>Maranhão</li><li>Pará</li><li>Paraíba</li><li>Pernambuco</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 13: OUTRAS LISTAS DO HTML -->
+        <section class="content-section" id="outras-listas">
+            <span class="section-label">13 · OUTRAS LISTAS DO HTML</span>
+            <h1>Listas <span class="highlight">disfarçadas</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Elemento</th><th>Para que serve</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;menu&gt;</code></td><td>Lista de <strong>ações</strong> (barra de ferramentas). Funciona como um <code>&lt;ul&gt;</code> com outro significado</td></tr>
+                        <tr><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td>Lista de opções em um formulário (Aula 5)</td></tr>
+                        <tr><td><code>&lt;datalist&gt;</code></td><td>Lista de sugestões para um campo de texto (Aula 5)</td></tr>
+                        <tr><td><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code></td><td>Item que abre e fecha; vários juntos formam um acordeão</td></tr>
+                        <tr><td><code>&lt;table&gt;</code></td><td>Quando cada item tem <strong>várias colunas</strong> comparáveis, é tabela, não lista</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;menu aria-label="Ferramentas do editor"&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Negrito&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Itálico&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Link&lt;/button&gt;&lt;/li&gt;
+&lt;/menu&gt;</code></pre>
+
+                <h3>❓ FAQ: dl ou details?</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>&lt;dl&gt;</h4>
+                        <p>Todas as respostas <strong>visíveis</strong> ao mesmo tempo. Bom para poucas perguntas curtas.</p>
+                    </div>
+                    <div class="column">
+                        <h4>&lt;details&gt;</h4>
+                        <p>Respostas <strong>recolhidas</strong>, abrem ao clicar. Bom para muitas perguntas.</p>
+                    </div>
+                </div>
+                <div class="preview-box">
+                    <details class="faq-demo" name="faq">
+                        <summary>Posso colocar uma ol dentro de uma ul?</summary>
+                        <p>Sim! Basta colocar a lista dentro de um &lt;li&gt;.</p>
+                    </details>
+                    <details class="faq-demo" name="faq">
+                        <summary>O &lt;li&gt; pode ter um título dentro?</summary>
+                        <p>Pode. O &lt;li&gt; aceita praticamente qualquer conteúdo.</p>
+                    </details>
+                    <details class="faq-demo" name="faq">
+                        <summary>Preciso fechar o &lt;/li&gt;?</summary>
+                        <p>É opcional, mas fechar sempre evita confusão.</p>
+                    </details>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Hack:</strong> vários <code>&lt;details&gt;</code> com o mesmo atributo <code>name</code> viram um acordeão exclusivo: abrir um fecha os outros, sem JavaScript. Teste acima!
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 14: LISTAS COM JAVASCRIPT -->
+        <section class="content-section" id="javascript">
+            <span class="section-label">14 · LISTAS COM JAVASCRIPT</span>
+            <h1>Listas <span class="highlight">dinâmicas</span>.</h1>
+            <div class="content-block">
+                <p>Muitas listas são criadas a partir de dados: produtos de uma API, tarefas do usuário, resultados de busca.</p>
+                <pre><code class="code-block">const frutas = ['Manga', 'Caju', 'Acerola'];
+const ul = document.querySelector('#frutas');
+
+// Forma segura: textContent não interpreta HTML (evita XSS)
+frutas.forEach(fruta =&gt; {
+  const li = document.createElement('li');
+  li.textContent = fruta;
+  ul.append(li);
+});
+
+// Ler, contar e remover
+ul.children.length;              // quantidade de itens
+ul.querySelectorAll('li');       // todos os itens
+ul.lastElementChild.remove();    // remove o último</code></pre>
+
+                <h3>🎮 Lista de tarefas ao vivo</h3>
+                <div class="preview-box todo-demo">
+                    <form id="todo-form" class="demo-row">
+                        <label for="todo-input" class="sr-only">Nova tarefa</label>
+                        <input id="todo-input" class="demo-input todo-input" placeholder="Nova tarefa..." autocomplete="off" required>
+                        <button type="submit" class="demo-btn">Adicionar</button>
+                    </form>
+                    <ol id="todo-list" class="todo-list" aria-label="Tarefas">
+                        <li><span>Estudar listas</span><button type="button" class="todo-remove" aria-label="Remover Estudar listas">✕</button></li>
+                        <li><span>Praticar aninhamento</span><button type="button" class="todo-remove" aria-label="Remover Praticar aninhamento">✕</button></li>
+                    </ol>
+                    <p class="demo-label" id="todo-count" aria-live="polite"></p>
+                    <p class="demo-label">HTML gerado:</p>
+                    <pre class="demo-result" id="todo-html"></pre>
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Segurança:</strong> nunca monte itens com <code>ul.innerHTML += '&lt;li&gt;' + textoDoUsuario + '&lt;/li&gt;'</code>. Se o texto tiver <code>&lt;img onerror=...&gt;</code>, o código roda (XSS). Use <code>textContent</code>.
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Performance:</strong> para inserir centenas de itens, monte tudo em um <code>DocumentFragment</code> (ou passe vários itens para um único <code>ul.append(...itens)</code>) e insira de uma vez: o navegador recalcula o layout uma só vez.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 15: HACKS E TRUQUES -->
+        <section class="content-section" id="hacks">
+            <span class="section-label">15 · HACKS E TRUQUES AVANÇADOS</span>
+            <h1>Truques com listas que poucos <span class="highlight">conhecem</span>.</h1>
+            <div class="content-block">
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Separador só entre itens</h4>
+                        <p>O seletor <code>li + li</code> pega todos menos o primeiro.</p>
+                        <pre><code class="code-block">.breadcrumb li + li::before {
+  content: " › ";
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Zebrado</h4>
+                        <pre><code class="code-block">li:nth-child(odd)  { background: #f5f0e8; }
+li:nth-child(even) { background: white; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Estilo pela quantidade de itens</h4>
+                        <p>Muda o layout se a lista tiver 5 itens ou mais:</p>
+                        <pre><code class="code-block">ul:has(&gt; li:nth-child(5)) {
+  columns: 2;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Lista vazia com mensagem</h4>
+                        <pre><code class="code-block">ul:empty::before {
+  content: "Nenhum item ainda 🙂";
+  color: #888;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Último item sem borda</h4>
+                        <pre><code class="code-block">li:not(:last-child) {
+  border-bottom: 1px solid #ddd;
+}</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Marcador diferente por item</h4>
+                        <pre><code class="code-block">&lt;li data-icone="🍎"&gt;Maçã&lt;/li&gt;
+&lt;li data-icone="🍌"&gt;Banana&lt;/li&gt;
+
+li::marker { content: attr(data-icone) " "; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Lista de verificação com CSS</h4>
+                        <pre><code class="code-block">ul.check { list-style-type: "✔  "; }
+ul.check li::marker { color: green; }</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Contagem regressiva</h4>
+                        <pre><code class="code-block">&lt;ol reversed&gt;
+  &lt;li&gt;Terceiro lugar&lt;/li&gt;
+  &lt;li&gt;Segundo lugar&lt;/li&gt;
+  &lt;li&gt;Campeão 🏆&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Continuar a numeração após um parágrafo</h4>
+                        <pre><code class="code-block">&lt;ol&gt;&lt;li&gt;Um&lt;/li&gt;&lt;li&gt;Dois&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;Pausa para explicação...&lt;/p&gt;
+&lt;ol start="3"&gt;&lt;li&gt;Três&lt;/li&gt;&lt;/ol&gt;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. Arrastar para reordenar</h4>
+                        <pre><code class="code-block">&lt;li draggable="true"&gt;Arraste-me&lt;/li&gt;
+
+li.addEventListener('dragstart', ...);
+ul.addEventListener('drop', ...);</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>11. Ordenar itens com JavaScript</h4>
+                        <pre><code class="code-block">const itens = [...ul.children];
+itens.sort((a, b) =&gt;
+  a.textContent.localeCompare(b.textContent, 'pt-BR'));
+ul.append(...itens); // append move, não duplica</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>12. Emmet para listas</h4>
+                        <p>No VS Code, digite e aperte <kbd>Tab</kbd>:</p>
+                        <pre><code class="code-block">ul&gt;li*5            → 5 itens vazios
+ol&gt;li{Passo $}*3   → Passo 1, 2, 3
+dl&gt;(dt+dd)*3       → 3 pares termo/descrição</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 16: ERROS COMUNS -->
+        <section class="content-section" id="erros-comuns">
+            <span class="section-label">16 · ERROS COMUNS</span>
+            <h1>Os erros com listas que <span class="highlight">todo mundo</span> comete.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>❌ Erro</th><th>Consequência</th><th>✅ Correção</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;ul&gt;</code> aninhada fora do <code>&lt;li&gt;</code></td><td>HTML inválido, hierarquia perdida</td><td>Sublista dentro do <code>&lt;li&gt;</code> pai</td></tr>
+                        <tr><td><code>&lt;li&gt;</code> sem <code>ul</code>/<code>ol</code> em volta</td><td>Inválido, não é anunciado como lista</td><td>Envolva com a lista certa</td></tr>
+                        <tr><td><code>&lt;div&gt;</code> ou texto direto dentro de <code>&lt;ul&gt;</code></td><td>Inválido</td><td>Tudo dentro de <code>&lt;li&gt;</code></td></tr>
+                        <tr><td>Lista feita com <code>•</code> e <code>&lt;br&gt;</code></td><td>Não é lista para máquinas</td><td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td></tr>
+                        <tr><td><code>&lt;ol&gt;</code> para itens sem ordem</td><td>Sugere uma sequência que não existe</td><td><code>&lt;ul&gt;</code></td></tr>
+                        <tr><td>Números digitados à mão no texto (<code>&lt;li&gt;1. Passo&lt;/li&gt;</code>)</td><td>Número duplicado e desatualiza ao reordenar</td><td><code>&lt;ol&gt;</code> numera sozinho</td></tr>
+                        <tr><td><code>&lt;ul type="square"&gt;</code></td><td>Atributo obsoleto</td><td><code>list-style-type</code> no CSS</td></tr>
+                        <tr><td>Lista usada só para recuar texto</td><td>Semântica falsa</td><td><code>margin</code>/<code>padding</code> no CSS</td></tr>
+                        <tr><td><code>&lt;dl&gt;</code> sem <code>&lt;dt&gt;</code>, ou <code>&lt;dd&gt;</code> fora de <code>&lt;dl&gt;</code></td><td>Inválido</td><td>Pares <code>dt</code> + <code>dd</code> dentro de <code>dl</code></td></tr>
+                        <tr><td>Lista de um item só</td><td>Ruído para leitores de tela</td><td>Um parágrafo basta</td></tr>
+                        <tr><td><code>list-style: none</code> em lista de conteúdo</td><td>Safari/VoiceOver deixa de anunciar como lista</td><td><code>role="list"</code> ou <code>list-style-type: ""</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 17: BOAS PRÁTICAS -->
+        <section class="content-section" id="boas-praticas">
+            <span class="section-label">17 · BOAS PRÁTICAS</span>
+            <h1>Checklist de uma <span class="highlight">boa lista</span>.</h1>
+            <div class="content-block">
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>✅ Sempre faça</h4>
+                        <ul>
+                            <li>Escolha a lista pelo <strong>significado</strong>: ordem importa? pares nome-valor?</li>
+                            <li>Introduza a lista com um título ou frase</li>
+                            <li>Mantenha os itens curtos e paralelos</li>
+                            <li>Aninhe sublistas dentro do <code>&lt;li&gt;</code></li>
+                            <li>Use listas em menus, breadcrumbs e galerias</li>
+                            <li>Estilize marcadores com CSS (<code>::marker</code>, <code>list-style</code>)</li>
+                            <li>Valide no W3C Validator</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>❌ Nunca faça</h4>
+                        <ul>
+                            <li>Listas "falsas" com <code>&lt;br&gt;</code> e símbolos</li>
+                            <li>Elementos que não sejam <code>&lt;li&gt;</code> como filhos de <code>ul</code>/<code>ol</code></li>
+                            <li>Mais de 3 níveis de aninhamento</li>
+                            <li>Números digitados à mão</li>
+                            <li>Atributos de aparência obsoletos</li>
+                            <li>Listas só para criar recuo</li>
+                            <li>Inserir itens com <code>innerHTML</code> e texto do usuário</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 18: EXEMPLO PRÁTICO -->
+        <section class="content-section" id="exemplos-praticos">
+            <span class="section-label">18 · EXEMPLOS PRÁTICOS</span>
+            <h1>Uma página de receita <span class="highlight">completa</span>.</h1>
+            <div class="content-block">
+                <p>Os três tipos de lista trabalhando juntos:</p>
+                <pre><code class="code-block">&lt;article&gt;
+  &lt;h2&gt;Bolo de Rolo&lt;/h2&gt;
+
+  &lt;dl class="ficha"&gt;
+    &lt;dt&gt;Tempo&lt;/dt&gt;      &lt;dd&gt;1h30&lt;/dd&gt;
+    &lt;dt&gt;Rendimento&lt;/dt&gt; &lt;dd&gt;12 fatias&lt;/dd&gt;
+    &lt;dt&gt;Dificuldade&lt;/dt&gt; &lt;dd&gt;Difícil&lt;/dd&gt;
+  &lt;/dl&gt;
+
+  &lt;h3&gt;Ingredientes&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;250 g de manteiga&lt;/li&gt;
+    &lt;li&gt;250 g de açúcar&lt;/li&gt;
+    &lt;li&gt;250 g de farinha&lt;/li&gt;
+    &lt;li&gt;6 ovos&lt;/li&gt;
+    &lt;li&gt;Recheio:
+      &lt;ul&gt;
+        &lt;li&gt;500 g de goiabada&lt;/li&gt;
+        &lt;li&gt;Meio copo de água&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h3&gt;Modo de preparo&lt;/h3&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Bata a manteiga com o açúcar até virar um creme.&lt;/li&gt;
+    &lt;li&gt;Adicione os ovos, um a um.&lt;/li&gt;
+    &lt;li&gt;Asse camadas finas por 5 minutos cada.&lt;/li&gt;
+    &lt;li&gt;Espalhe a goiabada derretida e enrole ainda quente.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/article&gt;</code></pre>
+                <h3>👀 Resultado Visual:</h3>
+                <div class="preview-box list-preview receita-demo">
+                    <p class="preview-subtitle">Bolo de Rolo</p>
+                    <dl class="ficha-demo">
+                        <div><dt>Tempo</dt><dd>1h30</dd></div>
+                        <div><dt>Rendimento</dt><dd>12 fatias</dd></div>
+                        <div><dt>Dificuldade</dt><dd>Difícil</dd></div>
+                    </dl>
+                    <p class="preview-subtitle small">Ingredientes</p>
+                    <ul>
+                        <li>250 g de manteiga</li>
+                        <li>250 g de açúcar</li>
+                        <li>250 g de farinha</li>
+                        <li>6 ovos</li>
+                        <li>Recheio:
+                            <ul>
+                                <li>500 g de goiabada</li>
+                                <li>Meio copo de água</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="preview-subtitle small">Modo de preparo</p>
+                    <ol>
+                        <li>Bata a manteiga com o açúcar até virar um creme.</li>
+                        <li>Adicione os ovos, um a um.</li>
+                        <li>Asse camadas finas por 5 minutos cada.</li>
+                        <li>Espalhe a goiabada derretida e enrole ainda quente.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 19: DESAFIO -->
+        <section class="content-section" id="desafio">
+            <span class="section-label">19 · DESAFIO DA AULA</span>
+            <h1>Coloque em <span class="highlight">prática</span>!</h1>
+            <div class="content-block">
+                <div class="challenge-box">
+                    <h4>🥉 Nível 1: Sua receita favorita</h4>
+                    <ul>
+                        <li>Ingredientes em <code>&lt;ul&gt;</code>, com uma sublista para o recheio ou cobertura</li>
+                        <li>Modo de preparo em <code>&lt;ol&gt;</code></li>
+                        <li>Ficha técnica (tempo, porções, dificuldade) em <code>&lt;dl&gt;</code></li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥈 Nível 2: Página de produto</h4>
+                    <ul>
+                        <li>Menu horizontal com <code>&lt;nav&gt;</code> + <code>&lt;ul&gt;</code> e <code>display: flex</code></li>
+                        <li>Breadcrumb com <code>&lt;ol&gt;</code> e separador <code>li + li::before</code></li>
+                        <li>Lista de benefícios com marcador "✔" via <code>list-style-type</code> e cor no <code>::marker</code></li>
+                        <li>Galeria de produtos relacionados com <code>&lt;ul&gt;</code> + Grid</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥇 Nível 3: Modo hacker</h4>
+                    <ul>
+                        <li>Sumário com numeração hierárquica 1, 1.1, 1.1.1 usando <code>counters()</code></li>
+                        <li>Um <code>@counter-style</code> próprio</li>
+                        <li>Lista de tarefas em JavaScript com adicionar, remover e ordenar, usando <code>textContent</code></li>
+                        <li>FAQ com <code>&lt;details name="faq"&gt;</code></li>
+                        <li>Teste com um leitor de tela (NVDA ou VoiceOver) e confira se ele anuncia "lista, X itens"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+            <h2>Pronto para a próxima?</h2>
+            <p>Agora você sabe organizar qualquer conteúdo em listas: com a semântica certa, acessíveis e com o visual que quiser!</p>
+            <div class="cta-buttons">
+                <a href="../aula5/index.html" class="btn btn-secondary"><img src="../img/right-arrow.png" alt="←" class="btn-icon-left"> Voltar para Aula 5</a>
+                <a href="../#aulas" class="btn btn-primary">Ver todas as aulas <img src="../img/right-arrow.png" alt="→" class="btn-icon"></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-to-top" onclick="scrollToTop()"><img src="../img/next.png" alt="↑"></button>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 <a href="https://github.com/rhayssakramer/tudo-sobre-html">HTML Lab</a>. Feito com 🧡 para quem quer aprender HTML de verdade.</p>
+            <div class="footer-links">
+                <a href="../">Sobre</a>
+                <a href="../">Aulas</a>
+                <a href="https://github.com/rhayssakramer" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
