@@ -1,0 +1,832 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 7 - Áudio e Vídeo | HTML Lab</title>
+    <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../"><img src="../img/logo.png" alt="Logo" class="logo-icon"></a>
+                <h1>HTMLAB</h1>
+            </div>
+            <nav class="nav">
+                <a href="../#como-funciona">Sobre</a>
+                <div class="nav-dropdown">
+                    <a href="../#aulas" aria-controls="topicos-aula">Aulas</a>
+                    <ul class="nav-topicos" id="topicos-aula" aria-label="Tópicos da aula 7">
+                        <li><a href="#midia-web">1. Áudio e Vídeo na Web</a></li>
+                        <li><a href="#audio">2. A Tag &lt;audio&gt;</a></li>
+                        <li><a href="#video">3. A Tag &lt;video&gt;</a></li>
+                        <li><a href="#source">4. A Tag &lt;source&gt;</a></li>
+                        <li><a href="#formatos">5. Formatos e Codecs</a></li>
+                        <li><a href="#atributos">6. Atributos de Mídia</a></li>
+                        <li><a href="#controles">7. Controles</a></li>
+                        <li><a href="#autoplay">8. Autoplay e Políticas</a></li>
+                        <li><a href="#preload">9. Preload e Streaming</a></li>
+                        <li><a href="#poster">10. Poster, Dimensões e Layout</a></li>
+                        <li><a href="#track">11. Legendas e &lt;track&gt;</a></li>
+                        <li><a href="#acessibilidade">12. Acessibilidade</a></li>
+                        <li><a href="#api-js">13. API JavaScript</a></li>
+                        <li><a href="#eventos">14. Eventos de Mídia</a></li>
+                        <li><a href="#laboratorio">15. Laboratório Interativo</a></li>
+                        <li><a href="#responsivo">16. Mídia Responsiva</a></li>
+                        <li><a href="#performance">17. Performance</a></li>
+                        <li><a href="#seguranca">18. Segurança e Compatibilidade</a></li>
+                        <li><a href="#hacks">19. Hacks e Truques</a></li>
+                        <li><a href="#erros">20. Erros Comuns</a></li>
+                        <li><a href="#desafio">21. Desafio da Aula</a></li>
+                    </ul>
+                </div>
+                <a href="../#recursos">Recursos</a>
+                <a href="https://github.com/rhayssakramer/tudo-sobre-html" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="aula-container">
+        <section class="aula-header-hero">
+            <div class="hero-content">
+                <h1>Áudio e <span class="highlight">Vídeo</span></h1>
+                <p class="hero-text">Tags audio, video, source. Formatos suportados, controles, autoplay, atributos e compatibilidade.</p>
+                <button id="btn-hero" class="btn btn-primary">Bora começar 🚀</button>
+            </div>
+            <div class="hero-illustration">
+                <img src="../img/html-3d.webp" alt="HTML 3D" class="hero-image">
+            </div>
+        </section>
+
+        <section class="toc-section" id="toc-section">
+            <h2>📚 Índice de Conteúdos</h2>
+            <nav class="toc-list">
+                <a href="#midia-web">1. Áudio e Vídeo na Web</a>
+                <a href="#audio">2. A Tag &lt;audio&gt;</a>
+                <a href="#video">3. A Tag &lt;video&gt;</a>
+                <a href="#source">4. A Tag &lt;source&gt;</a>
+                <a href="#formatos">5. Formatos e Codecs</a>
+                <a href="#atributos">6. Atributos de Mídia</a>
+                <a href="#controles">7. Controles</a>
+                <a href="#autoplay">8. Autoplay e Políticas</a>
+                <a href="#preload">9. Preload e Streaming</a>
+                <a href="#poster">10. Poster, Dimensões e Layout</a>
+                <a href="#track">11. Legendas e &lt;track&gt;</a>
+                <a href="#acessibilidade">12. Acessibilidade</a>
+                <a href="#api-js">13. API JavaScript</a>
+                <a href="#eventos">14. Eventos de Mídia</a>
+                <a href="#laboratorio">15. Laboratório Interativo</a>
+                <a href="#responsivo">16. Mídia Responsiva</a>
+                <a href="#performance">17. Performance</a>
+                <a href="#seguranca">18. Segurança e Compatibilidade</a>
+                <a href="#hacks">19. Hacks e Truques</a>
+                <a href="#erros">20. Erros Comuns</a>
+                <a href="#desafio">21. Desafio da Aula</a>
+            </nav>
+        </section>
+
+        <section class="content-section" id="midia-web">
+            <span class="section-label">01 · ÁUDIO E VÍDEO NA WEB</span>
+            <h1>Mídia nativa, sem plugins e sem <span class="highlight">Flash</span>.</h1>
+            <div class="content-block">
+                <p>O HTML5 trouxe reprodução nativa com <code>&lt;audio&gt;</code> e <code>&lt;video&gt;</code>. O navegador lê o arquivo, oferece controles, adapta o buffer e executa eventos de reprodução.</p>
+                <p>O HTML cuida da <strong>estrutura e da semântica</strong>; o arquivo guarda áudio, vídeo e metadados; codecs comprimem/descomprimem os dados; JavaScript pode controlar a reprodução quando necessário.</p>
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>🎵 Áudio</h4>
+                        <p>Música, podcast, entrevista, narração, efeitos sonoros e demonstrações acessíveis.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🎬 Vídeo</h4>
+                        <p>Aulas, trailers, depoimentos, produto em ação, fundo decorativo e transmissão ao vivo.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🧩 Container × codec</h4>
+                        <p><strong>Container</strong> (MP4, WebM) organiza as trilhas. <strong>Codecs</strong> (H.264, AV1, AAC, Opus) comprimem áudio e vídeo.</p>
+                    </div>
+                </div>
+                <div class="info-box warning">
+                    <strong>⚠️ Mídia não é imagem:</strong> além da compatibilidade do formato, considere peso, rede móvel, autoplay, volume, movimento, legendas e possibilidade de pausar.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="audio">
+            <span class="section-label">02 · A TAG &lt;audio&gt;</span>
+            <h1>Reproduzindo som com <span class="highlight">&lt;audio&gt;</span>.</h1>
+            <div class="content-block">
+                <p>A tag <code>&lt;audio&gt;</code> aceita <code>src</code> diretamente ou vários <code>&lt;source&gt;</code> como alternativas. Sem <code>controls</code>, ela existe e toca via JavaScript, mas o usuário não vê controles.</p>
+                <pre><code class="code-block">&lt;audio controls preload="metadata"&gt;
+  &lt;source src="musica.mp3" type="audio/mpeg"&gt;
+  &lt;source src="musica.ogg" type="audio/ogg"&gt;
+  Seu navegador não suporta áudio HTML5.
+&lt;/audio&gt;</code></pre>
+                <div class="preview-box">
+                    <p class="demo-label">Exemplo real gerado nesta aula (um tom musical curto):</p>
+                    <audio id="tone-audio" controls preload="auto">
+                        Seu navegador não suporta o elemento audio.
+                    </audio>
+                    <p class="media-status" id="audio-status" aria-live="polite">O navegador está gerando um arquivo WAV…</p>
+                </div>
+                <h3>🧠 Texto alternativo/fallback</h3>
+                <p>O conteúdo entre a abertura e o fechamento aparece só em navegadores muito antigos que não reconhecem a tag. A acessibilidade do conteúdo atual exige <strong>transcrição</strong> e, para interfaces personalizadas, botões e estados acessíveis.</p>
+                <div class="info-box tip">
+                    <strong>✨ Boa prática:</strong> prefira mais de um formato, com MP3 como alternativa de compatibilidade e Opus/Vorbis quando for possível.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="video">
+            <span class="section-label">03 · A TAG &lt;video&gt;</span>
+            <h1>Vídeo, som, legenda e <span class="highlight">poster</span>.</h1>
+            <div class="content-block">
+                <pre><code class="code-block">&lt;video controls width="960" height="540"
+       poster="capa.jpg" preload="metadata" playsinline&gt;
+  &lt;source src="aula.webm" type="video/webm"&gt;
+  &lt;source src="aula.mp4" type="video/mp4"&gt;
+  &lt;track src="legendas.vtt" kind="subtitles" srclang="pt-BR" label="Português"&gt;
+  Seu navegador não suporta vídeo HTML5.
+&lt;/video&gt;</code></pre>
+                <div class="preview-box">
+                    <p class="demo-label">Vídeo gerado ao vivo com Canvas e <code>captureStream()</code>:</p>
+                    <div class="generated-video-wrap">
+                        <video id="demo-video" controls muted playsinline width="640" height="360" poster="../img/html-3d.webp">
+                            Seu navegador não suporta vídeo.
+                        </video>
+                    </div>
+                    <canvas id="demo-canvas" width="640" height="360" hidden></canvas>
+                    <p class="media-status" id="video-status" aria-live="polite">Preparando stream local…</p>
+                </div>
+                <h3>📦 O que o &lt;video&gt; precisa</h3>
+                <ul>
+                    <li><code>controls</code> ou uma interface equivalente</li>
+                    <li>Uma fonte compatível com <code>src</code> ou <code>&lt;source&gt;</code></li>
+                    <li><code>width</code> e <code>height</code> para reservar espaço e evitar salto de layout</li>
+                    <li><code>poster</code> quando o vídeo não iniciou</li>
+                    <li>Legenda e/ou transcrição quando houver fala</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section" id="source">
+            <span class="section-label">04 · A TAG &lt;source&gt;</span>
+            <h1>Várias tentativas, o primeiro formato <span class="highlight">compatível</span>.</h1>
+            <div class="content-block">
+                <p>Coloque <code>&lt;source&gt;</code> dentro de <code>&lt;audio&gt;</code> ou <code>&lt;video&gt;</code>. O navegador testa de cima para baixo e escolhe o primeiro recurso que conseguir reproduzir.</p>
+                <pre><code class="code-block">&lt;video controls&gt;
+  &lt;source src="filme.webm" type='video/webm; codecs="vp9, opus"'&gt;
+  &lt;source src="filme.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'&gt;
+  &lt;a href="filme.mp4" download&gt;Baixar o vídeo&lt;/a&gt;
+&lt;/video&gt;</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>Uso</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>src</code></td><td>URL do arquivo</td></tr>
+                        <tr><td><code>type</code></td><td>MIME type e, opcionalmente, codecs</td></tr>
+                        <tr><td><code>media</code></td><td>Condição de tela para escolher outra fonte (uso mais comum em <code>picture</code>)</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <strong>⚠️ Não deixe o order aleatório:</strong> ofereça primeiro a versão menor/mais moderna que você conhece e deixe uma versão compatível como MP3/MP4 no fim.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="formatos">
+            <span class="section-label">05 · FORMATOS E CODECS</span>
+            <h1>Formato, codec e <span class="highlight">compatibilidade</span>.</h1>
+            <div class="content-block">
+                <p><strong>Container</strong> é a caixa; <strong>codec</strong> é o algoritmo. Por isso “MP4 funciona” pode significar H.264, H.265 ou AV1 dentro do mesmo tipo de arquivo.</p>
+                <table class="content-table">
+                    <thead><tr><th>Container / formato</th><th>Codecs comuns</th><th>Uso recomendado</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>MP3</strong></td><td>MP3</td><td>Áudio universal, boa compatibilidade</td></tr>
+                        <tr><td><strong>Ogg</strong></td><td>Vorbis / Opus</td><td>Áudio livre; suporte menor em Safari legado</td></tr>
+                        <tr><td><strong>WebM</strong></td><td>Opus + VP8/VP9/AV1</td><td>Web moderna, excelente compressão</td></tr>
+                        <tr><td><strong>MP4</strong></td><td>AAC + H.264</td><td>Vídeo compatível com praticamente todos os navegadores modernos</td></tr>
+                        <tr><td><strong>MP4</strong></td><td>AAC + HEVC (H.265)</td><td>Compressão forte, compatibilidade depende do hardware/licenciamento</td></tr>
+                        <tr><td><strong>MP4 / WebM</strong></td><td>AV1 + Opus</td><td>Ótima compressão, exige navegadores/hardware mais novos</td></tr>
+                        <tr><td><strong>WAV</strong></td><td>PCM</td><td>Sem perdas, arquivos grandes; bom para demonstração/edição</td></tr>
+                        <tr><td><strong>AAC</strong></td><td>AAC</td><td>Áudio eficiente, normalmente em MP4/M4A</td></tr>
+                    </tbody>
+                </table>
+                <h3>🧪 O que este navegador declara suportar?</h3>
+                <div class="preview-box">
+                    <div id="support-grid" class="support-grid" aria-live="polite"></div>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Teste real:</strong> <code>audio.canPlayType()</code> e <code>video.canPlayType()</code> retornam <code>"probably"</code>, <code>"maybe"</code> ou <code>""</code>. Eles são uma pista, não uma garantia: conexão e hardware também interferem.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="atributos">
+            <span class="section-label">06 · ATRIBUTOS DE MÍDIA</span>
+            <h1>O comportamento completo de <span class="highlight">audio</span> e <span class="highlight">video</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Atributo</th><th>audio</th><th>video</th><th>Comportamento</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>src</code></td><td>✅</td><td>✅</td><td>Uma única fonte</td></tr>
+                        <tr><td><code>controls</code></td><td>✅</td><td>✅</td><td>Exibe controles nativos</td></tr>
+                        <tr><td><code>autoplay</code></td><td>✅</td><td>✅</td><td>Tenta começar sem clique (políticas limitam)</td></tr>
+                        <tr><td><code>muted</code></td><td>✅</td><td>✅</td><td>Inicia sem som</td></tr>
+                        <tr><td><code>loop</code></td><td>✅</td><td>✅</td><td>Volta ao início ao terminar</td></tr>
+                        <tr><td><code>preload</code></td><td>✅</td><td>✅</td><td><code>none</code>, <code>metadata</code> ou <code>auto</code></td></tr>
+                        <tr><td><code>crossorigin</code></td><td>✅</td><td>✅</td><td>Permite CORS para fontes de outro domínio</td></tr>
+                        <tr><td><code>poster</code></td><td>—</td><td>✅</td><td>Capa exibida antes de iniciar</td></tr>
+                        <tr><td><code>width</code> / <code>height</code></td><td>—</td><td>✅</td><td>Dimensões e espaço reservado</td></tr>
+                        <tr><td><code>playsinline</code></td><td>—</td><td>✅</td><td>Reproduz no layout no Safari/iOS, sem tela cheia forçada</td></tr>
+                        <tr><td><code>disablepictureinpicture</code></td><td>—</td><td>✅</td><td>Desativa Picture-in-Picture</td></tr>
+                        <tr><td><code>disableremoteplayback</code></td><td>✅</td><td>✅</td><td>Impede transmissão para TV/dispositivo remoto</td></tr>
+                        <tr><td><code>controlslist</code></td><td>✅</td><td>✅</td><td>Sugere esconder download, fullscreen, remote playback</td></tr>
+                    </tbody>
+                </table>
+                <h3>🔎 Valores do controlslist</h3>
+                <pre><code class="code-block">&lt;video controls controlslist="nodownload nofullscreen noremoteplayback"&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ controlslist não é DRM:</strong> ele apenas oculta botões em navegadores que respeitam. Qualquer recurso enviado ao navegador pode ser acessado ou baixado por uma pessoa técnica.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="controles">
+            <span class="section-label">07 · CONTROLES</span>
+            <h1>Controles nativos ou uma interface <span class="highlight">personalizada</span>.</h1>
+            <div class="content-block">
+                <p>Os controles nativos já trazem teclado, acessibilidade, tela cheia, volume, velocidade e adaptação ao sistema. Prefira-os quando possível.</p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>✅ Controles nativos</h4>
+                        <ul><li>Menos código e menos bugs</li><li>Acessíveis por padrão</li><li>Aparência varia conforme navegador/SO</li><li>Testados em mobile</li></ul>
+                    </div>
+                    <div class="column">
+                        <h4>🎨 Controles personalizados</h4>
+                        <ul><li>Visual consistente com o site</li><li>Mais trabalho de teclado e ARIA</li><li>Exige tratar erros, loading e fullscreen</li><li>Use <code>controls</code> como fallback com JS</li></ul>
+                    </div>
+                </div>
+                <pre><code class="code-block">&lt;audio id="podcast" controls preload="metadata"&gt;
+  &lt;source src="episodio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;script&gt;
+  const podcast = document.querySelector('#podcast');
+  podcast.play();
+  podcast.pause();
+  podcast.currentTime = 30;
+  podcast.volume = 0.6;
+  podcast.playbackRate = 1.25;
+&lt;/script&gt;</code></pre>
+                <p>Ao criar controles próprios, use <code>&lt;button&gt;</code>, mantenha o foco visível e anuncie estado com <code>aria-pressed</code> ou <code>aria-label</code>.</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="autoplay">
+            <span class="section-label">08 · AUTOPLAY E POLÍTICAS</span>
+            <h1>Quando o navegador <span class="highlight">não deixa</span> tocar sozinho.</h1>
+            <div class="content-block">
+                <p>Áudio automático inesperado é bloqueado pela maioria dos navegadores. O <code>autoplay</code> só é uma <strong>tentativa</strong>; a permissão depende da política do navegador e do histórico de interação do usuário.</p>
+                <table class="content-table">
+                    <thead><tr><th>Configuração</th><th>Possibilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>autoplay</code> com som</td><td>Geralmente bloqueado até houver uma interação (clique, tecla, toque)</td></tr>
+                        <tr><td><code>autoplay muted</code> em vídeo</td><td>Normalmente permitido</td></tr>
+                        <tr><td>Áudio já tocava em outra visita</td><td>Pode ser permitido conforme o navegador</td></tr>
+                        <tr><td>Vídeo em background decorativo</td><td>Use <code>autoplay muted loop playsinline</code> e ofereça pausa</td></tr>
+                        <tr><td><code>play()</code> no evento de clique</td><td>É a forma mais confiável de iniciar mídia com som</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;!-- Vídeo de fundo decorativo: sem som e no próprio layout --&gt;
+&lt;video autoplay muted loop playsinline aria-hidden="true"&gt;
+  &lt;source src="fundo.webm" type="video/webm"&gt;
+  &lt;source src="fundo.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;!-- Conteúdo principal: play() tratado se for bloqueado --&gt;
+botao.addEventListener('click', async () =&gt; {
+  try {
+    await video.play();
+  } catch (erro) {
+    mostrarMensagem('Clique em reproduzir para iniciar.');
+  }
+});</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ Acesso desnecessário:</strong> autoplay com som, loop infinito e vídeo sem botão de pausa prejudicam foco, dados móveis, bateria e usuários sensíveis a movimento.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="preload">
+            <span class="section-label">09 · PRELOAD E STREAMING</span>
+            <h1>Quanto baixar antes do <span class="highlight">usuário</span> clicar.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>preload</th><th>Intenção</th><th>Quando usar</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>none</code></td><td>Não baixa antes do play</td><td>Galerias, vários vídeos, redes móveis</td></tr>
+                        <tr><td><code>metadata</code></td><td>Baixa só duração e informações básicas</td><td>Quase sempre o melhor equilíbrio</td></tr>
+                        <tr><td><code>auto</code></td><td>Autoriza o navegador a baixar o arquivo</td><td>Mídia essencial que provavelmente será ouvida</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">&lt;video controls preload="metadata"&gt;...&lt;/video&gt;</code></pre>
+                <p>O atributo é uma <strong>dica</strong>, não uma ordem: a preferência “economizar dados”, rede, memória e política do navegador podem mudar o comportamento.</p>
+                <h3>🌊 Progressive download × streaming</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Arquivo progressivo</h4>
+                        <p>Uma URL normal. A reprodução começa quando há dados suficientes; o restante continua baixando.</p>
+                    </div>
+                    <div class="column">
+                        <h4>Streaming adaptativo</h4>
+                        <p>HLS/DASH dividem a mídia em pedaços e escolhem qualidade pela rede. Normalmente usa biblioteca ou API nativa específica.</p>
+                    </div>
+                </div>
+                <div class="info-box tip">
+                    <strong>✨ Regra:</strong> arquivos MP4 para streaming progressivo devem estar “fast start”/moov atom no início. Senão, o navegador pode precisar baixar muito antes de tocar.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="poster">
+            <span class="section-label">10 · POSTER, DIMENSÕES E LAYOUT</span>
+            <h1>A capa, a proporção e o espaço <span class="highlight">reservado</span>.</h1>
+            <div class="content-block">
+                <p><code>poster</code> mostra uma imagem antes do vídeo iniciar ou enquanto ainda não há quadro. Ele também é a imagem compartilhável visualmente, mas não contém legenda ou transcrição.</p>
+                <pre><code class="code-block">&lt;video controls width="1280" height="720"
+       poster="aula-01-capa.webp" preload="metadata"&gt;
+  &lt;source src="aula-01.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}</code></pre>
+                <h3>🖼️ object-fit para vídeo</h3>
+                <table class="content-table">
+                    <thead><tr><th>Valor</th><th>Efeito</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>contain</code></td><td>Mostra tudo, pode sobrar faixa preta</td></tr>
+                        <tr><td><code>cover</code></td><td>Preenche a caixa e corta as bordas</td></tr>
+                        <tr><td><code>fill</code></td><td>Preenche e pode distorcer</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <strong>⚠️ Reserve espaço:</strong> usar <code>width</code> e <code>height</code> (mesmo com CSS responsivo) mantém a proporção antes do carregamento e reduz layout shift.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="track">
+            <span class="section-label">11 · LEGENDAS E &lt;track&gt;</span>
+            <h1>Legendas, transcrição e descrição com <span class="highlight">WebVTT</span>.</h1>
+            <div class="content-block">
+                <pre><code class="code-block">&lt;video controls&gt;
+  &lt;source src="aula.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="pt-BR.vtt"
+         srclang="pt-BR" label="Português" default&gt;
+  &lt;track kind="subtitles" src="en.vtt"
+         srclang="en" label="English"&gt;
+&lt;/video&gt;</code></pre>
+                <table class="content-table">
+                    <thead><tr><th>kind</th><th>Função</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>subtitles</code></td><td>Tradução da fala para outro idioma</td></tr>
+                        <tr><td><code>captions</code></td><td>Fala + sons relevantes, para quem não pode ouvir</td></tr>
+                        <tr><td><code>descriptions</code></td><td>Descrição sonora do conteúdo visual (quando o player a suporta)</td></tr>
+                        <tr><td><code>chapters</code></td><td>Capítulos para navegação</td></tr>
+                        <tr><td><code>metadata</code></td><td>Dados para scripts</td></tr>
+                    </tbody>
+                </table>
+                <h3>📝 Arquivo WebVTT</h3>
+                <pre><code class="code-block">WEBVTT
+
+00:00.000 --&gt; 00:03.000
+Olá! Hoje vamos aprender HTML5.
+
+00:03.100 --&gt; 00:06.500
+[música animada]
+A mídia fica nativa no navegador.</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ file:// tem limitações:</strong> alguns navegadores bloqueiam &lt;track&gt; local por CORS. Para testar legendas, sirva a pasta com um servidor local, como <code>python -m http.server</code>.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="acessibilidade">
+            <span class="section-label">12 · ACESSIBILIDADE</span>
+            <h1>Mídia para pessoas que não veem, não ouvem ou não querem <span class="highlight">movimento</span>.</h1>
+            <div class="content-block">
+                <h3>✅ Checklist</h3>
+                <ul>
+                    <li>Ofereça <strong>legendas</strong> (<code>captions</code>) para vídeos com fala</li>
+                    <li>Ofereça <strong>transcrição</strong> completa para áudio e podcasts</li>
+                    <li>Descreva a cena ou ofereça <strong>audiodescrição</strong> quando a informação visual for importante</li>
+                    <li>Não inicie áudio automaticamente; dê ao usuário o controle</li>
+                    <li>Botão de pausa/pausar para qualquer autoplay ou loop</li>
+                    <li>Respeite <code>prefers-reduced-motion</code> em backgrounds</li>
+                    <li>Controles personalizados precisam funcionar por teclado e anunciar o estado</li>
+                    <li>Evite cor, volume ou movimento como única forma de comunicar status</li>
+                </ul>
+                <pre><code class="code-block">.bg-video {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video { display: none; }
+  .hero { background: url('poster.webp') center / cover; }
+}</code></pre>
+                <div class="info-box info">
+                    <strong>📌 Legenda ≠ audiodescrição:</strong> a legenda cobre o que é dito ou ouvido; a audiodescrição fala o que acontece visualmente.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="api-js">
+            <span class="section-label">13 · API JAVASCRIPT</span>
+            <h1>Controlando a mídia com a <span class="highlight">Media API</span>.</h1>
+            <div class="content-block">
+                <h3>▶️ Métodos</h3>
+                <table class="content-table">
+                    <thead><tr><th>Método</th><th>Efeito</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>play()</code></td><td>Inicia; retorna <code>Promise</code> que pode falhar</td></tr>
+                        <tr><td><code>pause()</code></td><td>Pausa</td></tr>
+                        <tr><td><code>load()</code></td><td>Recarrega/reativa a seleção de fonte</td></tr>
+                        <tr><td><code>fastSeek(time)</code></td><td>Busca mais rápida, quando suportada</td></tr>
+                        <tr><td><code>canPlayType(type)</code></td><td>Consulta compatibilidade de um MIME type</td></tr>
+                    </tbody>
+                </table>
+                <h3>⚙️ Propriedades úteis</h3>
+                <table class="content-table">
+                    <thead><tr><th>Propriedade</th><th>O que representa</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>currentTime</code> / <code>duration</code></td><td>Tempo atual e duração (segundos)</td></tr>
+                        <tr><td><code>paused</code> / <code>ended</code> / <code>seeking</code></td><td>Estado atual</td></tr>
+                        <tr><td><code>volume</code> (0–1) / <code>muted</code></td><td>Volume e mudo</td></tr>
+                        <tr><td><code>playbackRate</code></td><td>Velocidade, por exemplo <code>1.25</code></td></tr>
+                        <tr><td><code>readyState</code></td><td>Quantidade de dados já disponíveis</td></tr>
+                        <tr><td><code>networkState</code> / <code>error</code></td><td>Rede e erro de carregamento</td></tr>
+                        <tr><td><code>buffered</code> / <code>seekable</code></td><td>Intervalos de tempo carregados e buscáveis</td></tr>
+                        <tr><td><code>videoWidth</code> / <code>videoHeight</code></td><td>Dimensões reais do vídeo</td></tr>
+                        <tr><td><code>currentSrc</code></td><td>Fonte que o navegador escolheu</td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">const media = document.querySelector('video');
+
+await media.play();
+media.currentTime = 30;
+media.volume = 0.6;
+media.playbackRate = 1.5;
+
+if (media.requestPictureInPicture) {
+  await media.requestPictureInPicture();
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="content-section" id="eventos">
+            <span class="section-label">14 · EVENTOS DE MÍDIA</span>
+            <h1>Descobrindo quando o arquivo <span class="highlight">carrega e toca</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>Evento</th><th>Quando acontece</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>loadstart</code></td><td>O carregamento começou</td></tr>
+                        <tr><td><code>loadedmetadata</code></td><td>Duração, dimensões e metadados disponíveis</td></tr>
+                        <tr><td><code>loadeddata</code></td><td>Primeiro quadro/dados disponíveis</td></tr>
+                        <tr><td><code>canplay</code> / <code>canplaythrough</code></td><td>Pode começar / provavelmente toca até o fim sem parar</td></tr>
+                        <tr><td><code>play</code> / <code>playing</code></td><td>Pedido de reprodução / reprodução realmente começou</td></tr>
+                        <tr><td><code>pause</code> / <code>ended</code></td><td>Pausou / chegou ao fim</td></tr>
+                        <tr><td><code>timeupdate</code></td><td>Tempo atual mudou</td></tr>
+                        <tr><td><code>seeking</code> / <code>seeked</code></td><td>Busca começou / terminou</td></tr>
+                        <tr><td><code>waiting</code> / <code>stalled</code></td><td>Esperando dados</td></tr>
+                        <tr><td><code>volumechange</code> / <code>ratechange</code></td><td>Volume ou velocidade mudou</td></tr>
+                        <tr><td><code>progress</code></td><td>Progresso de download</td></tr>
+                        <tr><td><code>error</code></td><td>A mídia falhou; leia <code>media.error.code</code></td></tr>
+                    </tbody>
+                </table>
+                <pre><code class="code-block">video.addEventListener('loadedmetadata', () =&gt; {
+  console.log('Duração:', video.duration);
+});
+
+video.addEventListener('timeupdate', () =&gt; {
+  progresso.value = video.currentTime / video.duration;
+});
+
+video.addEventListener('error', () =&gt; {
+  status.textContent = 'Não foi possível carregar o vídeo.';
+});</code></pre>
+            </div>
+        </section>
+
+        <section class="content-section" id="laboratorio">
+            <span class="section-label">15 · LABORATÓRIO INTERATIVO</span>
+            <h1>Brincando com áudio, vídeo e <span class="highlight">eventos</span>.</h1>
+            <div class="content-block">
+                <h3>🎵 Gerador de melodia em WAV</h3>
+                <p>Este áudio é gerado pelo próprio navegador e entregue ao <code>&lt;audio&gt;</code>. Nenhum arquivo externo é usado.</p>
+                <div class="preview-box media-lab">
+                    <audio id="lab-audio" controls preload="auto">Seu navegador não suporta áudio.</audio>
+                    <div class="lab-controls">
+                        <button type="button" class="demo-btn" id="audio-play">▶️ Tocar</button>
+                        <button type="button" class="demo-btn" id="audio-pause">⏸️ Pausar</button>
+                        <button type="button" class="demo-btn" id="audio-restart">↩️ Reiniciar</button>
+                        <label>Velocidade
+                            <select id="audio-rate" class="demo-input">
+                                <option value="0.75">0,75×</option>
+                                <option value="1" selected>1×</option>
+                                <option value="1.25">1,25×</option>
+                                <option value="1.5">1,5×</option>
+                                <option value="2">2×</option>
+                            </select>
+                        </label>
+                        <label>Volume <output id="audio-volume-out" for="audio-volume">60</output>%
+                            <input type="range" id="audio-volume" min="0" max="100" value="60" class="demo-range">
+                        </label>
+                    </div>
+                    <div class="media-readout">
+                        <span>Tempo: <strong id="audio-time">0:00</strong></span>
+                        <span>Duração: <strong id="audio-duration">--:--</strong></span>
+                        <span>Estado: <strong id="audio-state">pronto</strong></span>
+                    </div>
+                    <progress id="audio-progress" max="1" value="0" aria-label="Progresso do áudio"></progress>
+                </div>
+
+                <h3>🎬 Vídeo local e eventos</h3>
+                <p>A página desenha quadros em um canvas e envia o resultado para o <code>&lt;video&gt;</code> como um stream local. Assim, a aula demonstra vídeo sem depender de um servidor.</p>
+                <div class="preview-box media-lab">
+                    <video id="lab-video" controls muted playsinline width="640" height="360">
+                        Seu navegador não suporta vídeo.
+                    </video>
+                    <canvas id="lab-canvas" width="640" height="360" hidden></canvas>
+                    <div class="lab-controls">
+                        <button type="button" class="demo-btn" id="video-play">▶️ Tocar</button>
+                        <button type="button" class="demo-btn" id="video-pause">⏸️ Pausar</button>
+                        <button type="button" class="demo-btn" id="video-toggle-mute">🔊 Tirar mudo</button>
+                        <button type="button" class="demo-btn" id="video-fullscreen">⛶ Tela cheia</button>
+                    </div>
+                    <p class="media-event-log" id="video-events" aria-live="polite">Eventos aparecerão aqui…</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="responsivo">
+            <span class="section-label">16 · MÍDIA RESPONSIVA</span>
+            <h1>O vídeo cabe na tela sem <span class="highlight">distorcer</span>.</h1>
+            <div class="content-block">
+                <pre><code class="code-block">.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 800px) {
+  .video-wrap { max-width: 960px; }
+}</code></pre>
+                <h3>📐 Proporções comuns</h3>
+                <table class="content-table">
+                    <thead><tr><th>Proporção</th><th>Uso</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>16 / 9</code></td><td>Vídeo horizontal (YouTube, cursos)</td></tr>
+                        <tr><td><code>9 / 16</code></td><td>Vídeo vertical (stories, shorts)</td></tr>
+                        <tr><td><code>4 / 3</code></td><td>Vídeo antigo/apresentações</td></tr>
+                        <tr><td><code>1 / 1</code></td><td>Vídeo social quadrado</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box tip">
+                    <strong>✨ Com arquivo realmente responsivo:</strong> use plataformas/CDNs que entreguem diferentes resoluções. O elemento <code>&lt;source&gt;</code> não é equivalente a um <code>srcset</code> de vídeo por largura.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="performance">
+            <span class="section-label">17 · PERFORMANCE</span>
+            <h1>Mídia rápida, mesmo em <span class="highlight">rede móvel</span>.</h1>
+            <div class="content-block">
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>🎯 Encode de verdade</h4>
+                        <p>Use codecs modernos e bitrate compatível com a finalidade. Não ajuste só a extensão.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>📏 Tamanho certo</h4>
+                        <p>Não entregue 4K para um player de 600px. Gere 360p, 720p e 1080p quando fizer sentido.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🖼️ Poster leve</h4>
+                        <p>Use WebP/AVIF no poster, com as dimensões do player.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🛑 Preload parcimonioso</h4>
+                        <p><code>metadata</code> ou <code>none</code> evita baixar arquivos sem necessidade.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>📦 CDN</h4>
+                        <p>Sirva bytes próximos do usuário, com cache e suporte a Range Requests.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>🌐 Streaming adaptativo</h4>
+                        <p>HLS/DASH trocam a qualidade conforme a rede.</p>
+                    </div>
+                </div>
+                <h3>🧾 Dica para hospedar arquivo</h3>
+                <p>O servidor deve respeitar <strong>HTTP Range requests</strong> e o cabeçalho <code>Accept-Ranges: bytes</code>. Sem isso, busca dentro do vídeo e retomada podem fazer o arquivo baixar de novo.</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="seguranca">
+            <span class="section-label">18 · SEGURANÇA E COMPATIBILIDADE</span>
+            <h1>Compatibilidade é mais do que a <span class="highlight">extensão</span>.</h1>
+            <div class="content-block">
+                <h3>🔐 Segurança e privacidade</h3>
+                <ul>
+                    <li>Não inclua URLs assinadas no HTML público por tempo indefinido</li>
+                    <li>Tokens na URL podem aparecer em histórico e logs</li>
+                    <li>Vídeos enviados por usuários precisam de limite de tamanho, validação real e processamento no servidor</li>
+                    <li><code>controlslist</code> não protege o arquivo e <code>disablepictureinpicture</code> não é DRM</li>
+                    <li>Conteúdo de terceiros envia dados ao usuário para aquele serviço; avise em sua política de privacidade</li>
+                </ul>
+                <h3>🌍 Compatibilidade prática</h3>
+                <pre><code class="code-block">&lt;!-- Ordem recomendada para vídeo web --&gt;
+&lt;video controls preload="metadata"&gt;
+  &lt;source src="aula.webm" type="video/webm"&gt;
+  &lt;source src="aula.mp4" type="video/mp4"&gt;
+  &lt;a href="aula.mp4" download&gt;Baixar vídeo em MP4&lt;/a&gt;
+&lt;/video&gt;
+
+&lt;!-- Ordem recomendada para áudio --&gt;
+&lt;audio controls preload="metadata"&gt;
+  &lt;source src="podcast.opus" type="audio/ogg; codecs=opus"&gt;
+  &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre>
+                <div class="info-box warning">
+                    <strong>⚠️ iOS e Safari:</strong> sempre teste <code>playsinline</code>, autoplay sem som, codecs H.264/AAC e fontes locais. Comportamentos de controle e Picture-in-Picture variam por versão.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="hacks">
+            <span class="section-label">19 · HACKS E TRUQUES</span>
+            <h1>Recursos avançados de <span class="highlight">mídia</span>.</h1>
+            <div class="content-block">
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h4>1. Iniciar em um tempo exato</h4>
+                        <pre><code class="code-block">video.currentTime = 42;</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>2. Link no tempo da mídia</h4>
+                        <pre><code class="code-block">const url = new URL(location.href);
+url.hash = `t=${Math.floor(video.currentTime)}`;
+history.replaceState(null, '', url);</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>3. Picture-in-Picture</h4>
+                        <pre><code class="code-block">if (document.pictureInPictureElement)
+  document.exitPictureInPicture();
+else
+  await video.requestPictureInPicture();</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>4. Continuar de onde parou</h4>
+                        <pre><code class="code-block">video.addEventListener('timeupdate', () =&gt;
+  localStorage.setItem('aula07-pos', video.currentTime)
+);
+video.currentTime = Number(localStorage.getItem('aula07-pos'));</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>5. Background pausado sem movimento</h4>
+                        <pre><code class="code-block">const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+if (reduce.matches) video.removeAttribute('autoplay');</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>6. Extrair o frame atual para imagem</h4>
+                        <pre><code class="code-block">canvas.width = video.videoWidth;
+canvas.height = video.videoHeight;
+canvas.getContext('2d').drawImage(video, 0, 0);
+const png = canvas.toDataURL('image/png');</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>7. Áudio por Web Audio API</h4>
+                        <p>Para filtros, visualização e síntese, use <code>AudioContext</code> em vez de só <code>&lt;audio&gt;</code>.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>8. Tecla de atalho</h4>
+                        <pre><code class="code-block">document.addEventListener('keydown', e =&gt; {
+  if (e.code === 'Space' && !e.target.matches('button,input')) {
+    e.preventDefault();
+    video.paused ? video.play() : video.pause();
+  }
+});</code></pre>
+                    </div>
+                    <div class="tag-card">
+                        <h4>9. Em links externos ou apps de vídeo</h4>
+                        <p>Evite copiar o player de terceiros sem ter permissão. Para YouTube, Vimeo e similares, use o <code>iframe</code> oficial e seus parâmetros.</p>
+                    </div>
+                    <div class="tag-card">
+                        <h4>10. Somente áudio com imagem de capa</h4>
+                        <pre><code class="code-block">const url = audio.currentSrc; // o áudio continua um audio
+document.querySelector('img').style.animationPlayState =
+  audio.paused ? 'paused' : 'running';</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="erros">
+            <span class="section-label">20 · ERROS COMUNS</span>
+            <h1>Os erros de mídia que <span class="highlight">mais acontecem</span>.</h1>
+            <div class="content-block">
+                <table class="content-table">
+                    <thead><tr><th>❌ Erro</th><th>Correção</th></tr></thead>
+                    <tbody>
+                        <tr><td>Autoplay com som esperado</td><td>Comece no clique; ou use <code>muted</code> para vídeo decorativo</td></tr>
+                        <tr><td>Apenas MP4 ou apenas WebM</td><td>Ofereça mais de um <code>&lt;source&gt;</code></td></tr>
+                        <tr><td>Achar que “MP4” é o codec</td><td>Verifique codec e perfil, por exemplo H.264 + AAC</td></tr>
+                        <tr><td>Sem <code>width</code>/<code>height</code></td><td>Defina as dimensões intrínsecas e use CSS responsivo</td></tr>
+                        <tr><td>Sem poster</td><td>Crie uma capa leve em proporção correta</td></tr>
+                        <tr><td><code>preload="auto"</code> em todos</td><td>Use <code>metadata</code> ou <code>none</code> para economizar dados</td></tr>
+                        <tr><td>Sem legenda e transcrição</td><td>Use WebVTT + texto alternativo na página</td></tr>
+                        <tr><td>Ocultar controles nativos sem interface alternativa</td><td>Não esconda, ou implemente tudo com acessibilidade</td></tr>
+                        <tr><td>Tratar <code>controlslist</code> como segurança</td><td>Proteja o arquivo no servidor se houver acesso restrito</td></tr>
+                        <tr><td>Loop decorativo sem pausa</td><td>Forneça controle e respeite reduced motion</td></tr>
+                        <tr><td>Mudar a velocidade sem informar</td><td>Mostre o valor e permita voltar para 1×</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-section" id="desafio">
+            <span class="section-label">21 · DESAFIO DA AULA</span>
+            <h1>Coloque em <span class="highlight">prática</span>!</h1>
+            <div class="content-block">
+                <div class="challenge-box">
+                    <h4>🥉 Nível 1: Player de podcast</h4>
+                    <ul>
+                        <li>Use <code>&lt;audio controls preload="metadata"&gt;</code></li>
+                        <li>Ofereça MP3 e Ogg/Opus com <code>&lt;source&gt;</code></li>
+                        <li>Adicione transcrição visível abaixo</li>
+                        <li>Não use autoplay</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥈 Nível 2: Player de vídeo completo</h4>
+                    <ul>
+                        <li>MP4 e WebM, poster, largura/altura, controles e <code>playsinline</code></li>
+                        <li>Legendas em português com <code>&lt;track kind="captions"&gt;</code></li>
+                        <li>Layout 16:9 responsivo e <code>preload="metadata"</code></li>
+                        <li>Botões JS para play/pause, mudo, velocidade e tela cheia</li>
+                    </ul>
+                </div>
+                <div class="challenge-box">
+                    <h4>🥇 Nível 3: Modo hacker</h4>
+                    <ul>
+                        <li>Mostre tempo atual/duração e uma barra de progresso</li>
+                        <li>Salve a posição no <code>localStorage</code></li>
+                        <li>Abra Picture-in-Picture quando suportado</li>
+                        <li>Pause o background quando <code>prefers-reduced-motion</code> estiver ativo</li>
+                        <li>Teste com teclado, áudio desligado, internet lenta e dois navegadores</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Pronto para dar play?</h2>
+            <p>Agora você domina mídia nativa, formatos, acessibilidade, controles e otimização para a web!</p>
+            <div class="cta-buttons">
+                <a href="../aula6/index.html" class="btn btn-secondary"><img src="../img/right-arrow.png" alt="←" class="btn-icon-left"> Voltar para Aula 6</a>
+                <a href="../#aulas" class="btn btn-primary">Ver todas as aulas <img src="../img/right-arrow.png" alt="→" class="btn-icon"></a>
+            </div>
+        </section>
+    </main>
+
+    <button class="scroll-to-top" onclick="scrollToTop()"><img src="../img/next.png" alt="↑"></button>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 <a href="https://github.com/rhayssakramer/tudo-sobre-html">HTML Lab</a>. Feito com 🧡 para quem quer aprender HTML de verdade.</p>
+            <div class="footer-links">
+                <a href="../">Sobre</a>
+                <a href="../">Aulas</a>
+                <a href="https://github.com/rhayssakramer" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
